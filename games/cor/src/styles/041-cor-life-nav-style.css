@@ -1,0 +1,16 @@
+
+#corLifeNav{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 9px;padding:4px;border:1px solid #586657;border-radius:8px;background:#202922;color:#f3eee0}
+#corLifeNav[hidden],#corLifeNote[hidden]{display:none!important}
+#corLifeNav button{min-height:40px;padding:4px 9px;white-space:nowrap;font-size:.87rem}
+#corLifeNav button:focus-visible,#corLifeNote button:focus-visible{outline:2px solid #ead090;outline-offset:2px}
+#corLifeNote{margin:0 0 10px;padding:12px 14px;border:1px solid #746b50;border-radius:8px;background:#242b24;color:#f1ece0;overflow-wrap:anywhere}
+#corLifeNote h3,#corLifeNote p{margin:0 0 .45em}#corLifeNote ul{padding-inline-start:1.2em;margin:0 0 .65em}#corLifeNote li{margin:.42em 0;line-height:1.55}
+#corLifeNote small{display:block;color:#d0c5a5;margin-bottom:5px}
+#corLifeNote p:empty{display:none}
+body.office-build #corLifeNav,body.office-build #corLifeNote{background-color:#fafafa!important;color:#111!important}
+body.office-build #corLifeNote small{color:#444!important}
+@media(max-width:720px){
+ #corLifeNav{position:sticky;top:var(--cor-life-top,68px);z-index:22;width:100%;justify-content:space-between}
+ #corLifeNav button{flex:1 1 auto;min-width:0;font-size:.82rem;padding-inline:4px;min-height:40px}
+ body.reader-focus-mode #corLifeNav{top:0}
+}

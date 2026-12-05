@@ -1,0 +1,16 @@
+
+#choice-list .cor-g02-recap {
+  padding:10px 12px;
+  border-inline-start:3px solid #6c856b;
+  border-radius:0 6px 6px 0;
+  background:#e8eadc;
+  color:#293f31;
+}
+#choice-list .cor-g02-recap h3 {margin:0 0 4px;font-size:.94rem}
+#choice-list .cor-g02-recap p {margin:0;font-size:.88rem;line-height:1.5}
+#screen-game #choice-list button.choice > .cor-g02-judgment {
+  display:block;
+  margin-top:4px;
+  font-size:.84rem!important;
+  line-height:1.45!important;
+}

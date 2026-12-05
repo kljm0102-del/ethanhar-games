@@ -1,0 +1,17 @@
+
+#cor-watch-dialog{width:min(1140px,calc(100% - 20px));max-width:none;height:min(840px,calc(100dvh - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid #ba9d68;border-radius:11px;background:#1b2028;color:#f5ebd8;overflow:hidden}
+#cor-watch-dialog[open]{display:flex;flex-direction:column}
+#cor-watch-dialog::backdrop{background:#06080deb}
+#cor-watch-head{flex:none;padding:.65rem .9rem .45rem;border-bottom:1px solid #947e54}
+#cor-watch-head h2{margin:0 0 .15rem;font-size:clamp(1.12rem,3vw,1.42rem);color:inherit}
+#cor-watch-head p{margin:.15rem 0;font-size:.88rem;line-height:1.5;color:inherit}
+#cor-watch-tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.4rem}
+#cor-watch-tools button{min-height:42px;margin:0}
+#cor-watch-status{font-weight:650;text-wrap:pretty;flex:1 1 9rem}
+#cor-watch-last{min-height:1.45em;color:#edcfab!important;overflow-wrap:anywhere}
+#cor-watch-stage{background:#16191e;flex:1 1 0;min-height:0}
+#cor-watch-frame{display:block;width:100%;height:100%;min-height:0;border:0;background:#20242a}
+.office-mode #cor-watch-dialog{background:#fff;color:#111;border-color:#222}
+.office-mode #cor-watch-stage,.office-mode #cor-watch-frame{background:#fff}
+.office-mode #cor-watch-last{color:#333!important}
+@media(max-width:560px){#cor-watch-dialog{width:calc(100% - 10px);height:calc(100dvh - 10px);max-height:calc(100dvh - 10px)}#cor-watch-head{flex:none;padding:.45rem .58rem .25rem}}

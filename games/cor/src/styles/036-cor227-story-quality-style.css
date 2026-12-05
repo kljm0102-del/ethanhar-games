@@ -1,0 +1,6 @@
+
+#cor227-main-guide,#cor227-water-aftercare{display:block;margin:11px 0;padding:10px 12px;border:1px solid var(--line,#a98657);border-radius:8px;line-height:1.55}
+#cor227-main-guide p,#cor227-water-aftercare p{margin:5px 0 9px}
+#cor227-main-guide button,#cor227-water-aftercare button{max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;margin:3px 6px 3px 0}
+#cor227-main-guide button:focus-visible,#cor227-water-aftercare button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#cor227-main-guide.cor227-quality-hold + #choice-list .cor222-system-transition,#cor227-water-aftercare + #choice-list .cor222-system-transition{display:none}

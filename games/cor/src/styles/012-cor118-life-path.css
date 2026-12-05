@@ -1,0 +1,6 @@
+
+.cor118-arc-status{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;font-size:.87rem;line-height:1.72}
+.cor118-stage-heading{font-weight:700;color:var(--gold);margin-bottom:4px}
+.cor118-arc-status p{margin:5px 0}.cor118-arc-guide{color:var(--sub)}
+.cor118-travel{display:block;width:100%;min-height:50px;margin-top:10px}
+@media(max-width:520px){.cor118-arc-status{font-size:.85rem}.cor118-travel{min-height:55px}}

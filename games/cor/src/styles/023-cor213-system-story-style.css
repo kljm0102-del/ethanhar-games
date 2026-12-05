@@ -1,0 +1,5 @@
+
+/* Stories are assigned by the game, never selected by a character-creation menu. */
+#screen-create #cor146-stories,
+#screen-prologue #cor150-story-selection,
+#screen-prologue .cor150-story-heading{display:none!important}

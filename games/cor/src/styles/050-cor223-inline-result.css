@@ -1,0 +1,15 @@
+
+#cor223-inline-result[data-cor-f05] .roll-details > summary {
+  box-sizing:border-box;
+  min-height:44px;
+  padding:10px 4px;
+}
+#cor223-inline-result[data-cor-f05] .roll-details > summary:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+#cor223-inline-result[data-cor-f05="trade"] {margin-bottom:0;scroll-margin-bottom:4.5rem}
+#cor223-inline-result[data-cor-f05="trade"] + #choice-list {margin-top:8px}
+@media (min-width:631px) {
+  #cor223-inline-result[data-cor-f05="water"] {scroll-margin-bottom:4.5rem}
+}

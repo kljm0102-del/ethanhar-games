@@ -1,0 +1,5 @@
+
+#screen-game[data-cor-f04] :is(#story,#cor223-scene-copy) p{line-height:1.8!important;font-weight:500!important;margin-bottom:.85em}
+#screen-game[data-cor-f04] :is(#story,#cor223-scene-copy) p:last-child{margin-bottom:0}
+#screen-game[data-cor-f04] #story .ink-fragment{font-weight:inherit}
+#screen-game[data-cor-f04] #choice-list button.choice>.cor-f04-action{font-size:.87rem!important;line-height:1.4!important;margin-top:4px}

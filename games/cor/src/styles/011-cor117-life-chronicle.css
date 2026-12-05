@@ -1,0 +1,9 @@
+
+.cor117-life-card{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:16px;margin:0 0 18px;background:var(--p2)}
+.cor117-life-header h3{font-size:1.13rem;margin:.15rem 0 .45rem;color:var(--gold)}
+.cor117-eyebrow{font-size:.77rem;letter-spacing:.03em;color:var(--sub)}
+.cor117-life-copy{line-height:1.8;font-size:.91rem;max-width:80ch;white-space:normal}
+.cor117-life-hint{color:var(--gold);font-size:.83rem;margin-top:10px;overflow-wrap:anywhere}
+.cor117-life-foot{color:var(--sub);font-size:.72rem;margin-top:10px;line-height:1.5}
+.cor117-return{margin-top:12px;background:var(--button);width:100%;min-height:58px}
+@media(max-width:520px){.cor117-life-card{padding:12px}.cor117-life-copy{font-size:.88rem}.cor117-return{min-height:56px}}

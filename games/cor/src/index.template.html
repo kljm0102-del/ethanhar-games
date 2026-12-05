@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>COR — 로스반트 연대기 v0.0.221 · UI 검증 후보</title>
+<style>@@COR:styles/001-base.css@@</style><style>@@COR:styles/002-cor14-stage.css@@</style>
+<style id="cor27-style">@@COR:styles/003-cor27-style.css@@</style><style id="cor28-stabilization">@@COR:styles/004-cor28-stabilization.css@@</style><style id="cor29-flat-dice">@@COR:styles/005-cor29-flat-dice.css@@</style><style id="cor30-economy-style">@@COR:styles/006-cor30-economy-style.css@@</style>
+<style id="cor36-both-pip-dice">@@COR:styles/007-cor36-both-pip-dice.css@@</style>
+
+<style id="cor97-tutorial-css">@@COR:styles/008-cor97-tutorial-css.css@@</style>
+<style id="cor107-css">@@COR:styles/009-cor107-css.css@@</style>
+
+<style id="cor116-fixed-dice-only-pips">@@COR:styles/010-cor116-fixed-dice-only-pips.css@@</style>
+
+<style id="cor117-life-chronicle">@@COR:styles/011-cor117-life-chronicle.css@@</style>
+<style id="cor118-life-path">@@COR:styles/012-cor118-life-path.css@@</style>
+<style id="cor119-finale-readiness">@@COR:styles/013-cor119-finale-readiness.css@@</style>
+<style id="cor120-dice-preparation">@@COR:styles/014-cor120-dice-preparation.css@@</style>
+<style>@@COR:styles/015-cor147-combat-style.css@@</style><style id="cor148-gear-layer-style">@@COR:styles/016-cor148-gear-layer-style.css@@</style>
+<style id="cor150-ui">@@COR:styles/017-cor150-ui.css@@</style>
+<style id="cor159-ux-style">@@COR:styles/018-cor159-ux-style.css@@</style><style id="cor161-readable">@@COR:styles/019-cor161-readable.css@@</style><style id="cor194-combat-accessibility">@@COR:styles/020-cor194-combat-accessibility.css@@</style></head><body><div class="app">
+<header><div class="logo">COR <span class="tiny">— CHRONICLES OF ROSVANT</span></div><nav><button class="ghost" data-nav="title">첫 화면</button><button class="ghost" data-nav="hall">명예의 전당</button><button class="ghost" data-nav="settings">설정</button><button class="ghost" data-nav="help">도움말</button><button class="ghost" id="btn-cor97-nav" type="button">튜토리얼</button></nav></header>
+<main class="content">
+<section class="screen active" id="screen-title"><div class="art-frame art-title"><canvas id="title-canvas" width="480" height="160" class="scene-art title-art" role="img" aria-label="로스반트 왕도와 성벽의 픽셀풍 실루엣"></canvas><i class="drift drift-one" aria-hidden="true"></i><i class="drift drift-two" aria-hidden="true"></i></div><div class="hero"><p class="eyebrow">한 생애의 시작, 하나의 연대기</p><h1>로스반트 연대기</h1><p>왕의 이름을 모르는 사람들도 제각기 삶을 살아간다.<br>당신의 작은 선택도 누군가에게는 잊히지 않을 이야기다.</p><div class="actions center-actions"><button id="btn-new" class="primary">새 모험</button><button id="btn-cor97-preview" type="button">이야기 튜토리얼 미리보기</button><button id="cor-watch-open" class="ghost" type="button" aria-haspopup="dialog">관전</button><button id="btn-continue">이어하기</button><button type="button" id="cor227-history-launch" class="ghost" aria-haspopup="dialog">역사 시험편</button><button data-nav="hall" class="ghost">지난 생애들</button></div><p class="tiny">v0.0.224 · 선택 결과 연속 표시 검증후보</p></div></section>
+<section class="screen" id="screen-create"><div class="panel"><div class="creation-toolbar"><span>새로운 운명</span><button class="reroll-quick" type="button" title="이름·출신·능력·기술을 다시 뽑습니다. 지역·직업·본편 선택은 유지됩니다"><svg class="reroll-die" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 3 32 11v15L18 34 4 26V11Z M4 11 18 19 32 11 M18 19v15"/><circle cx="18" cy="11" r="1.7" fill="currentColor" stroke="none"/><circle cx="10.5" cy="17" r="1.4" fill="currentColor" stroke="none"/><circle cx="25" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg> <span>운명 다시 뽑기</span></button></div><h2>새로운 삶</h2><p class="small">능력치와 출신은 무작위로, 지역·시작 직업·메인스토리는 직접 정합니다.</p><div class="field"><label for="char-name">캐릭터 이름</label><div class="field-inline"><input maxlength="18" id="char-name" autocomplete="off"/></div><p class="tiny">주사위는 이름·출신·능력·기술을 다시 뽑습니다. 선택한 지역·직업·본편은 유지됩니다.</p></div><div class="cor146-design"><div class="creation-section-title"><h3>시작 지역 — 직접 선택</h3></div><div id="cor146-regions" class="cor146-grid"></div><div class="creation-section-title"><h3>시작 직업 — 직접 선택</h3></div><p class="small">직업은 출발점이야. 다른 분야로 성장하거나 중요한 사건에서 모험으로 전향할 수 있어.</p><div id="cor146-jobs" class="cor146-grid"></div><p id="cor146-stat-note" class="small"></p><div class="creation-section-title"><h3>지역 메인스토리 — 한 생애 하나</h3></div><p class="small">세 지역의 메인 15편 중 한 생애의 중심 이야기를 하나 선택합니다. 다른 이야기는 다른 생애에서 경험할 수 있습니다.</p><div id="cor146-stories" class="cor146-grid"></div></div><div class="creation-section-title"><h3>출신</h3></div><div id="origin-options" class="grid-2"></div><div class="divider"></div><div class="creation-section-title"><h3>타고난 능력</h3></div><details class="stat-help"><summary>ⓘ 능력치 수준 살펴보기</summary><div class="stat-help-content"><p>이 수치는 타고난 출발점이야. 처음부터 완벽한 영웅은 아니지만, 경험에 따라 달라질 수 있어.</p><div class="stat-grade-list">
+<div><strong>0~9</strong><span>능력을 거의 발휘하지 못함</span></div>
+<div><strong>10~19</strong><span>미숙하거나 두드러진 약점</span></div>
+<div><strong>20~39</strong><span>평범한 성인의 영역</span></div>
+<div><strong>40~49</strong><span>숙련자 혹은 재능 있는 사람</span></div>
+<div><strong>50~59</strong><span>뛰어난 전문가</span></div>
+<div><strong>60~69</strong><span>지역에서 손꼽히는 대가</span></div>
+<div><strong>70~79</strong><span>왕국에서도 드문 대가</span></div>
+<div><strong>80~89</strong><span>시대를 대표하는 거장</span></div>
+<div><strong>90~99</strong><span>전설적 경지</span></div>
+<div><strong>100</strong><span>신화에 가까운 예외적 경지</span></div>
+</div><p class="small">초기 능력치 총합의 분포와 자세한 판정식은 운영자 자료실에서도 볼 수 있어.</p></div></details><p id="creation-potential" class="small" aria-live="polite"></p><div id="creation-stats" class="stats creation-stats"></div><div class="actions"><span class="pill" id="creation-stat-sum">합계 — / 500</span></div><div class="divider"></div><div class="creation-section-title"><h3>처음 배운 기술</h3></div><p class="small">처음 배운 기술은 모험 중 어떤 일을 수월하게 해낼지에 영향을 줍니다.</p><div id="tech-options" class="grid-2"></div><div class="danger-note" style="margin-top:15px">생애를 시작한 순간 운명은 확정됩니다. 이후 개명은 특별한 증서로만 가능합니다. 한 번의 모험은 한 생애입니다. 사망 또는 명시적 포기 이후 이 인물은 다시 진행할 수 없습니다. 새로운 모험을 시작해도 지난 연대기는 보존됩니다.</div><div class="actions"><button id="btn-create" class="primary">운명을 시작한다</button><button data-nav="title" class="ghost">돌아가기</button></div></div></section>
+<section class="screen" id="screen-prologue"><div class="panel chapter-prelude"><p class="tiny">모험가의 시작</p><h2 id="prologue-title">당신의 이야기</h2><div class="story prelude-story" id="prologue-text"></div><div class="actions"><button id="btn-enter-world" class="primary">이야기로 배우고 시작</button><button id="btn-cor97-skip-prologue" class="ghost" type="button">튜토리얼 건너뛰고 모험</button><button data-nav="title" class="ghost">잠시 돌아가기</button></div></div></section>
+<section id="screen-game" class="screen"><div class="mobile-game-bar" id="mobile-game-bar"><span id="mobile-hero-summary">모험가의 기록</span><button id="btn-open-side" type="button" aria-controls="side-panel" aria-expanded="false">능력·가방 열기</button></div><div class="side-scrim" id="side-scrim" aria-hidden="true"></div><div class="game-grid"><div><div class="panel"><div class="art-frame art-event"><canvas id="scene-canvas" width="480" height="140" class="scene-art" role="img" aria-label="게임 배경: 소규모 도트풍 장면"></canvas><i class="drift drift-one" aria-hidden="true"></i></div><div class="scene-head"><div><p id="scene-loc" class="tiny">로스반트</p><h2 id="scene-title">사건</h2></div><span id="run-step" class="pill">모험 1일째</span></div><div id="outcome-wrap"></div><div id="story" class="story"></div><div class="reader-footer"><span class="tiny" id="reading-status" aria-live="off"></span><button id="btn-reader-focus" class="ghost reader-focus" type="button">독서에 집중하기</button></div><button id="skip-story" class="ghost story-skip hide">이 문장 모두 보기</button><div id="choice-list" class="choices"></div></div><div class="panel"><div class="actions" style="margin-top:0"><button id="btn-shop" class="ghost hide">물품 거래</button><button id="btn-rest" class="ghost hide">소모품 사용</button><button id="btn-giveup" class="warn">모험 포기</button></div><p class="small" style="margin-top:9px">선택을 확정하면 즉시 저장됩니다. 지난 사건은 일지에서 읽을 수 있지만 되돌릴 수 없습니다.</p></div></div><aside class="stacks" id="side-panel" aria-label="모험가 상태와 소지품"><div class="panel"><div class="side-heading"><h3 id="hero-name"></h3><button type="button" id="btn-close-side" class="ghost side-close">닫기 ×</button></div><p class="tiny" id="hero-origin"></p><div class="kv"><span>체력</span><b id="hero-hp"></b></div><div class="meter"><div id="hp-bar"></div></div><div class="kv"><span>보유 금화</span><b id="hero-gold"></b></div><div class="stats" id="hero-stats"></div><p class="tiny" id="hero-tech"></p><div class="divider"></div><div class="tab-bar" id="side-tabs"><button data-side="gear" class="selected">장비</button><button data-side="inventory">가방</button><button data-side="relations">관계</button><button data-side="journal">일지</button></div><div id="side-detail"></div></div></aside></div></section>
+<section class="screen" id="screen-ending"><div class="panel"><p class="gold">하나의 생애가 끝났습니다</p><h1 id="ending-title"></h1><p id="ending-character" class="small"></p><div class="ending-quote" id="ending-story"></div><div id="ending-details"></div><div class="danger-note">이 모험은 종료되었습니다. 이어하기나 이전 시점 복원은 지원하지 않습니다.</div><div class="actions"><button data-nav="hall" class="primary">명예의 전당 확인</button><button data-nav="title">첫 화면</button></div></div></section>
+<section class="screen" id="screen-hall"><div class="panel"><h2>명예의 전당</h2><p class="small">모든 생애가 위대한 이름으로 끝나는 것은 아닙니다. 이곳은 종결된 모험의 기록이며, 이어하기 저장 공간이 아닙니다.</p><div id="hall-list"></div><div class="actions"><button data-nav="title">첫 화면으로</button></div></div></section>
+<section class="screen" id="screen-settings"><div class="panel"><h2>설정</h2><p class="small">음악·효과음을 켜고 「소리 시험 재생」을 눌러 주세요. 휴대폰에서는 무음 모드와 미디어 음량도 확인해 주세요. 음악은 사용자가 켤 때까지 기본 음소거됩니다.</p><div class="field"><label><input type="checkbox" id="set-music" style="width:auto"> 배경음악 재생</label></div><div class="field"><label><input type="checkbox" id="set-sfx" style="width:auto"> 효과음 재생</label></div><div class="field"><label for="set-track">배경음악 분위기</label><select id="set-track"><option value="auto">장면에 맞춰 자동 선택</option><option value="tavern">조용한 선술집</option><option value="journey">여행자의 길</option><option value="tension">위험한 길목</option></select></div><div class="field"><label for="set-music-volume">배경음악 음량 <span id="music-volume-value">45%</span></label><input id="set-music-volume" type="range" min="0" max="100" step="5" value="45"></div><div class="field"><label for="set-sfx-volume">효과음 음량 <span id="sfx-volume-value">55%</span></label><input id="set-sfx-volume" type="range" min="0" max="100" step="5" value="55"></div><div class="field"><label><input type="checkbox" id="set-motion" style="width:auto"> 애니메이션 줄이기</label></div><div class="field"><label><input id="set-auto-roll" type="checkbox" style="width:auto" checked/> 선택하면 주사위 자동 굴리기</label><p class="tiny">끄면 판정 전에 직접 굴리는 버튼을 누릅니다.</p></div><div class="field"><label for="set-speed">본문이 쓰이는 속도</label><select id="set-speed"><option value="0">즉시 표시</option><option value="14">빠르게 · 14ms/글자</option><option value="30">보통 · 30ms/글자</option><option value="55">느긋하게 · 55ms/글자</option><option value="90">천천히 · 90ms/글자</option><option value="140">아주 천천히 · 140ms/글자</option></select></div><div class="field"><label><input type="checkbox" id="set-visuals" style="width:auto"> 배경 그림 표시 (회사·채팅 미리보기에서는 해제 가능)</label></div><button id="audio-test" class="ghost">소리 시험 재생</button><p class="tiny">BGM은 자체 작곡하고 반복 연결을 정비한 음악이며, 다른 게임의 음악이나 음원을 사용하지 않습니다.</p><p id="audio-status" class="small" aria-live="polite">시험 재생 버튼을 눌러 작동 여부를 확인할 수 있습니다.</p><div class="field"><label for="set-font">글자 크기</label><select id="set-font"><option value="0.86rem">작게</option><option value="0.94rem">조금 작게</option><option value="1rem">기본</option><option value="1.12rem">크게</option><option value="1.24rem">아주 크게</option><option value="1.38rem">독서용 크게</option></select></div><div class="divider"></div><details><summary>개발·운영 기능</summary><p class="small">운영자용 마스터 자료실은 읽기 전용입니다. 공개 HTML에 포함된 데이터이므로 보안 기능이나 관리자 인증은 아닙니다.</p><button id="btn-master">마스터 자료실 열기</button></details><div class="actions"><button id="settings-back" class="primary">이전 화면으로</button><button data-nav="title">첫 화면으로</button></div></div></section>
+<section class="screen" id="screen-help"><div class="panel"><h2>게임 안내</h2><div class="actions"><button id="btn-cor97-help" type="button">출신별 이야기 튜토리얼 다시 보기</button></div><h3>운명의 주사위 · 두 눈의 합계</h3><p><b>4면체 + 6면체 + 능력 보정 ≥ 목표치</b>면 성공합니다. 목표치는 사건 난이도에 따라 정해집니다. 주사위로 얻을 수 있는 눈 합계는 2~10입니다. 24가지 조합에 더해 능력치의 1~9점 진행분은 아슬아슬한 판정에서 세부 숙련 보정으로 반영됩니다. 보정이 발동한 경우 결과창에 명시됩니다. 특정 인물을 설득할 때는 그 사람과의 관계가 확률에 영향을 줄 수 있습니다.</p><p>판정에 성공했다면 두 주사위의 개별 눈은 일부 보상의 질에만 영향을 줍니다. 4면체가 높으면 유리하고, 6면체가 높으면 추가 보상의 기회가 줄어들 수 있지만 기본 보상은 감소하지 않으며 <b>이미 성공한 판정이 실패로 바뀌지는 않습니다.</b></p><p>생애를 시작하기 전에는 이름과 출신, 능력치, 기술 등 모든 출발 조건을 한 번에 무작위로 뽑습니다. 이름만 직접 수정할 수 있습니다. 시작 후에는 출신·기초 기술·초기 능력치가 고정됩니다. 특별 아이템 「새 이름의 증서」를 사용하면 개명하고 이름으로 퍼진 부정적인 소문 하나를 지울 수 있지만, 과거 행동 자체는 사라지지 않습니다.</p><p>실패해도 사건에 따라 작은 품삯이나 단서를 얻을 수 있습니다. 예를 들어 울타리 수리에는 실패해도 소액의 보수를 받을 수 있습니다.</p><p class="small">능력치 0~100 중 30은 일반적인 수준, 50은 뛰어난 재능, 100은 신화적 수준을 뜻합니다. 평범한 모험가의 다섯 능력치 합은 생성 시 145~160에서 무작위로 결정됩니다. 초기 합계에 따른 추가 성장 기회는 없으며, 각 사건에서 선택한 행동과 그 결과에 따라 해당 능력치가 자동으로 성장합니다. 실패에서도 배움이 남는 경우가 있습니다.</p><p class="small" style="margin-top:10px">4면체와 6면체의 눈은 모두 높을수록 성공에 유리합니다. 다만 이미 성공한 경우, 일부 보상의 질은 4면체가 높으면 추가 보상에 유리하며 6면체가 높으면 추가 보상 가능성이 줄어듭니다. 성공 시 기본 보상은 줄어들지 않습니다. 전투의 성공 여부도 합산 판정으로 처리합니다. 실패는 곧바로 죽음을 뜻하지 않으며 체력, 재산, 사람들과의 관계 또는 이후 이야기에 영향을 줄 수 있습니다.</p><div class="divider"></div><h3>영구 사망·저장</h3><p>살아 있는 회차는 자동저장되며 이어하기가 가능합니다. 사망·은퇴·모험 포기는 회차의 영구 종료입니다. 명예의 전당은 종료된 생애의 요약만 보존하고, 이전 상태를 되살리지 않습니다. 브라우저 데이터 삭제나 임의 수정으로는 기록을 잃거나 변경할 수 있습니다.</p><div class="divider"></div><h3>야외의 위협</h3><p>야외에서는 지역 위험도와 여행 상황에 따라 다양한 짐승·괴물·인간형 적대자가 나타납니다. 도주·은신·진정·전투 중 하나를 선택할 수 있습니다. 리치·고위 악마와 같은 전승급 존재는 일반 무작위 조우에 포함되지 않습니다. 드래곤은 전승에서만 언급되며 일반 조우로 등장하지 않습니다.</p><h3>개발본 범위</h3><p>이 버전은 다섯 출신과 초급 기술·성장, 제한된 소문·서약 반응을 포함한 짧은 완결형 시험 모험입니다. 왕국 전체와 장편 분기, 긴 회차 목표는 아직 개발 중입니다.</p><div class="actions"><button data-nav="title">첫 화면으로</button></div></div></section>
+<section class="screen" id="screen-master"><div class="panel"><h2>운영자 자료실 <span class="pill">읽기 전용</span></h2><p class="small">사건·인물·아이템·출신·엔딩의 원본 데이터를 게임 안에서 확인할 수 있습니다. 미래 개발 계획과 실제 구현 상태를 구분합니다.</p><div class="actions" id="master-summary"></div><details class="info-panel"><summary>ⓘ 운영자 메모 · 판정 계산식과 보상</summary><p><b>성공:</b> d4+d6+⌊실효 능력치/10⌋+전문 기술 보정 ≥ 7+사건 난이도. 10점 미만의 능력치 잔여값은 목표에 정확히 1점 못 미쳤을 때 (잔여/10)의 확률로 +1을 부여한다. 확률 표시는 24개 기본 주사위 조합과 세부 숙련·사회적 관계 보정을 합산한 이론값이다. 기존 목표 6+난이도는 7+난이도로 조정했다. 관련 인물과의 호감도 1점당 판정 약 0.5 보정, -3~+3 범위에서 적용하며 판정 전에 상대가 식별되는 화술 선택지에만 적용한다.</p><p><b>결과의 질:</b> 성공·실패와 별개로 2×d4−d6를 계산해 일부 금화 및 아이템 접두 효과에 반영한다. 성공을 실패로 바꾸지 않는다.</p><p><b>성장:</b> 능력치는 사건별로 정해진 성공·실패 경험에서 획득한다. 별도의 자유 배분 훈련은 없다. 100점 상한. 특성은 선택한 사건을 통해 획득하며 영구 스탯과 별도로 계산한다.</p><p>실제 판정 후 각 주사위와 보정 내역은 결과의 ‘자세히’에서 확인할 수 있다.</p></details><div class="field"><label for="master-search">데이터 검색</label><input id="master-search" placeholder="이름, ID, 효과, 설명 검색" autocomplete="off"/></div><div class="tab-bar" id="master-tabs"><button data-master="items" class="selected">아이템</button><button data-master="events">사건</button><button data-master="monsters">적·몬스터</button><button data-master="npcs">NPC</button><button data-master="world">세계관</button><button data-master="species">종족·지성</button><button data-master="origins">출신</button><button data-master="endings">엔딩</button><button data-master="player">현재 모험가</button></div><div id="master-table" class="library-scroll"></div><div class="actions"><button data-nav="settings">설정으로</button></div></div></section>
+
+<section class="screen" id="screen-cor97-tutorial" aria-label="로스반트 이야기 튜토리얼">
+<div class="panel cor97-panel"><p class="cor97-meta" id="cor97-origin-label">출신별 이야기 · 연습 장면</p>
+<h2 id="cor97-title">여행 전에 들려주는 이야기</h2><p class="tiny" id="cor97-counter"></p><div id="cor97-progress" class="cor97-progress" aria-hidden="true"></div>
+<div id="cor97-origins" class="cor97-select"></div><div class="story cor97-story" id="cor97-story"></div>
+<div class="cor97-teach" id="cor97-lesson"></div><div id="cor97-demo"></div><p class="cor97-feedback" id="cor97-feedback" aria-live="polite"></p>
+<div class="cor97-actions"><button id="cor97-prev" class="ghost" type="button">이전 장면</button><button id="cor97-next" class="primary" type="button">다음 장면</button><button id="cor97-skip" class="ghost" type="button">튜토리얼 건너뛰기</button></div>
+<p class="cor97-foot">이 연습에서는 행보·HP·능력·돈·아이템·관계·주사위 기록이 전혀 변하지 않습니다. 다시 읽거나 건너뛰어도 시작 조건은 같습니다.</p></div></section>
+</main><div class="footer">COR — Chronicles of Rosvant</div></div>
+<dialog id="item-detail-dialog" aria-labelledby="item-detail-title"><h3 id="item-detail-title">물품 상세정보</h3><div id="item-detail-body" class="item-dialog-data"></div><div class="form-actions"><button type="button" id="item-detail-close" class="ghost">닫기</button></div></dialog><dialog id="rename-dialog"><h3>새 이름의 증서</h3><p>등록된 이름을 바꾸고, 옛 이름으로 퍼진 부정적인 소문 하나를 잠재울 수 있습니다. 그러나 아는 사람의 기억과 실제 행적은 바뀌지 않습니다.</p><label for="rename-name">새 이름</label><input id="rename-name" maxlength="18" autocomplete="off"/><p class="tiny" id="rename-rumor-info"></p><div class="form-actions"><button id="rename-cancel" class="ghost" type="button">취소</button><button id="rename-confirm" class="primary" type="button">증서 사용</button></div></dialog><dialog id="confirm-dialog"><h3 id="confirm-title"></h3><p id="confirm-desc"></p><div class="form-actions"><button id="confirm-cancel" class="ghost">취소</button><button id="confirm-yes" class="warn">확인</button></div></dialog><div class="toast hide" id="toast" role="status" aria-live="polite"></div>
+<script>@@COR:js/001-profile-and-core-data.js@@@@COR:js/002-choice-memory-and-early-narratives.js@@@@COR:js/003-journey-and-travel.js@@@@COR:js/004-bestiary-and-encounters.js@@@@COR:js/005-trade-crafting-and-choice-results.js@@@@COR:js/006-dice-and-roll-display.js@@@@COR:js/007-combat.js@@@@COR:js/008-visual-assets.js@@@@COR:js/009-sound-and-ambient-background.js@@@@COR:js/010-life-stories-and-endings.js@@@@COR:js/011-life-pacing-and-growth.js@@@@COR:js/012-heroic-arcs-and-expeditions.js@@@@COR:js/013-encounter-and-market-policies.js@@@@COR:js/014-settlements-and-travel-continuity.js@@@@COR:js/015-local-leads-and-provenance.js@@@@COR:js/016-guided-journeys-and-consequences.js@@</script><script>@@COR:js/017-patch-v80.js@@</script>
+<script>@@COR:js/018-patch-v81.js@@</script>
+<script>@@COR:js/019-patch-v97.js@@</script>
+ 
+<script>@@COR:js/020-patch-v99.js@@</script>
+
+
+<script>@@COR:js/021-patch-v99.js@@</script>
+
+<script>@@COR:js/022-patch-v125.js@@</script>
+<script>@@COR:js/023-patch-v126.js@@</script>
+<script>@@COR:js/024-patch-v127.js@@</script>
+
+<script>@@COR:js/025-patch-v129.js@@</script>
+
+<script>@@COR:js/026-patch-v130.js@@</script>
+
+<script>@@COR:js/027-patch-v131.js@@</script>
+
+<script>@@COR:js/028-patch-v132.js@@</script>
+<script>@@COR:js/029-patch-v133.js@@</script>
+<script>@@COR:js/030-patch-v134.js@@</script>
+<script>@@COR:js/031-patch-v135.js@@</script>
+
+<script>@@COR:js/032-patch-v138.js@@</script>
+
+<script>@@COR:js/033-patch-v138.js@@</script>
+<script>@@COR:js/034-patch-v145.js@@</script>
+
+
+<script>@@COR:js/035-patch-v145.js@@</script>
+<script>@@COR:js/036-patch-v145.js@@</script>
+<script>@@COR:js/037-patch-v145.js@@</script>
+<style id="cor146-style">@@COR:styles/021-cor146-style.css@@</style><script>@@COR:js/038-patch-v146.js@@</script><script>@@COR:js/039-patch-v151.js@@</script><script id="cor148-patch">@@COR:js/040-cor148-patch.js@@</script>
+<script id="cor149-story-patch">@@COR:js/041-cor149-story-patch.js@@</script>
+<script id="cor150-creation-prologue-patch">@@COR:js/042-cor150-creation-prologue-patch.js@@</script>
+<script id="cor151-a-water-deepening">@@COR:js/043-cor151-a-water-deepening.js@@</script>
+<script>@@COR:js/044-patch-v152.js@@</script>
+<script>@@COR:js/045-patch-v153.js@@</script>
+<script>@@COR:js/046-patch-v154.js@@</script>
+<script id="cor158-life-chronicle">@@COR:js/047-cor158-life-chronicle.js@@</script>
+<script id="cor159-ux">@@COR:js/048-cor159-ux.js@@</script><script id="cor161-linear-reading">@@COR:js/049-cor161-linear-reading.js@@</script><script>@@COR:js/050-patch-v162.js@@</script><script>@@COR:js/051-patch-v165.js@@</script>
+<script id="cor170-all-mains-interludes">@@COR:js/052-cor170-all-mains-interludes.js@@</script>
+<script id="cor172-main-skeleton">@@COR:js/053-cor172-main-skeleton.js@@</script>
+<script id="cor173-outline-adherence">@@COR:js/054-cor173-outline-adherence.js@@</script>
+<script id="cor174-story-beat-and-placement">@@COR:js/055-cor174-story-beat-and-placement.js@@</script>
+
+<script id="cor175-expanded-free-intervals">@@COR:js/056-cor175-expanded-free-intervals.js@@</script>
+<script id="cor176-auto-interval-and-prose">@@COR:js/057-cor176-auto-interval-and-prose.js@@</script><script id="cor177-editorial-depth">@@COR:js/058-cor177-editorial-depth.js@@</script><script id="cor178-story-depth">@@COR:js/059-cor178-story-depth.js@@</script><script id="cor179-hero-prose">@@COR:js/060-cor179-hero-prose.js@@</script><script id="cor180-narrative-a5-b5-c5">@@COR:js/061-cor180-narrative-a5-b5-c5.js@@</script><script id="cor181-b2-c2-prose">@@COR:js/062-cor181-b2-c2-prose.js@@</script><script id="cor182-side-enrichment">@@COR:js/063-cor182-side-enrichment.js@@</script><script id="cor183-long-side-enrichment">@@COR:js/064-cor183-long-side-enrichment.js@@</script><script id="cor184-side-enrichment">@@COR:js/065-cor184-side-enrichment.js@@</script><script id="cor185-choice-context">@@COR:js/066-cor185-choice-context.js@@</script><script id="cor186-narrative">@@COR:js/067-cor186-narrative.js@@</script><script id="cor187-encounter">@@COR:js/068-cor187-encounter.js@@</script><script id="cor188-encounter">@@COR:js/069-cor188-encounter.js@@</script><script id="cor190-narrative-repair">@@COR:js/070-cor190-narrative-repair.js@@</script><script>@@COR:js/071-patch-v191.js@@</script>
+<script id="cor227-lifecycle">@@COR:js/072-cor227-lifecycle.js@@</script>
+<script id="cor192-chapter-closure">@@COR:js/073-cor192-chapter-closure.js@@</script><script id="cor193-consequence-and-contrast">@@COR:js/074-cor193-consequence-and-contrast.js@@</script><script id="cor195-side-flow">@@COR:js/075-cor195-side-flow.js@@</script><script>@@COR:js/076-patch-v201.js@@</script><script id="cor202-aftermath-continuity-fix">@@COR:js/077-cor202-aftermath-continuity-fix.js@@</script>
+<script id="cor203-work-clarity">@@COR:js/078-cor203-work-clarity.js@@</script>
+<script id="cor204-profession-lens">@@COR:js/079-cor204-profession-lens.js@@</script>
+<script id="cor205-aftermath-preparation">@@COR:js/080-cor205-aftermath-preparation.js@@</script>
+<script id="cor206-afterchoice-clarity">@@COR:js/081-cor206-afterchoice-clarity.js@@</script>
+<script id="cor207-work-contact-visibility">@@COR:js/082-cor207-work-contact-visibility.js@@</script>
+<script id="cor208-career-recap">@@COR:js/083-cor208-career-recap.js@@</script>
+<style id="cor212-lifepath-style">@@COR:styles/022-cor212-lifepath-style.css@@</style><script id="cor212-lifepath">@@COR:js/084-cor212-lifepath.js@@</script>
+
+<style id="cor213-system-story-style">@@COR:styles/023-cor213-system-story-style.css@@</style>
+<script id="cor213-system-story">@@COR:js/085-cor213-system-story.js@@</script>
+<script id="cor214-choice-consequences">@@COR:js/086-cor214-choice-consequences.js@@</script>
+<script id="cor215-other-main-choices">@@COR:js/087-cor215-other-main-choices.js@@</script>
+
+<script id="cor216-deep-preparation">@@COR:js/088-cor216-deep-preparation.js@@</script>
+
+<script id="cor218-recovery">@@COR:js/089-cor218-recovery.js@@</script>
+<script id="cor219-side-followup">@@COR:js/090-cor219-side-followup.js@@</script>
+<script>@@COR:js/091-patch-v220.js@@</script>
+
+<style id="cor221-ending-legibility">@@COR:styles/024-cor221-ending-legibility.css@@</style>
+
+<style id="cor222-directed-style">@@COR:styles/025-cor222-directed-style.css@@</style>
+<script id="cor222-directed-flow">@@COR:js/092-cor222-directed-flow.js@@</script>
+<script id="cor223-inline">@@COR:js/093-cor223-inline.js@@</script>
+<script id="cor224-port-aftermath">@@COR:js/094-cor224-port-aftermath.js@@</script>
+<script id="cor225-lifecycle">@@COR:js/095-cor225-lifecycle.js@@</script>
+<style id="cor227-ending-css">@@COR:styles/026-cor227-ending-css.css@@</style>
+<script id="cor227-completion-hooks">@@COR:js/096-cor227-completion-hooks.js@@</script>
+<script id="cor227-eligible-candidate">@@COR:js/097-cor227-eligible-candidate.js@@</script>
+<style id="cor227-cost-clarity-style">@@COR:styles/027-cor227-cost-clarity-style.css@@</style>
+<script id="cor227-cost-clarity">@@COR:js/098-cor227-cost-clarity.js@@</script>
+<style id="cor227-water-result-style">@@COR:styles/028-cor227-water-result-style.css@@</style>
+<script id="cor227-water-result-ledger-note">@@COR:js/099-cor227-water-result-ledger-note.js@@</script>
+<style id="cor227-seed-recap-style">@@COR:styles/029-cor227-seed-recap-style.css@@</style>
+<script id="cor227-seed-recap">@@COR:js/100-cor227-seed-recap.js@@</script>
+<style id="cor227-hero-journey-style">@@COR:styles/030-cor227-hero-journey-style.css@@</style>
+<script id="cor227-hero-journey-script">@@COR:js/101-cor227-hero-journey-script.js@@</script>
+<style id="cor227-ferry-pilot-style">@@COR:styles/031-cor227-ferry-pilot-style.css@@</style>
+<script id="cor227-ferry-pilot-script">@@COR:js/102-cor227-ferry-pilot-script.js@@</script>
+<style id="cor227-history-style">@@COR:styles/032-cor227-history-style.css@@</style>
+<dialog id="cor227-history-dialog" aria-labelledby="cor227-history-heading" aria-describedby="cor227-history-note">
+ <header>
+  <h2 id="cor227-history-heading">역사 시험편</h2>
+  <p id="cor227-history-note">현재 생애와 별개입니다. 두 이야기의 진행은 이 탭에서 각각 유지되며, 탭을 닫거나 새로고침하면 처음부터 시작합니다.</p>
+  <div id="cor227-history-tools">
+   <button type="button" id="cor227-history-switch" hidden>다른 시험편 고르기</button>
+   <button type="button" id="cor227-history-close">COR 첫 화면으로 돌아가기</button>
+  </div>
+ </header>
+ <section id="cor227-history-picker" aria-label="역사 시험편 선택">
+  <article><button type="button" data-history-story="water">인수표의 빈칸</button><p>비가 내리기 전, 포구에 남겨진 자루와 인수표.</p></article>
+  <article><button type="button" data-history-story="witness">가을의 닫힌 상자</button><p>가을 저녁, 회관을 찾는 사람과 각자가 지킨 말.</p></article>
+ </section>
+</dialog>
+<script id="cor227-history-script">@@COR:js/103-cor227-history-script.js@@</script>
+<style id="cor227-a08-response-style">@@COR:styles/033-cor227-a08-response-style.css@@</style>
+<script id="cor227-a08-response-script">@@COR:js/104-cor227-a08-response-script.js@@</script>
+<style id="cor227-b11-followthrough-style">@@COR:styles/034-cor227-b11-followthrough-style.css@@</style>
+<script id="cor227-b11-followthrough-script">@@COR:js/105-cor227-b11-followthrough-script.js@@</script>
+<style id="cor227-c12-followthrough-style">@@COR:styles/035-cor227-c12-followthrough-style.css@@</style>
+<script id="cor227-c12-followthrough-script">@@COR:js/106-cor227-c12-followthrough-script.js@@</script>
+<style id="cor227-story-quality-style">@@COR:styles/036-cor227-story-quality-style.css@@</style>
+<script id="cor227-story-quality-script">@@COR:js/107-cor227-story-quality-script.js@@</script>
+<style id="cor-c5-relay-style">@@COR:styles/037-cor-c5-relay-style.css@@</style>
+<script id="cor-c5-relay">@@COR:js/108-cor-c5-relay.js@@</script>
+<style id="cor-c5-arrival-style">@@COR:styles/038-cor-c5-arrival-style.css@@</style>
+<script id="cor-c5-arrival">@@COR:js/109-cor-c5-arrival.js@@</script>
+<style id="cor-east-receipt-style">@@COR:styles/039-cor-east-receipt-style.css@@</style>
+<script id="cor-east-receipt">@@COR:js/110-cor-east-receipt.js@@</script>
+<script id="cor-c5-burden">@@COR:js/111-cor-c5-burden.js@@</script>
+<style id="cor-east-witness-style">@@COR:styles/040-cor-east-witness-style.css@@</style>
+<script id="cor-east-witness">@@COR:js/112-cor-east-witness.js@@</script>
+<style id="cor-life-nav-style">@@COR:styles/041-cor-life-nav-style.css@@</style>
+<script id="cor-life-navigation">@@COR:js/113-cor-life-navigation.js@@</script>
+
+<script id="cor-r23-cost">@@COR:js/114-cor-r23-cost.js@@</script>
+<!-- COR WATCH ADDITION START -->
+<style id="cor-watch-style">@@COR:styles/042-cor-watch-style.css@@</style>
+<dialog id="cor-watch-dialog" aria-labelledby="cor-watch-title">
+ <header id="cor-watch-head">
+  <h2 id="cor-watch-title">황금 들판의 물길 · 자동 시연</h2>
+  <p>실제 게임을 재생합니다. 앞서 합의한 상태에서 정해진 선택을 보여 주며, AI 즉흥 플레이는 아닙니다. 내 저장은 바뀌지 않습니다.</p>
+  <div id="cor-watch-tools"><button id="cor-watch-toggle" type="button" disabled>일시 정지</button><button id="cor-watch-exit" type="button">종료</button><span id="cor-watch-status" role="status"></span></div>
+  <p id="cor-watch-last"></p>
+ </header>
+ <div id="cor-watch-stage"></div>
+</dialog>
+<script id="cor-watch-demo" type="application/json">@@COR:data/spectator-checkpoint.json@@</script>
+<script id="cor-watch-engine" type="application/octet-stream">@@COR:data/spectator-engine.b64@@</script>
+<script id="cor-watch-controller">@@COR:js/115-cor-watch-controller.js@@</script>
+<!-- COR WATCH ADDITION END -->
+<style>@@COR:styles/043-cor-ui01-question.css@@</style>
+<script>@@COR:js/116-inline.js@@</script>
+<style>@@COR:styles/044-cor-ui01-mobile-menu.css@@</style>
+<template id="cor-ui01-A750">
+<svg class="cor-ui01-vista" data-scene="A750" viewBox="0 0 256 56" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="볕이 드는 황금 들판과 논밭 사이로 굽은 공동 물길">
+<path fill="#99aaa0" d="M0 0H256V56H0Z"/>
+<path fill="#c3b988" d="M0 11H256V28H0Z"/>
+<path fill="#e7ce8c" d="M196 5h5V3h11v2h5v10h-5v3h-11v-3h-5Z"/>
+<path fill="#a9b3a3" d="M4 8h51v1H4zm70 5h37v1H74zm104 7h57v1h-57z"/>
+<path fill="#647a73" d="M0 25h12l14-8h12l12 5h14l17-7h16l25 10h15l12-6h15l22 7h14l16-6h15l25 5v13H0Z"/>
+<path fill="#66794e" d="M0 29h30v-3h24v3h49v-2h27v2h36v-3h27v4h63v26H0Z"/>
+<path fill="#9b6839" d="M0 39l73-8h69L96 56H0zm256-5l-79-3h-23l-11 25h113z"/>
+<path fill="#c99b49" d="M0 43l88-12h40L67 56H0zm256-5l-80-6h-17l-3 24h100z"/>
+<path fill="#e2b764" d="M0 46l100-14h6L15 47H0zm0 7l113-20h6L10 56H0zm256-9l-82-10h-5l87 13zm0 9l-86-15h-5l86 18h5z"/>
+<path fill="#6b713e" d="M0 49l116-17 5 1L0 51zm256-8l-83-8h-4l87 10zm0 9l-90-13-3 1 93 15z"/>
+<path fill="#344c42" d="M151 25h4l3 5-5 5-14 5-3 7 20 9H91l18-12 20-6 16-5 7-4Z"/>
+<path fill="#467b78" d="M152 26h2l2 4-5 5-15 5-4 7 18 9H103l11-10 18-7 16-5 6-4Z"/>
+<path fill="#75a495" d="M148 34h4l-12 5h-6zm-17 8h8l-7 4h-9zm-12 8h21l3 2h-26z"/>
+<path fill="#e1ba7e" d="M43 25h11v5H43zm17 0h8v4h-8z"/>
+<path fill="#594736" d="M41 25l7-5 8 5zm17 0 6-5 6 5z"/>
+<path fill="#495b3d" d="M21 26h3v7h-3zm-3 0 4-6 5 6zM205 28h3v6h-3zm-3 0 5-6 4 6z"/>
+</svg>
+</template>
+<template id="cor-ui01-A751">
+<svg class="cor-ui01-vista" data-scene="A751" viewBox="0 0 256 56" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="낡은 돌 제방이 갈라져 틈으로 물이 흘러내리는 곳">
+<defs><pattern id="cor-ui01-stone" width="19" height="9" patternUnits="userSpaceOnUse"><path fill="#66635b" d="M0 0h19v9H0Z"/><path stroke="#464b49" d="M0 4.5h19M0 8.5h19M11.5 0v4M5.5 5v4"/><path stroke="#8e8776" d="M1 1.5h9m3 0h5M0 6.5h4m3 0h11"/></pattern></defs>
+<path fill="#879b97" d="M0 0H256V56H0Z"/>
+<path fill="#9da890" d="M0 11h256v13H0Z"/>
+<path fill="#526c65" d="M0 17h25l18-7h21l25 7h33l18-6h18l17 6h26l18-5h18l19 5v13H0Z"/>
+<path fill="#889151" d="M0 20h40v-2h27v3h32v-2h61v2h50v-3h24v3h22v16H0Z"/>
+<path fill="#bca665" d="M10 23h75v2H9zm98-1h49v2h-49zm80 2h61v2h-61z"/>
+<path fill="#3c6266" d="M0 28h256v28H0Z"/>
+<path fill="#31505a" d="M0 45h256v11H0Z"/>
+<path fill="#518087" d="M6 51h52v1H6zm20-5h49v1H26zm153 3h66v1h-66zm-24 5h76v1h-76z"/>
+<path fill="url(#cor-ui01-stone)" d="M0 26h35v1h36v1h24v-1h19v3h8v4h-4v5h-11v4H0zm256 0h-39v2h-36v1h-27v-2h-13v4h-7v3h7v5h9v4h106z"/>
+<path fill="#a19577" d="M0 25h35v1h36v1h24v-1h19v2H93v2H68v-2H34v-1H0zm256 0h-39v2h-36v1h-27v-2h-13v2h11v2h32v-2h33v-1h39z"/>
+<path fill="#34565a" d="M112 35h8l3-5h11l-1 5h8l-1 6 9 5 9 5 16 5h-58l-5-8 7-7Z"/>
+<path fill="#69948d" d="M124 30h8l-1 5h8l-2 6 11 7 14 8h-36l-7-8 6-8-4-3Z"/>
+<path fill="#b0cbb0" d="M127 31h4l-3 6h7l-3 5 7 4h-12l-4-4 4-4-3-1zm6 17h13v2h-14zm6 5h16v1h-16z"/>
+<path fill="#a49d84" d="M108 40h9v3h-9zm36 3h10v3h-10zm-39 7h8v2h-8z"/>
+<path fill="#526442" d="M0 46h13v3h18v3h14v4H0zm256-1h-14v4h-15v3h-16v4h45z"/>
+</svg>
+</template>
+<script>@@COR:js/117-inline.js@@</script>
+<style>@@COR:styles/045-cor223-scene-copy.css@@</style>
+<script>@@COR:js/118-inline.js@@</script>
+<style>@@COR:styles/046-cor-f01-memory.css@@</style>
+<script>@@COR:js/119-inline.js@@</script>
+<style>@@COR:styles/047-cor-f02-open.css@@</style>
+<script>@@COR:js/120-inline.js@@</script>
+<style>@@COR:styles/048-cor223-scene-copy.css@@</style>
+<script>@@COR:js/121-inline.js@@</script>
+<style>@@COR:styles/049-cor223-scene-copy.css@@</style>
+<script>@@COR:js/122-inline.js@@</script>
+<style>@@COR:styles/050-cor223-inline-result.css@@</style>
+<script>@@COR:js/123-inline.js@@</script>
+<style>@@COR:styles/051-cor-g01-prompt.css@@</style>
+<script>@@COR:js/124-inline.js@@</script>
+<style>@@COR:styles/052-cor-g02-recap.css@@</style>
+<script>@@COR:js/125-inline.js@@</script>
+<style>@@COR:styles/053-cor-g03-source.css@@</style>
+<script>@@COR:js/126-inline.js@@</script>
+<style>@@COR:styles/054-cor-g14-contract.css@@</style>
+<script>@@COR:js/127-inline.js@@</script>
+<style>@@COR:styles/055-cor-g15-pier.css@@</style><script>@@COR:js/128-inline.js@@</script>
+<script>@@COR:js/129-inline.js@@</script>
+</body></html>

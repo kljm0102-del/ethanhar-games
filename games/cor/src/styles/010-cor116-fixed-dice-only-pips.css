@@ -1,0 +1,12 @@
+
+/* COR 0.0.116: Motion only in the values/pips, never in a die's position.
+   The preexisting CSS applies both rattle and 3D tumble to animated dice. */
+.dice-stage .die,
+.dice-stage .dice-object,
+.cor29-stage .cor29-token,
+.cor29-stage.cor29-rolling .cor29-token {
+  animation:none!important;
+  transform:none!important;
+  transition:none!important;
+}
+/* Keep D4 eye centering transforms; do NOT disable transforms on the dots. */

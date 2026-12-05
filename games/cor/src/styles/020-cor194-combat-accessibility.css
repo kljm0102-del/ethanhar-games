@@ -1,0 +1,22 @@
+
+#screen-game #choice-list button.cor194-combat-choice {display:block;width:100%;text-align:left;min-height:66px;padding:13px 17px!important;background:#294438!important;color:#fff!important;border:2px solid #a8c8b3!important;white-space:normal!important;opacity:1!important;}
+#screen-game #choice-list button.cor194-combat-choice b{display:block!important;color:#fff!important;font-size:1rem!important;line-height:1.5!important;white-space:normal!important;}
+#screen-game #choice-list button.cor194-combat-choice span{display:block!important;margin-top:4px;color:#e8eee9!important;font-size:.9rem!important;line-height:1.45!important;white-space:normal!important;}
+#screen-game #choice-list button.cor194-combat-choice.cor194-dice {background:#66532f!important;border-color:#eccf8f!important;}
+#screen-game #choice-list button.cor194-combat-choice:focus-visible{outline:3px solid #ffdf96!important;outline-offset:3px;}
+#screen-game #choice-list button.cor194-combat-choice:hover{filter:brightness(1.17)}
+/* Original v193 mixed parchment foreground colors with dark battle panels. Restore legible contrast for ALL combat text. */
+body:not(.office-build) #screen-game #choice-list .cor-battle-box,
+body:not(.office-build) #screen-game #choice-list .roll-panel {background:#243129!important;border:1px solid #a9a27c!important;color:#f3eee2!important;}
+body:not(.office-build) #screen-game #choice-list .cor-battle-box :is(p,span,div,b,small,strong),
+body:not(.office-build) #screen-game #choice-list .roll-panel :is(p,span,div,b,small,strong,h3),
+body:not(.office-build) #screen-game #choice-list p.cor22-small {color:#f3eee2!important;opacity:1!important;}
+body.office-build #screen-game #choice-list .cor-battle-box,
+body.office-build #screen-game #choice-list .roll-panel{background:#fafafa!important;border:1px solid #777!important;color:#191919!important;}
+body.office-build #screen-game #choice-list .cor-battle-box :is(p,span,div,b,small,strong),
+body.office-build #screen-game #choice-list .roll-panel :is(p,span,div,b,small,strong,h3),
+body.office-build #screen-game #choice-list p.cor22-small {color:#191919!important;opacity:1!important;}
+body.office-build #screen-game #choice-list button.cor194-combat-choice,
+body.office-build #screen-game #choice-list button.cor194-combat-choice.cor194-dice {background:#fff!important;color:#111!important;border:2px solid #505050!important;}
+body.office-build #screen-game #choice-list button.cor194-combat-choice :is(b,span){color:#111!important;}
+@media(max-width:600px){#screen-game #choice-list button.cor194-combat-choice{min-height:74px;padding:14px 15px!important}}

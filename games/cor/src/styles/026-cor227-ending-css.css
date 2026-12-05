@@ -1,0 +1,5 @@
+
+body > .app[inert][aria-hidden="true"] {visibility:hidden}
+#cor192-ending .cor227-controls {display:flex;flex-wrap:wrap;gap:12px}
+body.office-build #cor192-ending .cor227-controls button { color:#111!important;background:#efefef!important;border:2px solid #333!important }
+#cor192-ending .cor227-controls button:focus-visible {outline:3px solid currentColor;outline-offset:3px}

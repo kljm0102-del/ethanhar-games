@@ -1,0 +1,10 @@
+
+#screen-game[data-cor-f02] #choice-list button.cor-f02-open{border-inline-start:4px solid #d3b67a!important}
+@media(max-width:630px){
+ #screen-game[data-cor-f02] #choice-list{gap:6px;padding:7px}
+ #screen-game[data-cor-f02] #choice-list>.cor-f01-memory{margin-bottom:0;padding:1px 2px 5px}
+ #screen-game[data-cor-f02] .cor-f01-memory p{margin-bottom:3px}
+ #screen-game[data-cor-f02] .cor-f01-memory ul{gap:3px}
+ #screen-game[data-cor-f02] .cor-f01-memory li{line-height:1.4}
+ #screen-game[data-cor-f02] #choice-list button.choice{padding:8px 12px!important;min-height:48px}
+}

@@ -1,0 +1,6 @@
+
+#cor227-a08-response{margin:12px 0;padding:11px 12px;border:1px solid var(--line,#a98657);border-radius:8px;line-height:1.55}
+#cor227-a08-response p{margin:6px 0 9px}
+#cor227-a08-response button{max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;margin:3px 6px 3px 0}
+#cor227-a08-response button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#cor227-a08-response + #choice-list .cor222-system-transition{display:none}

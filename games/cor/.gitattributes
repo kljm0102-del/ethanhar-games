@@ -1,0 +1,5 @@
+/index.html text eol=lf
+/src/*.html text eol=lf
+/src/js/*.js text eol=lf
+/src/styles/*.css text eol=lf
+/src/data/* text eol=lf

@@ -1,0 +1,6 @@
+
+#screen-game #choice-list>.cor-f01-memory{margin:0 0 2px;padding:3px 3px 8px;border-bottom:1px solid #aeb89f;color:#28382e}
+.cor-f01-memory p{margin:0 0 4px;font-size:.8rem;font-weight:700;color:#485e4b}
+.cor-f01-memory ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.cor-f01-memory li{display:flex;flex-wrap:wrap;column-gap:.6em;row-gap:1px;font-size:.88rem;line-height:1.5}
+.cor-f01-memory li b{font-weight:700}
