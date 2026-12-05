@@ -1,0 +1,14 @@
+
+.g01-study{list-style:none;margin:8px 0 14px;padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid #617a7780;border-radius:8px;background:#12232c}
+.g01-study li{display:grid;align-content:start;gap:3px;padding:6px 9px;border-left:2px solid #bfa477;color:#d0dedb;font-size:.85rem;word-break:keep-all;overflow-wrap:anywhere}
+.g01-study b,.g01-study-prepare b{color:#ffe3b2}
+.route-option .g01-study-prepare{margin:7px 0;padding:7px 9px;border:1px solid #6d9289;border-radius:6px;background:#20363b;color:#e2eee9}
+@media(max-width:560px){
+ .g01-study{grid-template-columns:1fr;gap:4px}
+ .g01-study li{padding:4px 8px}
+ .g01-study span{font-size:.8rem}
+ .g01-study+.route-options .route-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .g01-study+.route-options .route-option>*{grid-column:1/-1}
+ .g01-study+.route-options .route-option h3{grid-column:1;grid-row:1}
+ .g01-study+.route-options .route-option button{grid-column:2;grid-row:1;margin:0;align-self:center}
+}

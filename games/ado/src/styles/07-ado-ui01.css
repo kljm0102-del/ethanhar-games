@@ -1,0 +1,74 @@
+
+/* UI01 · combat readability */
+.battle-main :is(.resource-preview small,.arena .intent,.observation small,.tuning small){
+  font-size:.75rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere
+}
+.battle-main :is(.arena .actor-label,.enemy-heading .enemy-name,.combat-log p){
+  word-break:keep-all;overflow-wrap:anywhere
+}
+.battle-main .die:not(.unrolled) .pip-on{background:#17272d;box-shadow:none}
+.battle-main .die:not(.unrolled)>:is(b,small){color:#17272d}
+.battle-main .die[data-eye-state=unavailable],.quick-dice [data-eye-state=unavailable]{border:2px dashed #77534a}
+.battle-main .die[data-eye-state=selected],.quick-dice [data-eye-state=selected]{outline:3px double #f2bc67;outline-offset:2px}
+.battle-main .die:not(.unrolled)>small{font-size:.7rem;font-weight:700;margin-top:4px}
+.battle-main .die:focus-visible,.quick-dice button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.quick-dice button>small{display:block;font-size:.67rem;line-height:1.25}
+.battle-main>.hand-section .hand{display:flex;gap:10px;overflow-x:auto;align-items:stretch}
+.battle-main>.hand-section .card{
+  flex:1 0 166px;min-height:160px;height:auto;padding:8px 10px;
+  gap:4px;text-align:start;font-size:.875rem
+}
+.battle-main>.hand-section .card>:is(.card-top,strong,.condition,.effect,.card-state){
+  flex:none;min-width:0;margin:0;height:auto;max-height:none;line-height:1.42;
+  word-break:keep-all;overflow-wrap:anywhere
+}
+.battle-main>.hand-section .card>strong{padding-right:0;font-size:.95rem;min-height:0}
+.battle-main>.hand-section .card-top{font-size:.72rem;align-items:start}
+.battle-main>.hand-section .card-top>span:last-child{white-space:nowrap;color:#ffe3b2}
+.battle-main>.hand-section .card .spell-art{display:none}
+.battle-main>.hand-section .card :is(.condition,.effect,.card-state){font-size:.75rem}
+.battle-main>.hand-section .card[data-action=card]:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.battle-main>.hand-section .card .card-state{margin-top:auto;min-height:0}
+.battle-main .preview .card-effect-info{
+ display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap;
+ min-height:36px;padding:3px 7px;line-height:1.45;word-break:keep-all
+}
+.battle-main .card-effect-info small{color:#ffe0a9;font-size:.8em}
+@media(max-width:720px){
+ .battle-main>.hand-section .card{flex:0 0 166px}
+ .battle-main .preview .card-effect-info{min-height:44px}
+}
+/* UI02 · card explanations */
+#ui01-card-preview,.ui02-card-dialog{
+ background:#172932;color:#f2e7cd;border:1px solid #a78a61;border-top:3px solid #dbb681;
+ border-radius:9px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);
+ box-shadow:0 12px 36px #050b12d0;word-break:keep-all;overflow-wrap:anywhere;
+}
+#ui01-card-preview{position:fixed;z-index:40;margin:0;pointer-events:none;text-align:left}
+.ui02-preview-header,.ui02-card-header{background:#1e343e;border-bottom:1px solid #a78a6180}
+.ui02-preview-header{padding:10px 14px;display:grid;gap:3px}
+#ui01-card-preview .card-top{font-size:.74rem;color:#c2d2d6;margin:0;display:flex;justify-content:space-between;gap:.5rem}
+#ui01-card-preview .card-top span:last-child{color:#ffe3b2}
+.ui02-preview-header strong{font-size:1.06rem;line-height:1.35;color:#ffe7bb}
+.ui02-preview-scroll{display:none;color:#c2d2d6;font-size:.7rem}
+#ui01-card-preview[data-scrollable] .ui02-preview-scroll{display:block}
+.ui02-preview-body,.ui02-card-content{overflow:auto;overscroll-behavior:contain;scrollbar-color:#ac9065 #1b303b}
+#ui01-card-preview[data-pointer-scroll] .ui02-preview-body{pointer-events:auto}
+.ui02-preview-body{padding:10px 14px;display:grid;align-content:start;gap:.4rem;font-size:.84rem;line-height:1.5}
+.ui02-preview-body .spell-art{height:32px;min-height:32px;margin:0}
+.ui02-preview-body :is(.condition,.card-state){color:#c2d2d6}
+.ui02-preview-body .effect{color:#ffe7bb;font-weight:650}
+.ui02-preview-body p{margin:0;padding-top:.35rem;border-top:1px solid #a78a6145;color:#e7e3d2}
+.ui02-card-layer{padding:clamp(8px,2vmin,20px);inset:auto;overflow:hidden}
+.ui02-card-dialog.modal-panel{max-width:38rem;max-height:100%;padding:0}
+.ui02-card-header{padding:clamp(9px,2vmin,19px) clamp(12px,3vmin,24px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+.ui02-card-header h2{font-size:clamp(1.12rem,3.5vw,1.48rem);margin:0;letter-spacing:-.025em;line-height:1.3}
+.ui02-card-header p{margin:.2rem 0 0;color:#ccdbdd;font-size:.85rem;line-height:1.4}
+.ui02-card-header .close-button{position:static;float:none;min-height:44px;border-color:#a78a61;background:#203842;color:#ffe7bb}
+.ui02-card-header .close-button:hover{background:#334d56}
+.ui02-card-content{padding:clamp(12px,3vmin,24px);font-size:.94rem;line-height:1.65;color:#e7e3d2}
+.ui02-card-content p{margin:0}
+.ui02-card-content p+p{border-top:1px solid #a78a6145;margin-top:.55rem;padding-top:.55rem}
+.ui02-card-content p:first-child{color:#ffe7bb;font-weight:650}
+.ui02-card-content:focus-visible{outline:2px solid #ffd695;outline-offset:-4px}
+@media(max-height:350px){.ui02-preview-body .spell-art{display:none}}

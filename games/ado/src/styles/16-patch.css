@@ -1,0 +1,25 @@
+/* Kenney, 1-Bit Pack 1.1 (CC0). */
+.intent :is(.intent-attack,.intent-guard)::before{content:"";display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-2px;image-rendering:pixelated}
+.intent .intent-attack::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYElEQVR42rWSWxIAEAhF3cb+t5wvTUiS0bdzH6qUx8EtwMwsMAB6TVAzztcVZhiAcJR1DgsskZW7W8FynuElQYeszhY8CGh49zi8rl2S8Lq0yGncChERsu7b+/X0wXybBtqET+6xzEyZAAAAAElFTkSuQmCC)}
+.intent .intent-guard::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAc0lEQVR42q1T0QoAMQhasf//5e5pEKIuuPW2stBya/2MYMmqKgqOCDugNyJY1QIBp4gsMH/eG0GKfm/smJTL6TSJdjuALksM2ZMrKFmWAUpQDHLqA8UiEeQWxq6UE+MoT9AldhY3c9G/wCzrLC71OtpP4wMtzVwmC3kGYQAAAABJRU5ErkJggg==)}
+
+/* Direct combat: legal targets, current selection and keyboard focus. */
+.battle-main .die:not(.unrolled){background:#f1ede2;color:#17272d}
+.battle-main .die:not(.unrolled) .pip-on{background:#10252a}
+.battle-main .hand-section .hand .card.compatible:not(.selected){
+ background:#184441;border:2px solid #7de2c5;box-shadow:inset 4px 0 #7de2c5
+}
+.battle-main .die[data-eye-state=compatible],.battle-main .quick-dice [data-eye-state=compatible]{
+ background:#a9e8d5;color:#10252a;border:2px solid #287263;box-shadow:inset 0 -4px #287263
+}
+.battle-main .die[data-eye-state=unavailable]{background:#d3cec5}
+.battle-main .hand-section .hand .card.selected{
+ background:#453a24;border:3px double #ffdb85
+}
+.battle-main .die[data-eye-state=selected],.battle-main .quick-dice [data-eye-state=selected]{
+ background:#f7d68e;color:#182723;border:3px double #65450d
+}
+.battle-main .hand-section .hand .card:focus-visible,.battle-main .die:focus-visible,.battle-main .quick-dice button:focus-visible{
+ outline:3px dashed #fff;outline-offset:-4px
+}
+.battle-main .die:not(.unrolled):focus-visible,.battle-main .quick-dice :is([data-eye-state=compatible],[data-eye-state=selected]):focus-visible{outline-color:#15282e}
