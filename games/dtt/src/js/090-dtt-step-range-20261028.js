@@ -1,0 +1,2 @@
+
+document.addEventListener('DOMContentLoaded',()=>{const log=document.getElementById('changelog-box');if(log&&!document.getElementById('dtt-step-range-note'))log.insertAdjacentHTML('afterbegin','<div id="dtt-step-range-note"><b>2026-10-28 작업본 · 단계적 사거리 감소와 공성 명칭 변경</b><br>이번 턴 총 이동 1~2칸은 사거리 −1, 3~4칸은 −2, 5~6칸은 −3(최소 1). 공성 기물도 같은 감쇠를 적용합니다. 명칭: 드워프 성벽깨미 / 드워프 거석 투석기. 스탯·명중률·사거리 예산은 유지했습니다.<br><br></div>');});

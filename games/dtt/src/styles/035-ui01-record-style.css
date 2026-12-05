@@ -1,0 +1,38 @@
+
+#game-screen .dtt-rail{display:flex;flex-direction:column;min-width:0;gap:4px}
+#game-screen .dtt-rail-title{order:-9}
+#game-screen #dtt-ai-readout{order:-8}
+#game-screen :is(#rotation-panel,#action-cancel-bar,#destroy-selection-panel,#combat-selection-bar){order:-7}
+#game-screen #combat-controls{order:-5}
+#game-screen #action-controls{order:-4}
+#game-screen[data-record-phase="combat"] #action-controls{order:5}
+#game-screen .record-book{order:1;min-width:0;text-align:left;border-top:1px solid #927451;margin-top:6px;padding-top:6px}
+.record-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+#game-screen .record-head button{font-size:13px!important;min-height:32px;padding:4px 9px}
+.record-head button[hidden]{display:none!important}
+.main-layout #game-screen.active .record-book #game-log{box-sizing:border-box;width:100%;height:clamp(175px,29vh,292px);overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scroll-behavior:auto;margin:4px 0 0;padding:0 10px!important}
+#game-log .record-turn{position:sticky;top:0;z-index:1;background:#302319;border-block-end:1px solid #8f7152;color:#ead6b7;font-weight:700;font-size:13px;letter-spacing:.04em;padding:8px 0 5px}
+#game-log .v119-log-row{border-bottom:1px solid #60493670}
+#game-log .record-hit{display:block;line-height:1.37;color:#f8ead4;word-break:keep-all;overflow-wrap:anywhere}
+#game-log .record-result{color:#ead09b;font-variant-numeric:tabular-nums;font-size:.94em}
+#game-log .record-hit+.record-hit{margin-top:4px}
+#game-log .record-finish{font-weight:800;color:#ffce90}
+#game-log .v119-player{font-variant-numeric:tabular-nums}
+#game-screen :is(.log-entry-p1,.turn-banner.p1,[data-side="1"],[data-dtt-owner="1"]){--record-ink:#8ad1ff;--record-shape:circle(48%)}
+#game-screen :is(.log-entry-p2,.turn-banner.p2,[data-side="2"],[data-dtt-owner="2"]){--record-ink:#ffac83;--record-shape:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#game-screen :is(.v119-player,.record-turn,.dtt-pawn-level)::before{content:"";display:inline-block;width:.65em;height:.65em;margin-inline-end:.28em;background:var(--record-ink);clip-path:var(--record-shape);vertical-align:.03em}
+#game-screen .turn-banner{border-inline-start:5px solid var(--record-ink)}
+#game-screen .turn-banner #turn-banner-text::before{content:"";display:inline-block;width:.76em;height:.76em;margin-right:.4em;background:var(--record-ink);clip-path:var(--record-shape)}
+@media(min-width:930px){.main-layout:has(#game-screen.active){grid-template-columns:minmax(0,1fr) minmax(350px,402px)}}
+@media(max-width:600px){
+ #game-screen .dtt-rail{gap:2px;padding:6px 8px}
+ #game-screen .dtt-rail-title{font-size:16px;margin:0}
+ #game-screen .dtt-rail #combat-controls{margin:0;padding:4px;gap:4px}
+ #game-screen #combat-controls>button{order:1;flex:1 1 44%;width:auto!important;margin:0!important;min-height:44px}
+ #game-screen #combat-controls #v200-base-attack-hint{order:2;margin:0!important}
+ #game-screen #combat-controls>button[onclick="requestEndCombatPhase()"]{order:0}
+ #game-screen .record-head{min-height:32px}
+ #game-screen #combat-controls>div:first-child{margin:0!important}
+ #game-screen .record-book{margin-top:2px;padding-top:2px}
+ .main-layout #game-screen.active .record-book #game-log{height:180px}
+}

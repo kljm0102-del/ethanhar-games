@@ -1,0 +1,5 @@
+
+.v1109-build-selected{outline:3px solid #facc15!important;box-shadow:inset 0 0 0 3px #facc15,0 0 14px #facc1580!important;z-index:5}
+.v1109-destroy-selected{outline:3px solid #f87171!important;box-shadow:inset 0 0 0 3px #f87171,0 0 14px #f8717180!important;z-index:5}
+.v1109-terrain-help{display:block;width:100%;font-size:12px;line-height:1.45;color:#cbd5e1;padding:3px 0}
+.v1109-terrain-cost{font-weight:900;color:#fde68a}

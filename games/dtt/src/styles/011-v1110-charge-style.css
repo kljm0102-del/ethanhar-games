@@ -1,0 +1,6 @@
+
+#v1110-charge-display{margin:6px 0 2px;padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#111827;color:#e2e8f0;font-size:12px;line-height:1.5}
+#v1110-charge-display b{color:#facc15}
+#v1110-charge-display .charge-note{color:#94a3b8;font-size:11px}
+#v1107-ban-toast .v1107-ban-card{position:relative;padding-top:14px}
+#v1107-ban-toast button[aria-label="밴 목록 닫기"]{position:sticky;top:0;z-index:2}

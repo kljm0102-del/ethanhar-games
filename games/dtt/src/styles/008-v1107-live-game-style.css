@@ -1,0 +1,23 @@
+
+  /* Coordinates live outside the game grid so the actual playable board cells are not resized. */
+  #game-screen .board-wrapper{align-items:flex-start;}
+  #game-coordinate-frame{display:grid;grid-template-columns:24px max-content;grid-template-rows:22px max-content;grid-template-areas:"corner cols" "rows board";gap:2px;width:max-content;margin:0 auto;}
+  #game-coordinate-corner{grid-area:corner;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:10px;font-weight:800;}
+  #game-col-coordinates{grid-area:cols;display:grid;grid-template-columns:repeat(8,62px);gap:3px;padding:0 5px;box-sizing:border-box;}
+  #game-row-coordinates{grid-area:rows;display:grid;grid-template-rows:repeat(10,62px);gap:3px;padding:5px 0;box-sizing:border-box;}
+  #game-col-coordinates span,#game-row-coordinates span{display:flex;align-items:center;justify-content:center;background:#0f172a;border:1px solid #334155;border-radius:4px;color:#cbd5e1;font-size:11px;font-weight:800;}
+  #game-coordinate-frame #game-grid{grid-area:board;margin:0;}
+  /* The monster card's minimize button is deliberately placed beside, not on top of, the X. */
+  #monster-card-modal .modal-box{padding-top:48px!important;}
+  #monster-card-modal .v1101-minimize{position:absolute!important;top:10px!important;right:48px!important;float:none!important;margin:0!important;z-index:15!important;min-height:28px;}
+  #monster-card-modal .close-card-btn{top:10px!important;right:10px!important;z-index:16!important;}
+  #v1107-ban-toast{position:fixed;left:50%;top:3.5vh;transform:translateX(-50%);z-index:12000;width:min(760px,94vw);max-height:75vh;overflow:auto;display:none;pointer-events:none;}
+  #v1107-ban-toast .v1107-ban-card{pointer-events:auto;background:linear-gradient(135deg,#111827,#1e293b);border:1px solid #f87171;border-radius:14px;box-shadow:0 15px 45px #000b;padding:12px 14px;color:#e2e8f0;font-size:12px;line-height:1.55;}
+  #v1107-ban-toast h3{margin:0 0 4px;color:#fecaca;font-size:16px;}
+  #v1107-ban-toast .v1107-ban-level{margin-top:5px;color:#cbd5e1;}
+  #v1107-ban-toast .v1107-ban-level b{color:#fca5a5;display:inline-block;min-width:44px;}
+  #v1107-ban-toast button{float:right;margin:0 0 5px 8px;padding:5px 9px;font-size:11px;background:#475569;}
+  #v215-resource-panel #v107-combat-launch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #334155;}
+  #v215-resource-panel #v107-combat-launch-row .v107-combat-note{font-size:12px;line-height:1.5;color:#cbd5e1;flex:1 1 240px;}
+  #v215-resource-panel #v215-start-combat{margin:0;white-space:nowrap;background:#b45309!important;border:1px solid #f59e0b;}
+  @media(max-width:560px){#game-coordinate-frame{grid-template-columns:20px max-content;grid-template-rows:20px max-content;}#game-col-coordinates{grid-template-columns:repeat(8,62px)}#game-row-coordinates{grid-template-rows:repeat(10,62px)}#game-col-coordinates span,#game-row-coordinates span{font-size:10px}#v215-resource-panel #v107-combat-launch-row{align-items:stretch}#v215-resource-panel #v215-start-combat{width:100%;}}

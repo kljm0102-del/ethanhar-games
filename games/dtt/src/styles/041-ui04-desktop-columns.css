@@ -1,0 +1,57 @@
+
+@media (min-width:930px) {
+  .main-layout:has(#game-screen.active) {
+    --ui04-controls-height:clamp(295px,45vh,510px);
+    grid-template-rows:auto auto var(--ui04-controls-height) minmax(0,1fr);
+  }
+  .main-layout:has(#game-screen.dtt-watching.active) {
+    --ui04-controls-height:clamp(275px,33vh,312px);
+  }
+  #game-screen.active .turn-banner {
+    height:100px;
+    box-sizing:border-box;
+  }
+  #game-screen.active #turn-banner-text {
+    min-width:0;
+    max-height:100%;
+    overflow-y:auto;
+  }
+  #game-screen.active .dtt-rail {
+    box-sizing:border-box;
+    height:var(--ui04-controls-height);
+    min-height:0;
+    overflow:auto;
+    overscroll-behavior-y:contain;
+    scrollbar-gutter:stable;
+    scrollbar-color:#947454 #2a211b;
+  }
+  #game-screen.active .dtt-rail > * {flex-shrink:0}
+  #game-screen.active .dtt-rail-title {order:-12}
+  #game-screen.active #dtt-ai-readout {
+    order:-11;
+    display:block;
+    box-sizing:border-box;
+    height:4.2em;
+    margin:0 2px;
+    line-height:1.4;
+    overflow:auto;
+    white-space:pre-line;
+    overflow-wrap:anywhere;
+    overscroll-behavior-y:contain;
+    scrollbar-gutter:stable;
+  }
+  #game-screen.active .dtt-rail:focus-visible {outline:2px solid #f1cc8c;outline-offset:-3px}
+  #game-screen.active .record-book:is(:not([data-log-mode]),[data-log-mode="dock"]):not([hidden]) {
+    display:flex;
+    flex-direction:column;
+    box-sizing:border-box;
+    height:var(--ui04-record-height,80vh);
+    min-height:0;
+  }
+  #game-screen.active .record-book .record-head {flex-shrink:0}
+  .main-layout #game-screen.active .record-book:is(:not([data-log-mode]),[data-log-mode="dock"]) #game-log {
+    flex:1 1 0%;
+    height:0!important;
+    min-height:0!important;
+  }
+}

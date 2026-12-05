@@ -1,0 +1,19 @@
+
+#qa-test-lab-v183{position:fixed;inset:0;z-index:100000;display:none;background:rgba(2,6,23,.92);color:#e2e8f0;overflow:auto;padding:12px;font-family:system-ui,sans-serif}
+#qa-test-lab-v183 .qtl-wrap{max-width:1500px;margin:0 auto;background:#0b1220;border:1px solid #475569;border-radius:14px;padding:14px}
+#qa-test-lab-v183 .qtl-panel{background:#111c2f;border:1px solid #334155;border-radius:10px;padding:12px;margin:10px 0}
+#qa-test-lab-v183 .qtl-grid{display:grid;grid-template-columns:repeat(8,minmax(56px,1fr));gap:4px;overflow-x:auto}
+#qa-test-lab-v183 .qtl-cell{min-height:78px;background:#172336;border:1px solid #475569;border-radius:7px;color:#e2e8f0;padding:4px;text-align:left;cursor:pointer;font-size:11px;overflow-wrap:anywhere}
+#qa-test-lab-v183 .qtl-cell.qtl-base{background:#352b16;border-color:#eab308}
+#qa-test-lab-v183 .qtl-cell.qtl-selected{outline:3px solid #38bdf8;outline-offset:0}
+#qa-test-lab-v183 .qtl-cell .coord{font-weight:800;color:#93c5fd;display:block;margin-bottom:4px}
+#qa-test-lab-v183 .qtl-p1{color:#60a5fa;font-weight:700}#qa-test-lab-v183 .qtl-p2{color:#fca5a5;font-weight:700}
+#qa-test-lab-v183 .qtl-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#qa-test-lab-v183 label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px}
+#qa-test-lab-v183 input,#qa-test-lab-v183 select{background:#020617;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:8px;max-width:100%;min-width:80px}
+#qa-test-lab-v183 button{background:#334155;color:#f8fafc;border:1px solid #64748b;border-radius:7px;padding:8px 10px;cursor:pointer}
+#qa-test-lab-v183 button.primary{background:#075985;border-color:#0ea5e9}#qa-test-lab-v183 button.danger{background:#7f1d1d;border-color:#ef4444}
+#qa-test-lab-v183 .qtl-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+#qa-test-lab-v183 .qtl-note{font-size:12px;color:#cbd5e1;line-height:1.55}
+#qa-test-lab-v183 #qtl-log{white-space:pre-wrap;background:#020617;border-radius:8px;padding:10px;max-height:220px;overflow:auto;font-size:12px;line-height:1.55}
+@media(max-width:750px){#qa-test-lab-v183{padding:3px}#qa-test-lab-v183 .qtl-wrap{padding:7px}#qa-test-lab-v183 .qtl-grid{grid-template-columns:repeat(8,minmax(44px,1fr));min-width:430px}#qa-test-lab-v183 .qtl-board-scroll{overflow-x:auto}}

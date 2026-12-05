@@ -1,0 +1,56 @@
+
+@media (min-width:930px) {
+ body:has(#game-screen.active) {padding:12px}
+ .main-layout:has(#game-screen.active) {
+   --ui04-controls-height:clamp(250px,calc(var(--ui06-stage-space,600px) * .67),640px);
+   row-gap:7px;
+ }
+ .main-layout:has(#game-screen.dtt-watching.active) {
+   --ui04-controls-height:clamp(190px,calc(var(--ui06-stage-space,600px) * .46),380px);
+ }
+ #game-screen.active .turn-banner {height:64px;min-height:56px;padding:6px 12px}
+ #game-screen.active #turn-banner-text .v119-phase-title {display:inline;margin-inline-start:8px}
+ #game-screen.active #ui05-inspection:not(:has(article)) {
+   height:auto;display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;
+   gap:2px 12px;padding:5px 10px
+ }
+ #game-screen.active #ui05-inspection:not(:has(article)) .inspection-scroll {
+   flex:0 1 auto;scrollbar-gutter:auto
+ }
+ #game-screen.active #ui05-inspection:has(article) {height:clamp(120px,18dvh,148px)}
+ #game-screen.active .dtt-stage .board-wrapper {
+   box-sizing:border-box;container-type:size;display:grid;place-items:center;
+   height:clamp(376px,var(--ui06-board-space,66dvh),860px);
+   padding:0;margin:0;
+ }
+ #game-screen.active .board-wrapper #game-coordinate-frame {
+   --dtt-frame-pad:clamp(5px,calc((100cqh - 430px) * .05),13px);
+   --dtt-inlay:clamp(4px,calc((100cqh - 400px) * .025),7px);
+   --fit-trim:calc(2 * var(--dtt-frame-pad) + 2 * var(--dtt-inlay));
+   --dtt-tile:clamp(32px,min(calc((100cqw - var(--fit-trim) - 36px) / 8),calc((100cqh - var(--fit-trim) - 37px) / 10)),74px);
+   margin:0;
+ }
+ #game-screen.active .dtt-stage-caption {padding-block:4px}
+ #game-screen.active .dtt-rail {padding:8px;gap:4px}
+ #game-screen.active .dtt-rail-title {margin:0;font-size:19px}
+ #game-screen.active #dtt-ai-readout {height:42px}
+ #game-screen.active .dtt-rail #action-controls {align-content:start;padding:5px;gap:4px}
+ #game-screen.active .dtt-rail #action-controls>button {margin:0}
+ #game-screen.active .dtt-rail #v215-resource-panel {display:contents!important}
+ #game-screen.active .dtt-rail #v215-resource-panel>div {flex-basis:100%}
+ #game-screen.active .dtt-rail #v215-resource-panel>div:has(>#v215-ex-life-earth:enabled),
+ #game-screen.active .dtt-rail #v215-resource-panel>div:has(>#v215-skip-exchange:enabled),
+ #game-screen.active .dtt-rail #v107-combat-launch-row:has(>#v215-start-combat:enabled) {order:-2}
+ #game-screen.active .dtt-rail #v107-combat-launch-row {border:0;padding:0}
+ #game-screen.active .dtt-rail #v107-combat-launch-row:has(>#v215-start-combat:enabled) {display:contents}
+ #game-screen.active #v107-combat-launch-row #v215-start-combat:enabled {order:-2}
+ #game-screen.active #v107-combat-launch-row .v107-combat-note {order:2}
+ #game-screen.active #v11069-special-summons:has(button:enabled) {order:-1}
+ #game-screen.active .dtt-rail #v1110-charge-display {order:3}
+ .main-layout:has(#game-screen.active)>.side-panel {
+   box-sizing:border-box;max-height:max(155px,calc(var(--ui06-stage-space,600px) - var(--ui04-controls-height) - 7px));
+   min-height:0;overflow:auto;overscroll-behavior:contain
+ }
+ .main-layout:has(#game-screen.active)>.side-panel>* {flex-shrink:0}
+ #game-screen.active .record-book[data-log-mode="dock"]:not([hidden]) {height:var(--ui06-book-space,82dvh)}
+}

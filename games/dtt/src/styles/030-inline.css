@@ -1,0 +1,1 @@
+.dtt-action-actor[data-rebirth="true"] img{animation:dttRebirthGlow .42s ease-out both}@keyframes dttRebirthGlow{0%,100%{filter:none}40%{filter:drop-shadow(0 0 3px #ffc46c) brightness(1.3)}75%{filter:drop-shadow(0 0 1px #d77839)}}

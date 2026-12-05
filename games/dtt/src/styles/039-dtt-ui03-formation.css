@@ -1,0 +1,11 @@
+
+#game-screen #game-grid .dtt-stack:has(.dtt-pawn-wing) .dtt-pawn-main{width:66%;height:66%;left:9%;top:21%;transform:none;z-index:2}
+#game-screen #game-grid .dtt-stack .dtt-pawn-wing{width:52%;height:52%;left:48%;top:9%;z-index:1}
+#game-screen #game-grid .dtt-stack:has(.dtt-wing-2) .dtt-pawn-main{left:17%}
+#game-screen #game-grid .dtt-stack:has(.dtt-wing-2) .dtt-wing-1{left:0;top:8%}
+#game-screen #game-grid .dtt-stack .dtt-wing-2{left:48%;top:8%}
+#game-grid .dtt-stack .dtt-formation-actor{position:absolute;z-index:2}
+#game-grid .dtt-stack .dtt-formation-actor[data-role="support"]{z-index:1}
+#game-grid .dtt-stack:has(>.dtt-formation-actor[data-slot="0"])>[data-formation-slot="0"],
+#game-grid .dtt-stack:has(>.dtt-formation-actor[data-slot="1"])>[data-formation-slot="1"],
+#game-grid .dtt-stack:has(>.dtt-formation-actor[data-slot="2"])>[data-formation-slot="2"]{visibility:hidden}

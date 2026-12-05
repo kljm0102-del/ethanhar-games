@@ -1,0 +1,8 @@
+
+@media(max-width:600px){
+ #game-screen #game-grid .dtt-stack:has(.dtt-pawn-wing) .dtt-pawn-main{width:59%;height:59%;left:8%;top:23%}
+ #game-screen #game-grid .dtt-stack:has(.dtt-wing-2) .dtt-pawn-main{left:20%}
+ #game-screen #game-grid .dtt-stack .dtt-pawn-wing{width:43%;height:43%;left:56%;top:23%;filter:drop-shadow(0 1px 0 #947e62)}
+ #game-screen #game-grid .dtt-stack:has(.dtt-wing-2) .dtt-wing-1{left:0;top:23%}
+ #game-screen #game-grid .dtt-stack .dtt-wing-2{left:57%;top:23%}
+}

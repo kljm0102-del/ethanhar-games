@@ -1,0 +1,53 @@
+
+#turn-banner .u-tools{display:flex;align-items:center;gap:5px;flex:none}
+#turn-banner .u-tools button{min-height:36px;color:#f5e8cd;background:#403326;border:1px solid #927957;border-radius:4px;padding:5px 9px;white-space:nowrap}
+#u-audio{box-sizing:border-box;color:#f8edda;background:#30271f;border:1px solid #ac8c5b;border-radius:8px;padding:18px;width:min(370px,94vw);box-shadow:0 12px 45px #080604aa}
+#u-audio::backdrop{background:#100d0bc2}
+#u-audio header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #8e7351;padding-bottom:10px}
+#u-audio h2{margin:0;font-size:19px}
+#u-audio :is(select,button){font:inherit;font-size:14px!important;min-height:38px;margin:0;color:#fff4e5}
+#u-audio button:focus-visible,#u-audio input:focus-visible,#u-audio select:focus-visible{outline:3px solid #ffd896;outline-offset:2px}
+#u-audio #v196-bgm-controls{display:grid!important;grid-template-columns:1fr auto;gap:8px!important;margin:0!important;padding:12px 0;border-bottom:1px solid #705e49}
+#u-audio :is(#v196-bgm-volume,#v151-sfx-volume){width:104px!important}
+#u-audio #v196-bgm-controls label{grid-column:1/-1}
+#u-audio #v196-bgm-controls label::before{content:"배경음 음량";font-size:13px}
+#u-audio #sfx-toggle{margin:12px 8px 0 0!important}
+#u-audio #v151-sfx-volume-wrap{font-size:13px!important}
+#game-screen .u-roll-tray{order:-10}
+#game-screen .u-roll-tray:empty{display:none}
+#game-screen.active #dice-modal{position:relative;inset:auto;width:100%;height:auto;max-width:none;align-items:center;justify-content:flex-start;background:none;z-index:12;margin:0}
+#game-screen #dice-modal::before{content:"";position:fixed;inset:0;pointer-events:auto}
+#game-screen.dtt-watching #dice-modal::before{pointer-events:none}
+#game-screen #dice-modal .modal-box{position:relative;max-width:none!important;width:100%;box-sizing:border-box;margin:0;padding:8px 12px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:2px 10px;border:1px solid #a88b61;background:#29221c;border-radius:5px;color:#f7e8ca;text-align:left!important;box-shadow:none}
+#game-screen #dice-modal h3{grid-column:1/-1;font-size:14px!important;color:#ecd4a9!important}
+#game-screen #dice-rolling-face{font-size:32px;line-height:1.15;margin:0;padding:0;height:auto}
+#game-screen #dice-result-text{font-size:13px!important;margin:0!important}
+#game-screen #action-controls #v215-resource-panel{order:-1}
+#game-screen[data-record-phase="combat"] #action-controls{margin-block:4px}
+#game-screen .record-book #game-log{font-family:system-ui,sans-serif;line-height:1.5}
+#game-screen .record-book .v147-log-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:2px 5px;padding:6px 0;align-items:baseline}
+#game-screen .record-book .v147-summary{grid-column:3;line-height:1.45;overflow-wrap:anywhere}
+#game-screen .record-book .v147-disclosure{grid-column:3;margin-left:0}
+#game-screen .record-book .v147-disclosure[open]{grid-column:1/-1}
+#game-screen .record-book .v119-cat{white-space:nowrap}
+#game-screen .dtt-stage-caption{flex-wrap:wrap;gap:4px 12px}
+#game-screen .u-hp-key{color:#f1dfc1}
+#game-screen #game-grid .dtt-pawn-hp{color:#fff1d6;right:1px;bottom:1px;padding:1px 2px;font-weight:800;line-height:1.1;opacity:1;background:#211913}
+#game-screen #game-grid .dtt-pawn-hp::before{content:"♥";color:#f6ac98}
+#game-screen #game-grid .cell:is(.base-p1,.base-p2){aspect-ratio:auto!important;align-self:stretch;height:auto!important;min-height:0!important}
+#game-screen .dtt-keep{height:55%;width:31%;max-width:41px;clip-path:polygon(5% 4%,22% 4%,22% 18%,40% 18%,40% 4%,60% 4%,60% 18%,78% 18%,78% 4%,95% 4%,95% 33%,82% 41%,74% 67%,78% 74%,85% 78%,85% 85%,95% 88%,95% 96%,5% 96%,5% 88%,15% 85%,15% 78%,22% 74%,26% 67%,18% 41%,5% 33%);background:linear-gradient(105deg,#9e7750,#ffdf9c 46%,#b98d57 72%,#7e593d)}
+#game-screen #game-grid .base-p2 .dtt-keep{background:linear-gradient(105deg,#89665d,#f1c5aa 46%,#b18a74 72%,#6d4c43)}
+.main-layout:has(#game-screen.active) .hud-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+.main-layout:has(#game-screen.active) :is(#status-p1,#status-p2){box-sizing:border-box;width:auto!important;min-width:0!important;padding:5px 7px!important;font-size:12px!important;line-height:1.35;text-align:left}
+#game-screen #u-pending{display:block;width:100%;font-size:13px;font-weight:700;text-align:left;color:#f4dfb4;border-bottom:1px solid #8e7351;padding:2px 0}
+#u-pending[hidden]{display:none!important}
+#monster-card-modal .monster-stat-grid>div:has(:is(#card-hp,#card-atk)){border-bottom:1px solid #aa8963;padding-bottom:3px}
+@media(min-width:930px){#game-grid .dtt-stack::before{content:"⚔" attr(data-u-atk);position:absolute;z-index:4;bottom:1px;left:1px;background:#211913;color:#ffe6b7;border-radius:3px;padding:1px 3px;font:700 10px/1.1 system-ui;pointer-events:none}.main-layout:has(#game-screen.active){grid-template-columns:minmax(0,1fr) minmax(395px,448px)}}
+@media(max-width:929px){.u-atk-key{display:none}}
+@media(max-width:600px){
+ #game-screen .turn-banner .u-tools{flex-direction:column;gap:3px}
+ #game-screen #v215-resource-panel{margin:0!important}
+ #game-screen[data-record-phase="action"] .dtt-rail-title{margin-bottom:0}
+ #game-screen .dtt-stage-caption{line-height:1.2;font-size:10px}
+ #game-screen #game-grid .dtt-stack-count{font-size:8px;padding:1px;line-height:1}
+}

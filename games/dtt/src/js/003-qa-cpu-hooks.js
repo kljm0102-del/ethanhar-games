@@ -1,0 +1,1 @@
+window.__qaDualAI=false;window.__qaCPU=function(n){return Number(n)===2||(window.__qaDualAI&&Number(n)===1);};

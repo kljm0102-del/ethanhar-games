@@ -1,0 +1,14 @@
+
+.dtt-action-fx[data-effect="stone"] {
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(6% 21%,35% 0,78% 7%,100% 57%,64% 99%,18% 88%);
+}
+.dtt-action-fx[data-effect="splash"] {
+  width: 25px;
+  height: 15px;
+  clip-path: polygon(0 71%,32% 55%,23% 18%,46% 43%,72% 4%,66% 55%,100% 68%,73% 86%,28% 98%);
+}
+.dtt-action-fx[data-effect="bite"] {
+  clip-path: polygon(0 6%,53% 26%,100% 12%,75% 61%,50% 42%,23% 94%);
+}

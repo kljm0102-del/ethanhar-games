@@ -1,0 +1,22 @@
+
+#dtt-watch-controls:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem .65rem;
+  align-items:center;
+  margin:.5rem 0;
+  border:1px solid #715039;
+  border-radius:8px;
+  padding:.55rem .7rem;
+  background:#281a14;
+  color:#f1e0ca;
+}
+#dtt-watch-controls button {margin:0}
+#dtt-watch-controls label {display:flex;align-items:center;gap:.35rem}
+#dtt-watch-controls select {width:auto}
+#dtt-watch-status {margin-inline-start:auto}
+#game-screen.dtt-watching :is(#action-controls,#combat-controls,#action-cancel-bar,#combat-selection-bar,#rotation-panel,#destroy-selection-panel) {
+  display:none!important;
+}
+body:has(#game-screen.dtt-watching) #dice-modal {pointer-events:none}
+.main-layout:has(#game-screen.dtt-watching) button[onclick="giveUpGame()"] {display:none!important}

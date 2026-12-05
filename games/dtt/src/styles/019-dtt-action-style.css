@@ -1,0 +1,36 @@
+
+.dtt-action-actor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11502;
+  pointer-events: none;
+}
+.dtt-action-actor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 1px #150f15);
+}
+.dtt-action-fx {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11503;
+  width: 21px;
+  height: 12px;
+  margin: -6px 0 0 -10px;
+  pointer-events: none;
+  background: var(--action-color);
+  filter: drop-shadow(0 0 3px var(--action-color));
+  clip-path: polygon(0 85%,44% 64%,100% 4%,84% 63%,49% 97%);
+}
+.dtt-action-fx[data-effect="stab"] { clip-path: polygon(0 36%,69% 36%,69% 7%,100% 50%,69% 93%,69% 62%,0 62%); }
+.dtt-action-fx[data-effect="slash"] { clip-path: polygon(0 100%,40% 61%,72% 7%,100% 0%,85% 56%,50% 91%); }
+.dtt-action-fx[data-effect="bolt"] { width:24px; clip-path: polygon(0 29%,17% 29%,17% 43%,76% 43%,76% 23%,100% 50%,76% 77%,76% 57%,17% 57%,17% 71%,0 71%); }
+.dtt-action-fx[data-effect="fire"] { clip-path: polygon(0 45%,23% 30%,15% 0,49% 19%,69% 10%,100% 46%,79% 93%,47% 100%,24% 79%,7% 91%); }
+.dtt-action-fx[data-effect="mirror"] { clip-path: polygon(0 50%,38% 9%,72% 0,100% 47%,72% 100%,37% 94%); }
+.dtt-action-fx[data-effect="hammer"] { clip-path: polygon(0 46%,20% 46%,2% 0,33% 0,52% 33%,99% 21%,82% 55%,100% 98%,59% 76%,33% 100%,43% 70%); }
