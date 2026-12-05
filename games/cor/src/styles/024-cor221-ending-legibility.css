@@ -1,0 +1,29 @@
+
+/* v221 candidate: only correct the overlay of chapter conclusions in the office monochrome build. */
+body.office-build #cor192-ending {
+  position:fixed!important; inset:0!important; z-index:999999!important;
+  display:flex!important; justify-content:center!important; align-items:center!important;
+  padding:16px!important; overflow-y:auto!important;
+  background:rgba(0,0,0,.78)!important;
+}
+body.office-build #cor192-ending .cor192-page {
+  box-sizing:border-box!important; display:block!important; position:relative!important;
+  width:min(760px,100%)!important; max-height:90vh!important; overflow-y:auto!important;
+  margin:auto!important; padding:clamp(18px,3vw,36px)!important;
+  background:#fff!important; color:#111!important; opacity:1!important;
+  border:2px solid #222!important; border-radius:12px!important;
+  box-shadow:0 12px 45px rgba(0,0,0,.65)!important;
+}
+body.office-build #cor192-ending .cor192-eyebrow,
+body.office-build #cor192-ending h2,
+body.office-build #cor192-ending .cor192-prose {color:#111!important;background:transparent!important}
+body.office-build #cor192-ending h2 {font-weight:750!important;line-height:1.35!important}
+body.office-build #cor192-ending .cor192-prose {line-height:1.85!important;white-space:pre-line!important}
+body.office-build #cor192-ending .cor192-buttons button {
+  color:#111!important; background:#efefef!important; border:2px solid #333!important;
+  font-weight:750!important; opacity:1!important;
+}
+body.office-build #cor192-ending .cor192-buttons button:focus-visible {
+  outline:3px solid #000!important; outline-offset:3px!important;
+}
+@media(max-width:540px){body.office-build #cor192-ending{padding:8px!important}body.office-build #cor192-ending .cor192-page{max-height:95vh!important;padding:16px!important}}

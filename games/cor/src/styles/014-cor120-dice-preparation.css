@@ -1,0 +1,4 @@
+
+.cor120-preparation{border-left:3px solid var(--gold);}
+.cor120-special-note{font-weight:650;color:var(--gold);}
+@media(max-width:520px){.cor120-preparation{line-height:1.5}}

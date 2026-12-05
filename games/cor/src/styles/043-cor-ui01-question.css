@@ -1,0 +1,4 @@
+
+#choice-list .cor-ui01-question{margin:0;font-size:.94rem;line-height:1.45;font-weight:700}
+#screen-game #choice-list button.choice>.cor-ui01-memory{font-size:.87rem!important;line-height:1.4!important;font-weight:650;border-inline-start:2px solid currentColor;padding-inline-start:.5em;margin-top:4px}
+@media(max-width:630px){#screen-game #choice-list button.cor-ui01-opening{min-height:48px;padding:8px 14px!important}}

@@ -1,0 +1,4 @@
+
+/* v0.0.32 shop workbench: fits narrow mobile screens and both visual modes. */
+.cor30-craft{margin-top:15px;background:#f0e4c9!important;color:#302419!important}.cor30-craft h3,.cor30-craft-row b{color:#302419!important}.cor30-craft p,.cor30-craft .tiny{color:#65513b!important}body.office-mode .cor30-craft{background:#fff!important;color:#111!important}body.office-mode .cor30-craft h3,body.office-mode .cor30-craft b,body.office-mode .cor30-craft p{color:#111!important}.cor30-craft-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #8c7e6240}.cor30-craft-row>div{min-width:0;flex:1}.cor30-craft-row b{overflow-wrap:anywhere}.cor30-craft-row p{margin:4px 0 0}.cor30-craft-row button{flex-shrink:0;min-height:40px}
+@media(max-width:340px){.cor30-craft-row{flex-wrap:wrap}.cor30-craft-row button{margin-left:auto}}

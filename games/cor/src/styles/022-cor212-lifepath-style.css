@@ -1,0 +1,18 @@
+
+/* COR 0.0.212: narrative and career compass. Read-only. */
+.cor212-guide{margin:4px 0 18px;padding:15px;border:1px solid var(--line,#877e6a);border-radius:12px;background:rgba(128,113,83,.075);color:inherit;box-shadow:0 2px 12px #0001}
+.cor212-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.cor212-top strong{font-size:1.04rem}.cor212-top small,.cor212-muted{font-size:.8rem;opacity:.82;line-height:1.5}
+.cor212-guide p{line-height:1.5;margin:6px 0}.cor212-highlights{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.cor212-pill{font-size:.79rem;padding:4px 7px;border:1px solid var(--line,#8a8475);border-radius:15px;line-height:1.35}
+.cor212-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 6px}
+.cor212-guide .cor212-jump{font-size:.9rem;min-height:52px;padding:8px;text-align:left;background:rgba(255,255,255,.05);color:inherit;border:1px solid var(--line,#918979);border-radius:8px;cursor:pointer;line-height:1.4}
+.cor212-jump b{display:block;font-size:.87rem;margin-bottom:3px}.cor212-jump small{display:block;font-size:.74rem;opacity:.82}
+.cor212-jump:disabled{opacity:.46;cursor:not-allowed}
+.cor212-guide details{border-top:1px solid var(--line,#817663);padding-top:8px;margin-top:9px}.cor212-guide summary{cursor:pointer;font-weight:650;font-size:.92rem;color:inherit!important}
+.cor212-guide ul{padding-left:19px;margin:8px 0}.cor212-guide li{line-height:1.55;font-size:.86rem;margin:4px 0}
+.cor212-progress{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;margin:8px 0 4px}.cor212-meter{height:7px;border-radius:6px;background:#8b8c883d;overflow:hidden}.cor212-meter i{display:block;height:100%;background:#ad9366;min-width:0}
+.cor212-warning{border-left:3px solid #b59c63;padding-left:9px}
+.cor212-focus{animation:cor212-pulse 1.6s ease-in-out 2;outline:3px solid #c59a4b;outline-offset:2px}
+@keyframes cor212-pulse{0%,100%{outline-color:#c59a4b}50%{outline-color:transparent}}
+@media(min-width:750px){.cor212-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.cor212-guide{padding:12px}.cor212-top strong{font-size:.98rem}.cor212-guide .cor212-jump{min-height:58px}}

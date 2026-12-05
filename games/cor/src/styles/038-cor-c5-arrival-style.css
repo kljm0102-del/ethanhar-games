@@ -1,0 +1,9 @@
+
+#corC5Arrival{margin:1.05rem 0;padding:clamp(12px,2vw,20px);border:1px solid #74939a;border-left:3px solid #a1b1a0;border-radius:9px;background:#202925;color:#efece2;line-height:1.6;overflow-wrap:anywhere}
+#corC5Arrival h3{margin:0 0 .4em;font-size:1.1rem}#corC5Arrival p{margin:.45em 0}#corC5Arrival small{color:#ddd0aa}
+#corC5Arrival button{margin:5px 7px 4px 0;white-space:normal;max-width:100%;min-height:40px}
+#corC5Arrival summary{cursor:pointer;color:#efece2;min-height:32px}
+#corC5Arrival button:focus-visible{outline:2px solid #ffdd8e;outline-offset:2px}
+#corC5Arrival .cor-c5-arrival-places{display:flex;flex-wrap:wrap;gap:6px;margin:.65rem 0}
+#corC5Arrival .cor-c5-arrival-place{flex:1 1 145px;padding:.4rem .55rem;border:1px solid #526e66;border-radius:5px;color:#efece2}
+#corC5Arrival .cor-c5-arrival-place strong{display:block}

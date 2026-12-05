@@ -1,0 +1,24 @@
+
+/* v0.0.14 geometrically rendered canvas dice, no static SVG face, maintain mobile responsiveness */
+.dice-stage.cor14-stage{background:linear-gradient(160deg,#34372c,#24271e);border:1px solid #aa946a;box-shadow:inset 0 2px 12px #1116,0 6px 20px #0004;color:#f7e7c6;text-align:center;padding:10px 8px 12px}
+.cor14-dice-pair{display:flex;gap:4px;align-items:center;justify-content:center;margin:4px auto 0;max-width:430px}
+.cor14-die-group{flex:0 1 166px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.cor14-canvas{width:min(100%,166px);height:auto;aspect-ratio:166/156;image-rendering:auto;display:block}
+.cor14-die-caption{font-size:.9rem;letter-spacing:.01em;color:#ebddc4;margin-top:-3px}
+.cor14-die-caption strong{font-size:1.25rem;color:#ffe8a4;margin-left:3px;font-variant-numeric:tabular-nums}
+.cor14-plus{font-size:1.35rem;color:#a6a58f;align-self:center}
+.cor14-stage .die,.cor14-stage .dice-object{animation:none!important;transform:none!important}
+.cor14-stage .tiny{margin:2px 0 10px;color:#c8c0ac}
+@media(max-width:360px){.cor14-canvas{max-width:130px}.cor14-die-group{flex-basis:130px}.cor14-stage{padding-inline:5px}}
+
+
+/* COR 0.0.16 - choice-first travel board: visually distinct from manuscript narrative. */
+.cor16-travel-hub #screen-game #story{min-height:0!important;margin-bottom:5px}.cor16-travel-hub #screen-game #choice-list{margin-top:4px}.cor16-travel-hub #screen-game .scene-head h2{font-size:1.26rem;line-height:1.35;white-space:nowrap}.cor16-travel-hub #screen-game .story{line-height:1.8!important}.cor16-hub-label{font-size:.78rem;font-weight:750;letter-spacing:.035em;color:var(--sub);border-bottom:1px solid var(--line);padding:12px 2px 5px;margin-top:7px}
+.cor16-hub-choice{width:100%;text-align:left;min-height:53px;display:flex;flex-direction:column;gap:3px}
+.cor16-hub-choice b{font-size:.94rem}.cor16-hub-choice span{font-size:.78rem;font-weight:400;opacity:.83}
+.cor16-hub-choice.cor16-current{border-left-color:#c8b476;opacity:.85}.cor16-hub-choice.cor16-story{border-left-color:#dfbc71}
+.cor16-travel-note{font-size:.79rem;margin:12px 3px 3px;color:var(--sub);line-height:1.6}
+body:not(.office-build) #screen-game .cor16-hub-label{color:#66533b;border-color:#bca881}
+body:not(.office-build) #screen-game .cor16-travel-note{color:#5f523f}
+body.office-build #screen-game .cor16-hub-label,body.office-build #screen-game .cor16-travel-note{color:#333!important}
+

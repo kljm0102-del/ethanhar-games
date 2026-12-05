@@ -1,0 +1,44 @@
+
+/* COR v0.0.135 — thematic supplementary mid/final side quest rewards.
+ * No original quest choice, unique award, roll, story branching or item definition is replaced.
+ * An authored supportive first action (index 0) must succeed; avoiding the task never earns the bonus.
+ * Bonus RNG uses the existing seeded draw and is paid at most once for each quest/stage.
+ * Main route A/B/C and non-quest random encounters are untouched. */
+const COR135_GEAR=[{"id":"IT-R135A1","name":"세 장날의 가죽 길표","slot":"offhand","stat":"speech","bonus":1,"price":245,"desc":"서로 다른 장터의 개장일과 운송 약속을 표시하는 두꺼운 가죽 표지."},{"id":"IT-R135A2","name":"두 색의 여행 장막","slot":"body","stat":"agility","bonus":1,"price":250,"desc":"서로 다른 천을 겹쳐 비바람에도 색과 형태가 유지되도록 만든 외투."},{"id":"IT-R135B1","name":"수문 보수공의 청동 눈금봉","slot":"weapon","stat":"knowledge","bonus":1,"price":260,"desc":"수위와 구조물의 틈을 재면서 작업하는 보수공의 튼튼한 눈금봉."},{"id":"IT-R135B2","name":"도선장의 방수 항해표","slot":"offhand","stat":"knowledge","bonus":1,"price":255,"desc":"종이 울린 시각과 배의 통과 순서를 빠짐없이 표시한 방수 표."},{"id":"IT-R135C1","name":"북방 이정표의 흑목 부적","slot":"amulet","stat":"will","bonus":1,"price":270,"desc":"눈길에서 사람을 돌아오게 하는 길표를 작은 목재에 새긴 장식."},{"id":"IT-R135C2","name":"겨울 새의 깃매듭 후드","slot":"head","stat":"agility","bonus":1,"price":250,"desc":"겨울 숲을 떠도는 사람의 머리를 보호하도록 단단히 엮은 방한 후드."},{"id":"IT-R135C3","name":"노란 말뚝 수색대의 길장화","slot":"feet","stat":"will","bonus":1,"price":275,"desc":"수색로에서 젖은 발을 보호하고 오랜 걸음을 견디도록 수선한 장화."}];
+for(const i of COR135_GEAR){
+ if(ITEM_MAP[i.id])throw Error('COR135 item ID collision '+i.id);
+ const item={...i,rarity:'고급',kind:'gear',unique:false,traits:{},lore:{title:'실제 제작과 사용',text:i.desc+' 이름난 인물의 전용 장비라는 전승은 없다.',evidence:'COR 서브스토리의 지역 생활 소재',status:'COR 작품 전용·공통 정사 아님'}};
+ ITEMS.push(item);ITEM_MAP[item.id]=item;
+}
+const COR135_SIDE_POOL={"A:herbal":{"name":"나디아의 약솥","route":"A","mid":"A302","final":"A303","middleItems":["IT-C02","IT-C30B"],"finalItems":["IT-H04","IT-O04","IT-R06"]},"A:warehouse":{"name":"도적들의 창고","route":"A","mid":"A321","final":"A313","middleItems":["IT-M01","IT-C03"],"finalItems":["IT-W09","IT-F04","IT-O07"]},"A:errand":{"name":"버드나무 아래의 부탁","route":"A","mid":"V310","final":"V311","middleItems":["IT-C02","IT-C03"],"finalItems":["IT-A04","IT-O03","IT-B07"]},"A:cor34:1":{"name":"곡식 창고의 새 열쇠","route":"A","mid":"QA13","final":"QA14","middleItems":["IT-C02","IT-C30C"],"finalItems":["IT-O03","IT-O04","IT-R07"]},"A:cor34:2":{"name":"길드 없는 장인","route":"A","mid":"QA23","final":"QA24","middleItems":["IT-M15","IT-M01"],"finalItems":["IT-B09","IT-O06","IT-R03"]},"A:cor34:3":{"name":"옛 관문에 남은 돌","route":"A","mid":"QA33","final":"QA34","middleItems":["IT-M16","IT-M15"],"finalItems":["IT-O04","IT-A05","IT-F06"]},"A:cor37:neighbour":{"name":"문턱 아래 남은 이름","route":"A","mid":"Y37A4","final":"Y37A6","middleItems":["IT-C03","IT-C30C"],"finalItems":["IT-O03","IT-R07","IT-B02"]},"A:cor38:bridge":{"name":"비가 지난 돌다리","route":"A","mid":"Y38A3","final":"Y38A4","middleItems":["IT-M15","IT-C03"],"finalItems":["IT-F06","IT-O04","IT-W10"]},"A:cor48:grain":{"name":"창고 두 자루의 이름","route":"A","mid":"P48A03","final":"P48A05","middleItems":["IT-C30C","IT-C02"],"finalItems":["IT-R134A1","IT-R134A2","IT-O04"]},"A:cor34:cor110-market":{"name":"장날이 열리는 길","route":"A","mid":"Q110A05","final":"Q110A09","middleItems":["IT-C30C","IT-C03"],"finalItems":["IT-B02","IT-R07","IT-R135A1"]},"A:cor34:cor112-a":{"name":"옷감에 남은 두 색","route":"A","mid":"Q112A05","final":"Q112A09","middleItems":["IT-M01","IT-M15"],"finalItems":["IT-B09","IT-B07","IT-R135A2"]},"B:mill":{"name":"물레방앗간의 물","route":"B","mid":"B302","final":"B303","middleItems":["IT-M18","IT-C02"],"finalItems":["IT-O06","IT-O04","IT-W11"]},"B:inn":{"name":"아린의 여관","route":"B","mid":"B321","final":"B313","middleItems":["IT-C02","IT-C30C"],"finalItems":["IT-B07","IT-H05","IT-A03"]},"B:errand":{"name":"잠긴 수문의 부탁","route":"B","mid":"V320","final":"V321","middleItems":["IT-M15","IT-C03"],"finalItems":["IT-O06","IT-W10","IT-F05"]},"B:cor34:1":{"name":"멈춘 갑문의 사람들","route":"B","mid":"QB13","final":"QB14","middleItems":["IT-M15","IT-M18"],"finalItems":["IT-O06","IT-O07","IT-B08"]},"B:cor34:2":{"name":"서로 다른 도시의 한 표","route":"B","mid":"QB23","final":"QB24","middleItems":["IT-C02","IT-M18"],"finalItems":["IT-O03","IT-R03","IT-H05"]},"B:cor34:3":{"name":"창고의 다섯 항아리","route":"B","mid":"QB33","final":"QB34","middleItems":["IT-C02","IT-C30B"],"finalItems":["IT-R07","IT-A03","IT-O03"]},"B:cor37:shifts":{"name":"두 사람의 밤 교대","route":"B","mid":"Y37B4","final":"Y37B6","middleItems":["IT-C30C","IT-M18"],"finalItems":["IT-R134B1","IT-R134B2","IT-F05"]},"B:cor38:stair":{"name":"수면 아래의 계단","route":"B","mid":"Y38B3","final":"Y38B4","middleItems":["IT-M18","IT-M15"],"finalItems":["IT-O04","IT-W10","IT-O06"]},"B:cor48:sluice":{"name":"붉은 실을 맨 갑문","route":"B","mid":"P48B03","final":"P48B05","middleItems":["IT-C30C","IT-M18"],"finalItems":["IT-R134B1","IT-R134B2","IT-O04"]},"B:cor34:cor110-water":{"name":"빗장 너머의 목소리","route":"B","mid":"Q110B05","final":"Q110B09","middleItems":["IT-M18","IT-C30C"],"finalItems":["IT-W11","IT-O07","IT-R135B1"]},"B:cor34:cor112-b":{"name":"세 번 울린 배종","route":"B","mid":"Q112B05","final":"Q112B09","middleItems":["IT-C02","IT-M18"],"finalItems":["IT-O06","IT-F05","IT-R135B2"]},"C:shepherd":{"name":"양치기 베라의 겨울","route":"C","mid":"C302","final":"C303","middleItems":["IT-C02","IT-C30C"],"finalItems":["IT-B07","IT-H06","IT-R04"]},"C:beacon":{"name":"두 번째 봉화","route":"C","mid":"C321","final":"C313","middleItems":["IT-M16","IT-C03"],"finalItems":["IT-H06","IT-F06","IT-W12"]},"C:errand":{"name":"잃어버린 가방","route":"C","mid":"V330","final":"V331","middleItems":["IT-C03","IT-C30A"],"finalItems":["IT-B07","IT-F06","IT-A05"]},"C:cor34:1":{"name":"눈 녹는 날의 보급 수레","route":"C","mid":"QC13","final":"QC14","middleItems":["IT-C30A","IT-C30C"],"finalItems":["IT-B07","IT-O07","IT-W10"]},"C:cor34:2":{"name":"산기슭에서 지워진 이름","route":"C","mid":"QC23","final":"QC24","middleItems":["IT-M16","IT-M15"],"finalItems":["IT-A05","IT-O04","IT-F06"]},"C:cor34:3":{"name":"봉화대의 오래된 수업","route":"C","mid":"QC33","final":"QC34","middleItems":["IT-C30A","IT-M16"],"finalItems":["IT-H06","IT-W12","IT-F04"]},"C:cor36:linen":{"name":"관문 세탁장의 겨울","route":"C","mid":"Y36C4","final":"Y36C6","middleItems":["IT-M01","IT-C30A"],"finalItems":["IT-B07","IT-B09","IT-O06"]},"C:cor37:stitch":{"name":"외투 안감의 새 이름","route":"C","mid":"Y37C4","final":"Y37C6","middleItems":["IT-M01","IT-C03"],"finalItems":["IT-B09","IT-F06","IT-H06"]},"C:cor48:supply":{"name":"이름 없는 외투의 겨울","route":"C","mid":"P48C03","final":"P48C05","middleItems":["IT-C30C","IT-C30A"],"finalItems":["IT-R134C2","IT-R134C1","IT-B07"]},"C:cor34:cor110-waymark":{"name":"표지석이 가리킨 곳","route":"C","mid":"Q110C05","final":"Q110C09","middleItems":["IT-M16","IT-C30C"],"finalItems":["IT-A05","IT-F06","IT-R135C1"]},"C:cor34:cor112-c":{"name":"겨울 새의 흰 깃","route":"C","mid":"Q112C05","final":"Q112C09","middleItems":["IT-C30C","IT-M02"],"finalItems":["IT-R04","IT-H06","IT-R135C2"]},"C:cor34:cor112-d":{"name":"돌아오지 않은 발자국의 길","route":"C","mid":"Q112D05","final":"Q112D09","middleItems":["IT-M16","IT-C30A"],"finalItems":["IT-R134C1","IT-F06","IT-R135C3"]}};
+const COR135_BY_SCENE={};
+for(const [key,m] of Object.entries(COR135_SIDE_POOL)){
+ for(const [stage,id,items] of [['mid',m.mid,m.middleItems],['final',m.final,m.finalItems]]){
+  if(!EVENT_MAP[id]||COR135_BY_SCENE[id])throw Error('COR135 duplicate or absent authored scene '+id);
+  if(!items.every(item=>!!ITEM_MAP[item]))throw Error('COR135 unknown prize for '+key);
+  COR135_BY_SCENE[id]={key,stage,items};
+ }
+}
+const cor135PriorApplyChoice=applyChoice;
+applyChoice=function(index){
+ const id=state?.event,track=COR135_BY_SCENE[id];
+ const onThread=!!(track && state?.travel?.mode==='thread' && state?.travel?.activeThread===track.key && !state?.pending && !state?.combat);
+ const selection=onThread?cor105Choices(EVENT_MAP[id]).filter(validChoice)[index]:null;
+ const isSupporting=!!(selection && ((EVENT_MAP[id]?.choices||[])[0]===selection || selection.cor144Supporting===true));
+ cor135PriorApplyChoice(index);
+ // Deliberately do not reward avoiding/refusing the authored responsibility.
+ if(!onThread||!isSupporting||!state?.pending?.passed||state.status!=='active')return;
+ state.flags??={};const flag='cor135Reward_'+track.stage+'_'+track.key;
+ if(state.flags[flag])return;
+ const selectedId=track.items[draw(track.items.length)-1];
+ state.inventory.push(newInstance(selectedId));state.flags[flag]=selectedId;
+ const label=track.stage==='mid'?'중간':'최종';
+ const message=ITEM_MAP[selectedId].name+'을(를) 건네받았다.';
+ logText(message);state.pending.result+='\n\n'+message;
+ state.pending.changes=[...(state.pending.changes||[]),message];
+ if(commit())renderGame();
+};
+window.__COR135_QA__=()=>({version:VERSION,quests:Object.keys(COR135_SIDE_POOL).length,
+  stageScenes:Object.keys(COR135_BY_SCENE).length,events:EVENTS.length,items:ITEMS.length,endings:Object.keys(ENDINGS).length,
+  audit:audit()});
+

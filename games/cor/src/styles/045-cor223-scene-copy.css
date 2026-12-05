@@ -1,0 +1,26 @@
+
+#screen-game[data-cor-ui02] .scene-head{margin:13px 0 10px;padding-bottom:10px;border-bottom:1px solid #b9a785}
+body:not(.reader-focus-mode) #screen-game[data-cor-ui02] .scene-head #scene-loc{display:block!important;margin:0 0 3px;color:#635137!important;font-weight:650}
+#screen-game[data-cor-ui02] .scene-head h2{margin:0;font-size:clamp(1.52rem,2.3vw,2rem)!important;line-height:1.29;letter-spacing:-.025em!important;font-family:"Noto Serif CJK KR","Malgun Gothic",serif!important}
+#screen-game[data-cor-ui02] #story:not([hidden]),#screen-game[data-cor-ui02] #cor223-scene-copy{margin:0 0 9px!important;padding:0;max-width:62ch}
+#screen-game[data-cor-ui02] :is(#story,#cor223-scene-copy) p{margin:0 0 .75em;line-height:1.82!important;font-weight:500!important}
+#screen-game[data-cor-ui02] #story .ink-fragment{font-weight:inherit}
+#screen-game[data-cor-ui02] :is(#story,#cor223-scene-copy) p:last-child{margin-bottom:0}
+#screen-game[data-cor-ui02] .reader-footer{margin:0 0 10px}
+#screen-game[data-cor-ui02="choice"] #choice-list{margin-top:0;padding:10px;border:1px solid #b9bca3;border-radius:10px;background:#e2e6d5;gap:8px}
+#screen-game[data-cor-ui02="choice"] #choice-list button.choice{border-radius:7px;border-color:#718876!important}
+#screen-game[data-cor-ui02="choice"] .cor-ui01-question{padding:1px 2px 3px;color:#37483b}
+#screen-game[data-cor-ui02="result"] #cor223-inline-result{margin:0 0 8px;padding:14px 16px 12px;background:#edf0df;border:1px solid #a3ad89;border-left:4px solid #52765d;border-radius:8px;color:#292b21}
+#screen-game[data-cor-ui02="result"] #cor223-inline-result[data-outcome="miss"]{background:#f3e6d9;border-color:#c3a28a;border-left-color:#925842}
+#screen-game[data-cor-ui02="result"] .cor223-choice{margin-bottom:10px;font-size:.94rem;line-height:1.55}
+#screen-game[data-cor-ui02="result"] .cor223-choice-label{color:#594d38;opacity:1;font-weight:600;margin-bottom:2px}
+#screen-game[data-cor-ui02="result"] .cor223-result-title{font-size:1.17rem;margin:0 0 7px;line-height:1.4;color:#294b38}
+#screen-game[data-cor-ui02="result"] [data-outcome="miss"] .cor223-result-title{color:#723d2c}
+#screen-game[data-cor-ui02="result"] .cor223-result-text{margin-bottom:8px;line-height:1.78}
+#screen-game[data-cor-ui02="result"] .cor223-actual-effects{margin-top:9px;padding-top:7px}
+#screen-game[data-cor-ui02="result"] #choice-list{margin-top:0}
+#screen-game[data-cor-ui02="result"] #choice-list>button.primary{border-radius:7px}
+@media(max-width:630px){
+ #screen-game[data-cor-ui02="choice"] #choice-list{padding:8px}
+ #screen-game[data-cor-ui02="result"] #cor223-inline-result{padding-inline:12px}
+}

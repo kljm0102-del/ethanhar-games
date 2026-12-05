@@ -1,0 +1,5 @@
+
+.cor147-combat-style{display:flex;align-items:center;gap:9px;padding:9px;margin:8px 0;border:1px solid var(--line,#9994);border-radius:9px;background:rgba(125,125,125,.075);font-size:.87rem;}
+.cor147-combat-style p{margin:4px 0 0;line-height:1.45;}
+.cor147-hero-pixel{width:58px;height:58px;object-fit:contain;image-rendering:pixelated;flex-shrink:0;}
+@media(max-width:560px){.cor147-hero-pixel{width:46px;height:46px;}}

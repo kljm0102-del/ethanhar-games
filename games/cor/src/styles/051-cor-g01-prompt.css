@@ -1,0 +1,21 @@
+
+.cor-g01-prompt,.cor-g01-result {
+  margin:0;
+  padding:8px 11px;
+  border-inline-start:3px solid #6c856b;
+  border-radius:0 6px 6px 0;
+  background:#e8eadc;
+  color:#293f31;
+  font-size:.88rem;
+  line-height:1.5;
+}
+.cor223-answer .cor-g01-result {margin:8px 0 0}
+#screen-game #choice-list button.choice > .cor-g01-hint {
+  display:block;
+  margin-top:4px;
+  font-size:.84rem!important;
+  line-height:1.45!important;
+}
+#screen-game #choice-list button[data-cor-g01-linked] {
+  border-inline-start:4px solid #d3b67a!important;
+}

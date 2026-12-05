@@ -1,0 +1,4 @@
+
+.cor119-readiness{border-top:1px solid var(--line);margin-top:9px;padding-top:12px;font-size:.87rem;line-height:1.6}
+.cor119-readiness strong{color:var(--gold)}.cor119-readiness p{margin:4px 0}
+@media(max-width:520px){.cor119-readiness{font-size:.84rem}}

@@ -1,0 +1,61 @@
+/* COR v0.0.161 — high contrast linear text-adventure reader */
+:root{--cor161-text:#f7f6f0;--cor161-muted:#d9dfd7;--cor161-panel:#1c2622;--cor161-outline:#8da99b;--cor161-button:#294439;--cor161-active:#365a49}
+body,body button,body input,body select,body textarea,body .story,body h1,body h2,body h3,body h4{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif!important;letter-spacing:0!important}
+body{font-size:17px;line-height:1.78;color:var(--cor161-text)}
+#screen-game .game-grid>div:first-child>.panel:first-child{color:#28231e!important;border:1px solid #8e8169!important}
+#screen-game #story,#screen-game .story,#screen-prologue #prologue-text{font-size:1.13rem!important;font-weight:450;line-height:1.95!important;color:#28231e!important;max-width:75ch;margin-block:13px 20px}
+#screen-game .story p,#screen-prologue .story p{line-height:1.95!important}
+#screen-game .story-dialogue{color:#28231e!important}
+#screen-game #story{min-height:0!important;height:auto!important;margin-bottom:13px!important}
+#screen-game .scene-head #scene-loc,#screen-game .scene-head #run-step{display:none!important}
+#screen-game #choice-list button.choice>span[hidden]{display:none!important}
+#screen-game #choice-list{gap:11px}
+#screen-game #choice-list button.choice, #screen-game #choice-list button.cor161-continue{background:var(--cor161-button)!important;color:#fff!important;border:2px solid var(--cor161-outline)!important;border-radius:10px;padding:15px 18px;min-height:62px;box-shadow:none;text-shadow:none}
+#screen-game #choice-list button.choice b,#screen-game #choice-list button.choice>span{font-size:1.01rem!important;color:#fff!important;line-height:1.6!important}
+#screen-game #choice-list button.choice>span{color:#e8eee9!important}
+#screen-game #choice-list button.choice:hover:not(:disabled){background:#416753!important;outline:2px solid #c9e8d6;outline-offset:1px}
+#screen-game #choice-list button.choice:focus-visible, #screen-create button:focus-visible,#screen-prologue button:focus-visible{outline:3px solid #f0d48c!important;outline-offset:3px}
+#screen-game #choice-list button:disabled{opacity:.65}
+#screen-game .scene-head h2{font-size:1.42rem!important;font-weight:750!important;color:#28231e!important}
+#screen-game .game-grid>div:first-child>.panel:first-child .tiny,#screen-game .game-grid>div:first-child>.panel:first-child .small,#screen-game .scene-head #run-step{font-size:.92rem!important;color:#564733!important}
+#screen-game .kv,#screen-game .kv span{font-size:.94rem!important;color:#e0e9e1!important}
+#screen-game .kv b,#screen-game #hero-hp,#screen-game #hero-gold,#screen-game #hero-name{color:var(--cor161-text)!important}
+#screen-create h2,#screen-prologue h2{font-size:1.55rem!important}
+#screen-create .small,#screen-create .tiny,#screen-prologue .small,#screen-prologue .tiny{font-size:.93rem!important;line-height:1.65}
+#screen-create #cor146-stories,#screen-prologue #cor150-story-selection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#screen-create #cor146-stories .cor146-choice,#screen-prologue .cor150-story-btn{border:2px solid #879a8b!important;border-radius:9px;min-height:57px!important;background:#293a31!important;color:#fff!important;padding:12px 13px;text-align:left;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#screen-create #cor146-stories .cor146-choice b,#screen-prologue .cor150-story-btn b{font-size:1.04rem;color:#fff;text-align:center;line-height:1.45}
+#screen-create #cor146-stories .cor146-choice span,#screen-prologue .cor150-story-btn span,#screen-prologue .cor159-kind{display:none!important}
+#screen-create #cor146-stories .cor146-choice.cor146-selected,#screen-prologue .cor150-story-btn.active{border-color:#f1ce79!important;background:#375b48!important;outline:2px solid #f1ce79!important;outline-offset:0}
+#screen-create #cor146-regions .cor146-choice.cor146-selected,#screen-create #cor146-jobs .cor146-choice.cor146-selected,#screen-create #tech-options .cor161-tech.selected{outline:2px solid #f1ce79!important;background:#355745!important;color:#fff!important}
+#screen-create #tech-options .cor161-tech{background:#293a31;border:2px solid #839b8a;color:#fff;border-radius:9px;text-align:left;padding:11px;min-height:56px}
+#screen-create #tech-options .cor161-tech b{display:block;font-weight:700}
+#screen-create #tech-options .cor161-tech span{display:block;color:#e5eee7;font-size:.83rem}
+#screen-create #cor161-skip-wrap{display:flex;align-items:center;gap:12px;padding:11px 13px;margin:10px 0;border:1px solid #799183;background:#283a31;border-radius:8px;cursor:pointer}
+#screen-create #cor161-skip-wrap input{height:20px;width:20px;accent-color:#e6c57c;flex:0 0 20px}
+#screen-create #cor161-skip-wrap span{font-size:1rem;font-weight:650;color:white}
+#screen-create .reroll-quick{background:#345143;color:#fff;border:1px solid #97b2a1;font-weight:700}
+#screen-prologue #cor150-story-selection{margin-top:12px}
+#screen-game .cor161-hub{margin-top:13px;border:1px solid #658373;border-radius:10px;padding:16px;background:#202f27}
+#screen-game .cor161-hub h3{font-size:1.12rem;color:#fff;margin:0 0 9px}
+#screen-game .cor161-hub p{color:#e7efe8;font-size:1.04rem;line-height:1.8;margin:0 0 12px}
+#screen-game .cor161-hub .choice{margin-top:9px}
+#screen-game .cor161-life-menu{margin-top:10px;font-size:.94rem;color:#e6eee7}
+#screen-game .cor161-life-menu>summary{cursor:pointer;padding:7px 0;color:#e6eee7}
+#screen-game .cor161-life-menu .choice{margin-top:9px}
+#cor160-expedition,#cor160-departure-note,#cor160-journey-marker,#cor159-clue-hint,#cor159-prologue-note{display:none!important}
+#screen-game .cor80-help{display:none!important}
+#screen-game #choice-list .cor16-hub-choice>span{display:none!important}
+#screen-game .stacks .tiny,#screen-game .stacks .small,#screen-game .stacks .kv span,#screen-game .stacks p,#screen-game .stacks small{color:#e0e8df!important;font-size:.94rem!important;line-height:1.65!important}
+#screen-game .stacks button{color:#f9f9f6!important;font-size:.94rem!important}
+#screen-game #run-step{border-color:#8c7e62!important;color:#554431!important;background:#f4ead2!important}
+
+body.office-build #screen-game .cor161-hub,body.office-mode #screen-game .cor161-hub{background:#fff!important;color:#111!important;border:2px solid #666!important}
+body.office-build #screen-game .cor161-hub p,body.office-mode #screen-game .cor161-hub p{color:#111!important}
+body.office-build #screen-game #story,body.office-mode #screen-game #story,body.office-build #screen-game .story,body.office-mode #screen-game .story{color:#111!important}
+body.office-build #screen-game #choice-list button.choice,body.office-mode #screen-game #choice-list button.choice{background:#fff!important;color:#111!important;border:2px solid #555!important}
+body.office-build #screen-game #choice-list button.choice b,body.office-mode #screen-game #choice-list button.choice b,body.office-build #screen-game #choice-list button.choice>span,body.office-mode #screen-game #choice-list button.choice>span{color:#111!important}
+body.office-build #screen-game .scene-head h2,body.office-mode #screen-game .scene-head h2{color:#111!important}
+body.office-build #screen-create #cor146-stories .cor146-choice,body.office-mode #screen-create #cor146-stories .cor146-choice{background:#fff!important;color:#111!important}
+body.office-build #screen-create #cor146-stories .cor146-choice b,body.office-mode #screen-create #cor146-stories .cor146-choice b{color:#111!important}
+@media(max-width:630px){#screen-create #cor146-stories,#screen-prologue #cor150-story-selection{grid-template-columns:1fr 1fr}#screen-game #story{font-size:1.08rem!important}#screen-game #choice-list button.choice{padding:14px!important}#screen-create .cor146-choice{padding:10px!important}}

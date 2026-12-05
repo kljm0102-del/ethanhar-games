@@ -1,0 +1,4 @@
+
+/* The journey hub is not a player decision. Show scenes and choices only. */
+#cor212-guide{display:none!important}
+#choice-list .cor222-system-transition{margin:0;padding:12px 14px;font-size:.93rem;line-height:1.5;color:inherit;border-left:3px solid #9b855a}

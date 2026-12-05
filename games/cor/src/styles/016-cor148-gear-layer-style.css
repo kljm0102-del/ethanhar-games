@@ -1,0 +1,9 @@
+
+/* COR 0.0.148: portrait+equipment visual layers, noninteractive. */
+.cor148-figure{display:inline-block;position:relative;width:160px;height:160px;flex:0 0 auto;max-width:100%;aspect-ratio:1;vertical-align:middle;isolation:isolate;overflow:hidden;}
+.cor148-root-sprite,.cor148-equipment-svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;object-fit:contain;}
+.cor148-equipment-svg{image-rendering:pixelated;overflow:visible;}
+#cor147-combat-style .cor148-figure{width:96px;height:96px;}
+.cor22-figure .cor148-figure{width:100%;height:100%;}
+@media(max-width:480px){#cor147-combat-style .cor148-figure{width:76px;height:76px;}}
+

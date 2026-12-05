@@ -1,0 +1,5 @@
+
+#corEastWitness{margin:1rem 0;padding:clamp(12px,2vw,19px);border:1px solid #7a887d;border-left:3px solid #a5b19a;border-radius:8px;background:#242c24;color:#f1ebe1;line-height:1.55;overflow-wrap:anywhere}
+#corEastWitness p{margin:.45em 0}#corEastWitness h3{margin:0 0 .4em;font-size:1.06rem}
+#corEastWitness button,.corEastWitnessTravel{margin:5px 6px 4px 0;max-width:100%;min-height:40px;white-space:normal}
+#corEastWitness button:focus-visible,.corEastWitnessTravel:focus-visible{outline:2px solid #e2cd9f;outline-offset:2px}

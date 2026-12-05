@@ -1,0 +1,5 @@
+
+#cor227-b11-followthrough{margin:11px 0;padding:10px 12px;border:1px solid var(--line,#a98657);border-radius:8px;line-height:1.55}
+#cor227-b11-followthrough p{margin:5px 0 8px}
+#cor227-b11-followthrough button{max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#cor227-b11-followthrough button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
