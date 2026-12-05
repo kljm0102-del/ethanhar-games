@@ -1,0 +1,9 @@
+
+/* v1.39: direct, accessible 7-speed control; mobile dock mirrors the header. */
+.mobileWithdrawLine{display:flex;margin-top:5px}.mobileWithdrawLine button{width:100%;min-height:33px;padding:5px 8px;font-size:12px;background:#2b3d42;color:#e2ded1;border:1px solid #688b80;border-radius:6px}.mobileWithdrawLine button:disabled{opacity:.45}
+.speedChooser,.dockSpeedChooser{display:inline-flex;align-items:center;gap:5px;color:#f6ddab;font-size:12px;font-weight:700;white-space:nowrap}
+.speedChooser select,.dockSpeedChooser select{border:1px solid #8aada7;border-radius:8px;background:#203b42;color:#fff4dd;padding:6px 4px;font-weight:700;max-width:112px;min-height:33px;cursor:pointer}
+.speedChooser select:focus-visible,.dockSpeedChooser select:focus-visible{outline:3px solid #f8d084;outline-offset:2px}
+.dockSpeedChooser select{max-width:82px;min-height:40px;padding:7px 1px;font-size:12px}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:570px){.speedChooser{font-size:11px}.speedChooser select{max-width:88px;padding:5px 2px}.mobileDockState{font-size:10px}}

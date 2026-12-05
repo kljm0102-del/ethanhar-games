@@ -1,0 +1,17 @@
+
+#reworkRecipeBook summary{font-weight:800;color:#e7c58a;cursor:pointer}
+#reworkRecipeContents{max-height:360px;overflow-y:auto;scrollbar-color:#536a76 transparent;padding:8px 0}
+.reworkRecipeSubtitle{font-size:12px;color:#d3e6e5;margin:10px 0 8px;font-weight:700}
+.reworkRecipeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.reworkRecipeCard{display:flex;align-items:center;min-width:0;border:1px solid #405663;background:#13242f;border-radius:8px;padding:5px;gap:6px}
+.reworkRecipeCard b{font-size:12px;color:#f3dfb3}.reworkRecipeCard small{display:block;font-size:10px;color:#bad0d4;line-height:1.45}
+.reworkMini{flex:none;object-fit:contain;image-rendering:pixelated;background:#15242f;border-radius:5px}
+.reworkHoverTitle{margin-top:5px;border-top:1px solid #536877;padding-top:5px;color:#e5c28b;font-weight:750;font-size:11px}
+.reworkHoverItem{display:flex;align-items:center;gap:5px;padding:2px 0;font-size:11px;line-height:1.2}
+.reworkHoverItem .reworkMini{width:33px;height:33px}
+.reworkHoverNote{font-size:11px;color:#b7cbd1}
+#unitTooltip{max-height:290px;overflow-y:auto;max-width:250px;min-width:190px}
+.reworkMapArt{position:absolute;left:8px;top:8px;z-index:1;pointer-events:none;opacity:.7}
+.reworkMapArt img{width:108px;height:75px;object-fit:cover;image-rendering:pixelated;border:1px solid #b8d1cf;border-radius:7px;box-shadow:0 2px 8px #10191f99}
+#conversionPanel{display:none!important}
+@media(max-width:760px){.reworkRecipeGrid{grid-template-columns:1fr}.reworkMapArt img{width:76px;height:54px}.reworkMapArt{left:4px;top:4px}#unitTooltip{max-width:210px}}

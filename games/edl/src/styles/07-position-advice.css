@@ -1,0 +1,21 @@
+
+#positionAdvice{margin-top:5px;padding:5px 7px;border-left:2px solid #8bb9aa;background:#0e242a;border-radius:4px;font-size:10px;line-height:1.45}
+.conversionPanel{margin-top:6px;padding:5px 7px;border-radius:6px;background:#102b30;border:1px solid #466c6a;font-size:11px}
+.conversionPanel summary{cursor:pointer;color:#e7d19e;font-weight:700}
+.conversionPanel select{width:100%;padding:5px;background:#162e36;color:#f3f7ef;border:1px solid #607979;border-radius:5px;margin:4px 0}
+.conversionPanel button{width:100%;padding:5px;margin:3px 0;font-size:11px}
+.conversionPanel .micro{display:block;font-size:10px;line-height:1.4;margin-top:3px}
+.conversionForecast{margin-top:7px;padding:7px;border:1px solid #547377;border-radius:5px;background:#19373b;color:#d9e4de;font-size:10.5px;line-height:1.5}
+.conversionForecast strong{color:#f5d994}
+.conversionForecast .forecastWarning{color:#f3bfae}
+.conversionForecast .forecastPositive{color:#b8e7be}
+
+.mergeAssist{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}.mergeAssist button{font-size:11px;padding:6px 9px;flex:0 0 auto}.mergeAssist .micro{flex:1 1 95px;font-size:10px}
+
+.stage3Control{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:7px;margin:8px 0}
+.stage3Control button{font-size:11px;padding:8px}
+.stage3Card{background:#112b35;border:1px solid #385561;border-radius:7px;padding:8px;margin:6px 0;font-size:11px;line-height:1.55}
+.stage3Card strong{color:#e7cc8f}
+.stage3Card button{font-size:10px;padding:5px 8px;margin:4px 5px 0 0}
+.stage3Card em{color:#b9d6d1;font-style:normal}
+.stage3Rule{font-size:11px;line-height:1.6;white-space:pre-wrap;color:#c2ddd9}

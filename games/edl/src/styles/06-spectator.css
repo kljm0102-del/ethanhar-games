@@ -1,0 +1,68 @@
+
+#edl-watch-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#101a22}
+#edl-watch-tools{position:fixed;left:50%;transform:translateX(-50%);z-index:10000;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 10px;box-sizing:border-box;width:min(550px,calc(100vw - 16px));border:1px solid #bc9761;border-radius:10px;background:#09131b;color:#fff3d2;box-shadow:0 4px 20px #000b}
+#edl-watch-tools div{flex:1;min-width:0;font-size:13px}#edl-watch-tools small{display:block;color:#becbce}
+#edl-watch-tools button{white-space:nowrap;min-height:36px}
+@media(max-width:450px){#edl-watch-tools{gap:6px;padding:6px}#edl-watch-tools div{font-size:11px}#edl-watch-tools button{padding:4px 7px;font-size:12px}}
+/* Front board: one primary status row, secondary material in a disclosure. */
+.brand:has(.frontNotes){flex-wrap:wrap;gap:7px;align-items:center}
+.frontNotes{margin-left:auto;font-size:12px}
+.frontNotes>summary{cursor:pointer;width:max-content;margin-left:auto;padding:5px 9px;border:1px solid #597680;border-radius:7px;background:#172e3a;color:#e4efef}
+.frontNotes[open]{flex-basis:100%;padding:7px;border:1px solid #375662;border-radius:8px;background:#102630}
+.frontNotes .topActions,.frontNotes .frontCounts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.frontNotes .reworkMapArt{position:static;opacity:1;margin-top:7px}
+.frontNotes .frontMobileOps{display:none}
+.frontBoard{min-width:0}
+.frontBoard .stats{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);align-items:stretch}
+.frontBoard #summonBtn{min-width:0;line-height:1.25}
+.frontBoard>.firstRunGuide{margin:0 0 5px;padding:5px 8px;min-height:43px}
+.recruitNumbers{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}
+.recruitNumbers strong{margin:0}
+#g02FieldTicket{margin-top:3px;min-height:36px;text-align:left}
+#g03BossPrep{margin-top:3px;border-top:1px solid #82b5a866;padding-top:2px}
+#g03BossPrep summary{cursor:pointer;color:#e4f4ed;min-height:28px;padding:3px 0}
+#g03BossPrep p{margin:2px 0 5px}
+#g01RationChoice{margin:6px 0 0;padding:6px 8px;border:1px solid #66867c;border-radius:8px;background:#15343a;color:#e1efe9}
+#g01RationChoice strong,#g01RationChoice span{display:block}
+#g01RationChoice button{margin-top:4px;min-height:36px}
+@media(max-width:570px){
+ .frontBoard>.firstRunGuide{min-height:0;padding:2px 6px;margin-bottom:3px}
+ .frontBoard>.firstRunGuide:not(.recruitBlocked) #recruitStep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .frontBoard .stats{grid-template-columns:1fr .76fr .67fr 1fr 1.35fr}
+ .frontBoard .stat{padding:4px 3px}
+ .frontBoard .stat span,.frontBoard #summonBtn{font-size:10px}
+ .frontBoard #summonBtn{padding:4px 3px}
+ .frontNotes .frontMobileOps{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+ .frontNotes .frontMobileOps .warehouseMergeActions{flex-basis:100%}
+ .mobileDockReserves:has(.mobileEmpty){display:none}
+}
+/* The player reads the boss state next to the field, without covering its posts. */
+.frontBoard>.bossTelegraph{position:relative;inset:auto;z-index:auto;width:100%;margin:0 0 5px;padding:5px 8px;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"name skill limit" "ability effect limit" "track track track";gap:2px 10px;align-items:center}
+.frontBoard>.bossTelegraph .bossTelegraphName{grid-area:name}
+.frontBoard>.bossTelegraph .bossTelegraphSkill{grid-area:skill}
+.frontBoard>.bossTelegraph .bossTelegraphTimer{grid-area:ability}
+.frontBoard>.bossTelegraph .bossTelegraphEffect{grid-area:effect}
+.frontBoard>.bossTelegraph .bossTelegraphTrack{grid-area:track;height:3px}
+.frontBoard>.bossTelegraph :is(.bossTelegraphSkill,.bossTelegraphTimer,.bossTelegraphEffect,.bossTelegraphTrack){margin:0}
+.frontBoard:has(>.bossTelegraph:not([hidden])) .bossStatus{display:none}
+#bossLimitHud{grid-area:limit;display:grid;gap:2px;border:1px solid #d8ae78;border-radius:8px;padding:3px 7px;background:#2e2520;color:#f8e9ca;font-size:11px;line-height:1.15;white-space:nowrap}
+#bossLimitHud[hidden]{display:none}
+#bossLimitHud strong{font-size:14px;font-variant-numeric:tabular-nums}
+#bossLimitHud[data-urgent="true"]{border-color:#ffad93;background:#492728}
+#endOverlay .endDialog{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#endOverlay[data-cause="enemy-cap"] #endTag{color:#ffab9b}
+#endOverlay[data-cause="boss-time"] #endTag{color:#f5ce82}
+#endOutcome{margin:3px 0 8px;color:#e0edf0;font-weight:650;line-height:1.4}
+#endOverlay .actions{margin:8px 0 10px;gap:5px}
+#endOverlay .actions button{min-height:40px}
+@media(max-width:570px){
+ #endOverlay{padding:8px}
+ #endOverlay .endDialog{padding:11px}
+ #endOverlay h2{font-size:20px;line-height:1.25;margin:2px 0 4px}
+ #endOutcome{font-size:12px}
+ #endOverlay .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #endOverlay .actions button{font-size:12px;padding:5px}
+ #endOverlay #reviewBtn{grid-column:1/-1;justify-self:start;min-height:36px}
+ #endOverlay .endArt svg{height:72px}
+}
+@media(max-width:570px){.frontBoard>.bossTelegraph{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name limit" "skill limit" "ability effect" "track track";gap:2px 6px}.frontBoard>.bossTelegraph .bossTelegraphEffect{font-size:10px;text-align:right}#bossLimitHud strong{font-size:12px}}
