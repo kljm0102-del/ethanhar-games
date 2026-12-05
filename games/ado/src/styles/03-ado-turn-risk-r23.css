@@ -1,0 +1,4 @@
+
+.ado-turn-risk{display:block;margin:.42rem 0 .2rem;padding:.36rem .48rem;border-inline-start:3px solid #e1b45f;border-radius:.26rem;background:#30291e;color:#ffe5ad;font-size:.83rem;line-height:1.45;overflow-wrap:anywhere}
+.ado-turn-risk[data-turn-risk="certain"]{border-color:#ef9992;background:#382228;color:#ffdad3}
+.ado-turn-risk strong{display:block}

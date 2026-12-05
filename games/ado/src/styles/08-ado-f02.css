@@ -1,0 +1,13 @@
+
+.casting .f01-cast-context{display:grid;gap:4px;margin:0 0 5px;font-size:.74rem;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.casting .f01-cost{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;color:#dbe6e5}
+.casting .f02-mode{border:1px solid #657875;border-radius:4px;padding:1px 5px;background:#20363c;color:#dfedeb}
+.casting .f02-mode[data-mode=normal]{border-color:#6f9e8f;color:#bbebda}
+.casting .f02-mode[data-mode=forced]{border-color:#d9a46d;color:#ffdaaf}
+.casting .f02-mode[data-mode=shortage]{border-color:#bf8776;color:#ffd3c4}
+.casting .f01-intent{display:none}
+@media(max-width:720px),(max-height:620px){
+ .casting .f01-cast-context{padding:5px 8px;border:1px solid #657875;border-left:2px solid #e39a75;border-radius:5px;background:#192c35}
+ .casting .f01-intent{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0;color:#dbe6e5;font:inherit}
+ .casting .f01-intent b{color:#ffcbb1}
+}

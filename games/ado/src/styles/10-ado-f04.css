@@ -1,0 +1,12 @@
+
+.casting .f04-turn-tools{margin:0 0 5px;padding:0 0 5px;border-bottom:1px solid #65787570}
+.f04-turn-links,.casting .f04-forecast:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px}
+.battle-main button.f04-jump{min-height:30px;padding:3px 8px;border-color:#6e898b;background:#1c313a;color:#d9e9e9;font-size:.74rem}
+.battle-main button.f04-jump:hover{background:#304b55}
+.casting .f04-forecast{margin:4px 0 0;color:#e8dbd2;font-size:.74rem;line-height:1.4}
+.casting .f04-forecast b{color:#ffcbb1}
+.battle-main [data-turn-point]:focus-visible{outline:2px solid #f0d59f;outline-offset:2px}
+@media(max-width:999px){
+ .battle-main:has(.f04-turn-tools)>:is(.dice-panel,.casting){position:static;box-shadow:none}
+}
+@media(max-width:720px){.battle-main button.f04-jump{min-height:44px}}

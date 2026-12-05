@@ -1,0 +1,12 @@
+const __module29=(()=>{
+const {RELICS}=__module0;
+const {effectRange,rangeText}=__module8;
+const {modern}=__module17;
+function relicDescription(id,r){if(id==='shard'&&modern(r))return `각 전투 첫 턴에 방어 ${rangeText(effectRange(6))} 획득.`;if(id==='coil'&&modern(r))return `반동 기본 피해를 4에서 2로 낮춥니다. 현재 난이도에서 반동 1회당 HP ${rangeText(effectRange(2,r.difficulty==='forbidden'?1.25:r.difficulty==='deep'?1.10:1))} 감소 · 방어 무시.`;if(id==='compass'&&modern(r))return '눈 6을 포함한 공격 카드의 기본 피해 +2. 이후 난이도·상성 보정이 적용됩니다.';return RELICS[id].text;}
+function relicMedallion(id){return `<span class="relic-medallion" aria-hidden="true"><span>${RELICS[id].icon}</span></span>`;}
+function relicAward(r){let text=r.screen==='reward'?r.lastRelic:r.screen==='eventResult'?r.eventResult:null;if(typeof text!=='string'||!text)return '';let id=Object.keys(RELICS).find(id=>text.startsWith(RELICS[id].name));if(!id)return text.startsWith('중복 유물')?`<section class="relic-compensation"><b>유물 중복 보상</b><p>${text}</p><small>새 유물 대신 회복을 받았습니다.</small></section>`:'';let source=r.screen==='eventResult'?'탐사 사건에서 회수':r.combat?.type==='midboss'?'관문 수호자 처치 보상':r.combat?.type==='elite'?'정예 적 처치 보상':'전투 특별 보상',suffix=text.slice(RELICS[id].name.length);return `<section class="relic-award" aria-label="유물 획득"><div>${relicMedallion(id)}</div><div><span class="eyebrow">RELIC RECOVERED · 유물 획득</span><small class="relic-source">${source}</small><h2>${RELICS[id].name}</h2><p>${relicDescription(id,r)}</p><strong class="relic-confirmed">✓ 이미 획득 · 이번 탐험 동안 유지</strong><small>카드와 별도 보상 · 덱에 섞이지 않으며 조건에 따라 자동 적용</small>${suffix?`<p class="relic-supply">${suffix.replace(/^ · /,'')}</p>`:''}</div></section>`;}
+function relicCollection(r){return `<section class="relic-collection"><h2>보유 유물 ${r.relics.length}개</h2><p>이번 탐험 동안 유지되는 장비입니다. 카드를 뽑거나 주사위를 배정할 필요 없이 조건에 따라 효과가 적용됩니다.</p><div class="relic-gallery">${r.relics.map(id=>`<article class="relic-item">${relicMedallion(id)}<div><h3>${RELICS[id].name}</h3><p>${relicDescription(id,r)}</p></div></article>`).join('')||'<p>아직 획득한 유물이 없습니다. 정예·관문 전투나 탐사 사건에서 회수할 수 있습니다.</p>'}</div></section>`;}
+function relicStrip(r){return r.relics.length?`<div class="relic-strip" aria-label="보유 유물"><b>유물 ${r.relics.length}</b>${r.relics.map(id=>`<button data-action="relicInfo" data-relic="${id}" title="${relicDescription(id,r)}"><span aria-hidden="true">${RELICS[id].icon}</span> ${RELICS[id].name}</button>`).join('')}</div>`:'';}
+
+return {relicDescription,relicMedallion,relicAward,relicCollection,relicStrip};
+})();

@@ -1,0 +1,6 @@
+
+.f03-next,.f03-basic-path{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;color:#cee1e1;font-size:.74rem;line-height:1.4}
+.f03-basic-path{margin:5px 0}
+.battle-main button.f03-route{min-height:30px;padding:3px 8px;border-color:#779795;background:#233a42;color:#edebdb;font:inherit}
+.battle-main button.f03-route:hover{background:#34535a}
+@media(max-width:720px){.battle-main button.f03-route{min-height:44px}}

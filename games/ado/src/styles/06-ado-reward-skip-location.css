@@ -1,0 +1,3 @@
+
+.mobile-reward-skip-location{display:none}
+@media(max-width:480px){.victory-panel .wide-reward-pick-copy{display:none}.victory-panel .mobile-reward-skip-location{display:inline}}

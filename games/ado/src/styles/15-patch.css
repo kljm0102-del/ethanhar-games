@@ -1,0 +1,7 @@
+
+@media(max-width:430px){
+ .combat-title:has(~ .combat-layout .enemy-panel .roll-button){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%);align-items:center;gap:2px 6px;padding-block:4px}
+ .combat-title:has(~ .combat-layout .enemy-panel .roll-button) .eyebrow{grid-column:1/-1}
+ .combat-title:has(~ .combat-layout .enemy-panel .roll-button) .combat-trait{width:100%;min-width:0}
+ .enemy-panel .roll-button{display:block;width:100%;min-height:44px;margin-top:6px}
+}
