@@ -31,3 +31,25 @@ test('manifest includes each extracted dependency before its consumer',()=>{
   }
   for(const p of [...m.scripts,...m.styles]) assert.ok(readFileSync(new URL('../'+p,import.meta.url)).length>0);
 });
+
+test('data catalogs resolve starting decks, stories, conditions and event rewards', () => {
+  const data = runInNewContext([
+    source('src/data/base-data.js'),
+    source('src/data/story-data.js'),
+    source('src/data/heroes.js'),
+    '({ ...__module0, ...__module5, heroes: ADO_HEROES })'
+  ].join('\n'));
+  assert.deepEqual(Object.keys(data.heroes).sort(), Object.keys(data.HERO_STORIES).sort());
+  for (const id of [...data.STARTER, ...Object.values(data.heroes).flatMap(hero => hero.deck)]) {
+    assert.ok(Object.hasOwn(data.CARDS, id), id);
+  }
+  for (const card of Object.values(data.CARDS)) {
+    assert.ok(Object.hasOwn(data.CONDITIONS, card.condition), card.condition);
+  }
+  for (const event of data.EVENTS) {
+    for (const option of event.options) {
+      if (option.card) assert.ok(Object.hasOwn(data.CARDS, option.card), option.card);
+      if (option.relic) assert.ok(Object.hasOwn(data.RELICS, option.relic), option.relic);
+    }
+  }
+});
