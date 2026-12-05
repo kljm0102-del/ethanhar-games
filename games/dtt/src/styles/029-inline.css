@@ -1,0 +1,1 @@
+.dtt-wyvern-arc{position:fixed;pointer-events:none;z-index:99;border-top:2px solid #c3b39b;border-radius:65%;animation:dttWyvernSlip .38s ease-out both}@keyframes dttWyvernSlip{0%{opacity:0;transform:translate(-14%,12%) rotate(-26deg)}35%{opacity:.76}100%{opacity:0;transform:translate(18%,-34%) rotate(-8deg)}}

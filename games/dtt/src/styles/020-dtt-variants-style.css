@@ -1,0 +1,10 @@
+
+.dtt-action-fx[data-variant="alternate"] {
+  height: 16px;
+  filter: brightness(1.23) drop-shadow(0 0 4px var(--action-color));
+}
+.dtt-action-fx[data-effect="bolt"][data-variant="alternate"] { width: 30px; }
+.dtt-action-fx[data-effect="fire"][data-variant="alternate"] { width: 26px; }
+.dtt-action-fx[data-effect="mirror"][data-variant="alternate"] {
+  clip-path: polygon(0 50%,30% 10%,43% 45%,74% 0,100% 50%,74% 100%,43% 55%,30% 90%);
+}

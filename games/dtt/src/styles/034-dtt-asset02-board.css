@@ -1,0 +1,9 @@
+
+/* Brown Leather, Rob Tuytel / Poly Haven, CC0. Plain floor squares only. */
+#game-screen #game-grid .cell:is([class="cell light"],[class="cell dark"]){
+ background-color:#a48b6e;
+ background-image:url(data:image/webp;base64,UklGRs4CAABXRUJQVlA4IMICAACQDQCdASpAAEAAPqlOoEwmJCMiJhqqcMAVCWkziJ4VAST60FqUDxAGaCNHOjnQnZvKYYScZnjbINBsnn8TTZPPP/tQp5kr44tp55jYCOwBIkS61DCneGca28dvkpc8T5eS7RO/z7aUIo5QPQ8LsappowrsbpAA52wef2lpF7FpuHYLoRF8NcsFS0b4Av+yeI/Eb1WdprJ9XvWF3sIXHq6aNfb/g35922wtadIdgRimHdTggvwJlSW+UPo3g5LXSsuxItxxFMThW50qWMaWcX+LGEEjcwAzLBNljXb28Fx7OHygOWdTPHTnqeagg/prjMd3BJvqUV9YJ1gM7l9bMLHPPJfkHTK9KfipdlRdPg+POAEmRvZj0B2BCnIfZ47C22jTClChVvFhF98XNqU9DvRsjZ01bJ4xE2NOc3gG9iEX+/P5wK6IDWgZuZNkPzICx1Gai+MWFbiawAOvH8LqEvilqTiWFThXNaCsyS4igZ3cOMgjR3v1LeC3Sk5jH1D/1NKXu1192RrKw3RdR7iCKm9w7ux3AR0CJcwqLBJhXqUyiU1YJ1Dtxl9OeqGLUdpHe+k7u13XKZZ1Z9xTbhqInqcR+Z2vqlQasKg0qLpkkh5S5bxXmiPS0a24Ji4Cc0UmAKIOTyl6L0/txOUme4gab3UKHHMZEDxosA0mKGtNAqUUSWKHNBOcB5i9bcPkivaWkXrilORWnOfyvJThtLikDDZdc+6eoIHw7FUTF8bq6TONhOTidHp7i2zl8+igP+FPWDUBwCkmGcd0Vf6blL5oRnrQg1oM7cc4wT+6muY/DOjlC+Zy+K+oTWxKW17EySSWAE2FkGUp28iEpYtKzjsGj6INUYEAYRe80CDVGfwP0ukEF/nk27pGOEMWlVTZfIMAsh6frKx61elW1+eTlhwDUcZKZogXP8ufh/lV+w2/dbNIAAAA);
+ background-size:68px 68px;
+ background-blend-mode:soft-light;
+}
+#game-screen #game-grid .cell[class="cell dark"]{background-color:#78614e}

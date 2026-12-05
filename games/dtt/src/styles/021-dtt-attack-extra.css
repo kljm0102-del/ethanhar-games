@@ -1,0 +1,28 @@
+
+.dtt-action-fx[data-effect="sweep"] {
+  width: 24px;
+  height: 32px;
+  margin: 0;
+  transform-origin: 0 0;
+  background: linear-gradient(165deg,#fffdf0 7%,#fff6d7 52%,#e8dbba90 94%);
+  filter: none;
+  clip-path: path("M 3 0 C 17 4 26 20 5 32 C 15 19 15 12 3 0 Z");
+}
+.dtt-action-fx[data-effect="charge"] {
+  width: 27px;
+  height: 16px;
+  clip-path: polygon(0 0,39% 20%,47% 37%,85% 16%,100% 48%,85% 78%,47% 61%,39% 82%,0 100%,24% 50%);
+}
+.dtt-action-fx[data-effect="fire-fan"] {
+  width: 31px;
+  height: 22px;
+  clip-path: polygon(0 50%,43% 34%,62% 8%,100% 0,82% 32%,100% 50%,82% 68%,100% 100%,62% 91%,43% 66%);
+}
+.dtt-action-fx[data-effect="mirror-ring"] {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  box-shadow: inset 0 0 0 4px var(--action-color);
+  border-radius: 50%;
+  clip-path: none;
+}

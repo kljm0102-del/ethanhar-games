@@ -1,0 +1,4 @@
+
+#r23-inspect[hidden],#r24-board-return[hidden]{display:none!important}
+#r24-board-return{display:block;min-height:44px;margin:6px auto 0;color:#cffafe}
+#r23-inspect[aria-pressed="true"]{outline:2px solid #67e8f9;outline-offset:1px;color:#cffafe}

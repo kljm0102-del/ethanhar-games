@@ -1,0 +1,23 @@
+
+  body{padding:12px;font-size:15px}
+  .main-layout{max-width:1600px;gap:18px;align-items:stretch}
+  .container{width:min(850px,calc(100vw - 560px));padding:18px}
+  .side-panel{width:min(520px,calc(100vw - 900px));padding:18px;gap:10px}
+  .grid{grid-template-columns:repeat(8,64px);grid-template-rows:repeat(10,64px);gap:3px;padding:5px}
+  .cell{font-size:20px}
+  .turn-banner{padding:9px 12px;font-size:16px;margin-bottom:8px}
+  .player-status-card{font-size:14px;padding:9px 11px;line-height:1.55}
+  .log-box-side{font-size:14px;line-height:1.58;height:440px;max-height:54vh;padding:12px}
+  .log-box-side .log-detail-toggle{font-size:13px!important}
+  .control-panel{padding:9px;gap:5px;margin-top:7px}
+  .control-panel button{font-size:14px;padding:10px 12px;margin:3px}
+  #v215-resource-panel{font-size:14px!important;padding:8px!important;gap:6px!important;margin:4px 0!important}
+  #v215-resource-panel button{font-size:14px;padding:9px 11px}
+  #v215-resource-note{font-size:13px!important;line-height:1.35}
+  .title-version-row{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+  .title-version-row h1{margin:0;font-size:27px}
+  .title-version-row .version{font-size:12px;margin:0;white-space:nowrap}
+  #game-log>div{padding:3px 0}
+  @media (min-width:1500px){.grid{grid-template-columns:repeat(8,67px);grid-template-rows:repeat(10,67px)}.container{width:880px}.side-panel{width:540px}}
+  @media (min-width:901px) and (max-width:1199px){.main-layout{flex-direction:column;align-items:center}.container,.side-panel{width:min(100%,900px)}.grid{grid-template-columns:repeat(8,56px);grid-template-rows:repeat(10,56px)}.log-box-side{height:300px;max-height:38vh}}
+  @media (max-width:900px){body{padding:5px}.main-layout{flex-direction:column;gap:8px}.container,.side-panel{width:100%!important;max-width:100%;padding:9px!important;border-radius:10px}.title-version-row{gap:7px;margin-bottom:7px}.title-version-row h1{font-size:22px}.title-version-row .version{font-size:10px}.grid{width:100%;max-width:100%;box-sizing:border-box;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(10,auto);gap:2px;padding:3px}.cell{aspect-ratio:1/1;min-width:0;font-size:clamp(11px,3.2vw,17px);border-radius:4px}.board-wrapper{width:100%;margin:4px 0;overflow-x:visible}.turn-banner{font-size:13px;padding:7px 8px;margin-bottom:5px}.player-status-card{font-size:12px;line-height:1.45;padding:6px}.log-box-side{height:180px!important;max-height:28vh!important;font-size:13px!important;line-height:1.45;padding:8px}.control-panel{padding:6px!important;gap:3px!important}.control-panel button,#v215-resource-panel button{font-size:12px;padding:8px 8px;margin:2px}.hud-container{gap:5px}.side-panel{gap:8px}}

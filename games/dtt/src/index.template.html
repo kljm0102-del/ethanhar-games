@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script>@@DTT_JS:001-field-abilities@@</script>
+<script id="dtt-presentation-rng-20261028">@@DTT_JS:002-dtt-presentation-rng-20261028@@</script><script>@@DTT_JS:003-qa-cpu-hooks@@</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>브린홀트의 유희 · v1.10.190 · 하드 전술 후보</title>
+    <style>@@DTT_CSS:001-inline@@</style>
+<style id="v116-readability-layout-patch">@@DTT_CSS:002-v116-readability-layout-patch@@</style>
+
+<style id="v180-ui-style">@@DTT_CSS:003-v180-ui-style@@</style>
+<script id="dtt-sprite-assets">@@DTT_JS:004-dtt-sprite-assets@@</script>
+<style id="dtt-entry-style">@@DTT_CSS:004-dtt-entry-style@@</style>
+<style id="dtt-title-scene">@@DTT_CSS:005-dtt-title-scene@@</style>
+</head>
+<body>
+<section id="dtt-opening" role="dialog" aria-modal="true" aria-labelledby="dtt-opening-title">
+  <div class="dtt-opening-content">
+    <p class="dtt-kicker">에단하르</p>
+    <h2 id="dtt-opening-title"><span>브린홀트의</span> <span>유희</span></h2>
+    <p class="dtt-opening-subtitle">주사위로 길을 놓고, 기물로 상대의 본진을 공략하세요.</p>
+    <button type="button" id="dtt-enter" disabled>선술집 들어가기 <span aria-hidden="true">→</span></button>
+    <div class="dtt-opening-audio">
+      <button type="button" id="dtt-opening-music" class="dtt-menu-music" title="난롯가의 빈자리">선술집 음악 켜기</button>
+    </div>
+  </div>
+</section>
+
+
+<div id="dtt-app" class="main-layout" hidden inert>
+    <div class="container">
+        <h1>🎲 브린홀트의 유희</h1>
+        <div class="version">ver. 1.10.83 · QA 테스트 작업대·현행 몬스터 도감</div>
+
+        <div id="main-menu" class="screen active">
+<div class="dtt-lobby-layout">
+<div class="dtt-lobby-hero">
+  <div class="dtt-lobby-copy">
+    <span class="dtt-kicker">에단하르 · 전술 보드게임</span>
+    <h2><span>브린홀트의</span> <span>유희</span></h2>
+    <p>주사위를 굴리고, 길을 열고, 기물을 보내 상대의 본진을 공략하세요.</p>
+  </div>
+  <div class="dtt-lobby-pawns" aria-hidden="true" id="dtt-lobby-pawns"></div>
+</div>
+<section class="dtt-lobby-actions" aria-labelledby="dtt-lobby-actions-title">
+<h3 id="dtt-lobby-actions-title">대결 선택</h3>
+<div class="dtt-modes">
+  <button class="dtt-mode dtt-mode-primary" onclick="openAiSelectModal()"><strong>AI와 대결</strong><span>난이도와 선공을 선택합니다.</span><span class="dtt-arrow" aria-hidden="true">→</span></button>
+  <button class="dtt-mode" id="dtt-watch-start" type="button"><strong>AI 대 AI 관전</strong><span>하드 AI 두 팀의 대국을 자동으로 봅니다.</span><span class="dtt-arrow" aria-hidden="true">→</span></button>
+  <button class="dtt-mode" onclick="startLocalGame()"><strong>로컬 2인 대결</strong><span>한 화면에서 교대로 플레이합니다.</span><span class="dtt-arrow" aria-hidden="true">→</span></button>
+</div>
+<nav class="dtt-lobby-links" aria-label="대기실 메뉴">
+  <button onclick="openTutorial()">튜토리얼</button>
+  <button onclick="openRulebook()">룰북</button>
+  <button onclick="openRosterModal()">기물 도감</button>
+  <button onclick="openWorldLore()">선술집 이야기</button>
+  <button type="button" id="dtt-lobby-music" class="dtt-menu-music" title="난롯가의 빈자리">선술집 음악 켜기</button>
+</nav>
+</section>
+</div>
+<details class="dtt-lobby-more">
+  <summary>운영 도구 및 업데이트 이력</summary>
+  <div class="dtt-lobby-links">
+    <!-- OPERATOR-ONLY: WORLD BIBLE MENU START -->
+    <button class="operator-bible-button" onclick="openOperatorWorldBible()">운영자 설정집</button>
+    <!-- OPERATOR-ONLY: WORLD BIBLE MENU END -->
+    <button onclick="openOperatorAILab('watch')">이전 AI 실험실</button>
+  </div>
+            <div class="changelog" id="changelog-box">
+                <b>ver. 1.10.33 (2026-10-13) - AI 자원 주사위 보정 및 난이도 역할 조정</b><br> - <b>[AI 주사위]</b> 보정 없음/소폭/대폭 선택을 유지하되, 노말·하드에 같은 확률 분포를 적용합니다. 소폭은 눈 3 확률을 약 38.33%, 대폭은 약 43.33%로 제한해 50%를 넘지 않게 했습니다.<br> - <b>[난이도]</b> 노말·하드의 차이는 주사위 확률이 아니라 AI 전략·플레이스타일로 구분합니다. 이지 AI와 인간 플레이어는 균등 확률을 유지합니다. 승률·체감 난이도는 실제 플레이 테스트가 필요합니다.<br><br>                <b>ver. 1.10.30 (2026-10-13) - AI 주력 전술 성향 실험 및 규칙 정합성 감사</b><br> - <b>[인수인계]</b> 사용자가 직접 요청하지 않아도 장기적으로 중요한 기획·운영 맥락을 먼저 알리고 기록하는 원칙을 추가했습니다. 사용자가 제외를 요청하면 반영합니다.<br> - <b>[개발 계획]</b> 규칙 정합성, 핵심 플레이 회귀 테스트, AI 품질, 신규 사용자 학습성, 배포판 분리, 저장/이어하기 필요성을 후속 점검 후보로 기록했습니다. 아직 확정된 기능 요구사항은 아닙니다.<br> - <b>[AI]</b> 대국마다 주력 소환 성향(저비용 압박/균형/고급 전력/상대 대응)을 선택해 소환 후보 선호도를 조정합니다. 난이도별 분포를 다르게 설정했으며, 규칙·비용·전투 수치는 변경하지 않았습니다.<br> - <b>[감사]</b> 룰북-코드 소환 규칙 충돌과 AI 특수능력 처리의 한계를 기록했습니다. 미사용 코드 여부를 증명하지 못한 패치 블록은 삭제하지 않았습니다.<br><br>                <b>ver. 1.10.28 (2026-10-13) - 운영자 인수인계 기준 추가 및 공개 세계관 표현 정리</b><br> - <b>[인수인계]</b> AI·밸런스·컨셉·코드 변경 원칙, 데이터 기준, 테스트·미해결 이슈를 운영자 전용 설정집에 추가했습니다.<br> - <b>[세계관]</b> 공개 이야기에서 레벨별 소환 제한을 확정적으로 말하는 표현을 제거하고, 재료와 생명의 불씨의 차이를 서사적으로만 설명하도록 수정했습니다.<br> - <b>[범위]</b> 전투 코드, 몬스터 데이터, 게임 규칙은 변경하지 않았습니다.<br><br>
+                <b>ver. 1.10.27 (2026-10-13) - 운영자 전용 대륙 설정집 추가</b><br> - <b>[운영자 문서]</b> 에단하르 대륙, 8개 세력, 지도자, 세력 간 이해관계, 미확정 설정을 정리한 운영자 전용 세계관 설정집을 추가했습니다.<br> - <b>[범위]</b> 이번 변경은 운영자 문서와 메뉴 UI에 한정되며, 전투·AI·밸런스·소환 규칙은 변경하지 않았습니다.<br><br>
+                <b>ver. 1.10.26 (2026-10-13) - 선술집 세계관 페이지 추가</b><br>
+                - <b>[세계관]</b> 대기화면에 ‘선술집의 이야기 · 세계관’ 항목을 추가했습니다. 로스반트 변두리 선술집, 생명의 불씨, 방전, 등급별 소환 제한, 선술집의 불문율을 이야기 형식으로 소개합니다.<br>
+                - <b>[화면]</b> 세계관 창에 양피지풍 색감·장식 테두리·읽기 편한 본문 폭을 적용하고 모바일 화면에서도 스크롤할 수 있게 했습니다. 게임 규칙과 전투 수치는 변경하지 않았습니다.<br><br>
+                <b>ver. 1.10.4 (2026-10-12) - 자원 획득·소환 과정을 단계별로 직접 체험하는 튜토리얼</b><br>
+                - <b>[튜토리얼 자원]</b> 자원 굴림을 자동 처리하지 않고 훈련 화면의 “자원 굴리기” 버튼을 눌러야 고정 결과(생명 +3, 개척력 +1)가 반영되도록 했습니다.<br>
+                - <b>[튜토리얼 소환]</b> 레벨 선택 → 처마밑 박쥐 선택 → 마릿수 선택 → 총 생명 비용에 맞는 방식 선택 → 보드의 길 칸 클릭까지 순서대로 진행합니다. 각 단계별 안내 문구를 추가했고, 필수 버튼을 가리던 강조 위치를 조정했습니다.<br>
+                - <b>[소환 규칙 설명]</b> “생명 비용” 설명을 합산 비용 기준의 쉬운 표현으로 바꾸고, 1~3 / 4~5 / 6 이상별 소환 방법을 다시 정리했습니다.<br>
+                - <b>[기존 기능 유지]</b> 길 생성 확정 시점과 AI의 사거리 내 공격자 선택 보정을 유지했습니다.<br><br>
+                <b>ver. 1.10.0 (2026-10-12) - 자원 중복 방지·소환/룰북 정합성·튜토리얼 상호작용</b><br>
+                - <b>[자원 굴림]</b> 굴림 중 버튼을 잠그고 진행 중 상태를 확인해 빠른 중복 클릭으로 한 턴에 자원이 두 번 지급되는 문제를 방지했습니다. 새 게임/턴 전환 시 진행 중 애니메이션도 정리합니다.<br>
+                - <b>[소환]</b> 실제 총 생명 비용 기준으로 소환 방식 검증을 통일했습니다. 간이전개도/정식 전개도의 개척력 비용, 본진 보상 별을 포함한 지불 가능 자원 확인, 보상 별 표시를 보완했습니다.<br>
+                - <b>[단계/UI]</b> 교환 단계를 건너뛰어 전투로 바로 넘어가는 우회 버튼을 막고, 교환 없이 진행할 때는 전용 버튼을 사용하도록 했습니다. 본진 보상 별 표시/소환 가능 판정도 일치시켰습니다.<br>
+                - <b>[튜토리얼]</b> 고정 훈련 보드에서 교환, 소환, 길 생성, AI 고정 행동, 이동, 공격, 본진 공격을 직접 눌러 시연하도록 보강했습니다. 필수 행동 전 다음 단계로 넘어가지 않으며, 재시작/재진입은 초기 상태로 돌아가고 실전 게임 상태는 변경하지 않습니다.<br>
+                - <b>[룰북/시뮬레이터]</b> 현재 자원 굴림·교환·길 비용·소환 방식과 스웜 예외 가격, 녹슨창 해골병 6마리 특례, 럭키스트라이크/스웜 분산 피해 규칙을 코드에 맞게 갱신했습니다. 구식 단일 주사위 기반 운영자 시뮬레이터는 실제 게임과 다른 독립 레거시 모델임을 명시했습니다.<br><br>
+                <b>ver. 1.9.16 (2026-10-12) - 자원 교환 제한·전개도 비용·AI 전술 보정·고정 튜토리얼</b><br>
+                - <b>[자원 · 이전 규칙 기록]</b> (구버전) 간이전개도 소환 시 개척력 4개, 정식 전개도 소환 시 개척력 5개를 생명 비용과 함께 소모했습니다. 자원이 부족하면 소환할 수 없습니다. 자원 교환은 한 턴 최대 1회, 한 방향만 가능하며 교환하지 않아도 불이익이 없습니다.<br>
+                - <b>[AI]</b> 난이도별 자원 기회비용·소환 선택·전진/방어 가중치를 강화하고, 상급은 위협 반격과 본진 압박을 더 중시하도록 보정했습니다. 실제 체감 밸런스는 대전 테스트가 필요합니다.<br>
+                - <b>[튜토리얼]</b> 반복 가능한 고정 시나리오 탭을 추가했습니다. 자원 굴림, 소환·특수능력, 길 확장, 턴 종료, AI 예시 행동, 이동·공격 사거리, 본진과 도감까지 하이라이트 안내로 설명합니다. 중단·재시작 가능하며 실전 보드와 분리되어 있습니다.<br><br>
+                <b>ver. 1.9.4 (2026-10-11) - AI 긴급 판단·밸런스·선후공·사운드</b><br>
+                - <b>[AI 행동]</b> 본진이 위험하거나 고레벨 적이 접근하면 길 파괴 후보를 제거하고, 방어 소환·자원 확보를 우선 평가합니다. 길 파괴는 기본적으로 마지막 수단에 가깝게 낮은 점수를 받습니다.<br>
+                - <b>[AI 길 파괴]</b> 본진 인접 길 파괴를 기본적으로 제외하고, 파괴 효과 점수의 중복 보상을 낮췄습니다.<br>
+                - <b>[시뮬레이터]</b> 레벨별 0회 소환도 표에 표시하고, 턴 제한 종료를 실제 무승부와 구별해 표시합니다.<br>
+                - <b>[전투/밸런스]</b> 럭키스트라이크 성공 조건을 ATK=DEF일 때 4~6, DEF가 ATK보다 1 높을 때 5~6, 2 이상 높을 때 6으로 조정하고 게임 AI 평가·시뮬레이터 모델에도 반영했습니다. 고레벨 스탯 예산을 소폭 낮췄습니다.<br>- <b>[소환]</b> Lv.1 5마리 스웜은 별 5개, Lv.2 4마리 및 Lv.3 3마리는 15% 할인 규칙을 적용합니다.<br>- <b>[화면/사운드]</b> 주사위·소환·공격·사망 효과음, 짧은 공격 애니메이션, 라운드별 로그 구분, 조절 가능한 합성 선술집풍 BGM, AI전 선공/후공 선택 및 모바일 레이아웃을 추가했습니다.<br><br>
+                <b>ver. 1.9.3 (2026-10-11) - AI 길 파괴 조건·이동 표시·주사위 곡선·시뮬레이터 설정</b><br>
+                - <b>[AI 길 파괴]</b> 상/하 본진 바로 앞의 길을 무의미하게 파괴하는 행동을 차단. 상대 유닛을 실제로 고립시키거나 상대의 연결된 길목 여러 칸을 끊는 경우에만 후보로 검토합니다. 아군 유닛의 연결이 끊기는 파괴는 배제합니다.<br>
+                - <b>[이동 표시]</b> 이동 가능한 칸에 점선 윤곽과 이동 거리(예: 3칸)를 별도 표시합니다. 소유자 색/최근 생성 노란 테두리와 CSS가 충돌하지 않도록 보완했습니다.<br>
+                - <b>[주사위]</b> 기본 별 획득 공식을 눈÷1.6의 내림으로 변경: 1~6 눈의 일반 별 획득량은 0, 1, 1, 2, 3, 3(평균 1.67개)입니다. 운영자 시뮬레이터에서는 나눗수를 1.1~2.0으로 바꾸어 비교할 수 있습니다.<br>
+                - <b>[시뮬레이터]</b> P1/P2 시작 별을 독립 설정하고 여러 시작 자원 프리셋을 적용할 수 있습니다. 설정은 창을 닫았다 열어도 유지됩니다. 이번 빌드에는 운영자용 시뮬레이터만 포함하며 배포용 파일은 별도로 만들지 않았습니다.<br><br>
+                <b>ver. 1.9.1 (2026-10-11) - 시뮬레이션/배포 빌드 분리 및 도감 수량 표기 정정</b><br>
+                - <b>[데이터 정정]</b> 기본 MONSTER_TYPES 선언 30종에 EXTRA_MONSTERS_V170 30종이 추가되어 실행 중 도감은 총 60종입니다. 이전 이력의 '30종' 표기는 기본 배열만 세어 잘못 안내한 내용이며 이번 버전에서 정정했습니다.<br>
+                - <b>[빌드]</b> 일반 배포 파일에서는 운영자용 시뮬레이터 모듈을 제외합니다. 이 운영자 파일에는 별도 분석 기능이 포함됩니다.<br>
+                - <b>[시뮬레이터]</b> 1,000/10,000/100,000판 실행, P1/P2 시작 별·난이도·시드·최대 턴 조정, 레벨·몬스터별 사용 빈도, 자원 효율, 승률·게임 길이·전술 지표, JSON/CSV 내보내기를 지원합니다.<br>
+                - <b>[주의]</b> 운영자 시뮬레이터는 현재 도감과 주요 규칙을 반영한 독립 전술 모델이며, 실제 브라우저 게임 엔진을 그대로 10만 번 실행하는 검증판은 아닙니다. 결과는 방향성 비교용입니다.<br><br>
+                <b>ver. 1.9.0 (2026-10-11) - AI 전술·스탯 곡선·본진 사거리 제한</b><br>
+                - <b>[소환]</b> Lv.4 2마리 무리 소환은 기본 합계에서 ⭐1 할인(8→7), 최대 2마리. 4마리 소환 추가비용은 다른 레벨 규칙에만 적용.<br>
+                - <b>[스탯]</b> 사거리 예산 가중치 Lv.1~3 ×1, Lv.4~5 ×1.5, Lv.6+ ×2로 분리. 목표 점수는 소수점 기준으로 관리하고 상한을 넘지 않도록 HP를 재계산.<br>
+                - <b>[전투]</b> 본진 공격은 실제 가중 거리 2 이내로 제한(사거리 1은 여전히 1칸).<br>
+                - <b>[전개도]</b> 모양 선택의 오른쪽 아래 잘못된 노란 칸 제거. 11개 모양은 검증된 정육면체 전개도이며 시작 면은 별도 선택.<br>
+                - <b>[AI]</b> 보드 평가, 실제 이동 경로 위험, 예상 피해/KO, 포커스 파이어, 역할 조합, 연결성 기반 길 생성·파괴, 난이도별 제한 평가 도입.<br><br>
+                <b>ver. 1.8.0 (2026-10-11) - 자원 분리·스웜 전투·저레벨 밸런스</b><br>
+                - <b>[자원]</b> 일반 별과 본진 피격 보상 별을 분리(일반 별은 기본 최대 8, 본진 보상 별은 별도 저장 최대 2).<br>
+                - <b>[스웜]</b> 공격 대상 한 개체를 무작위로 정하고 공격 참여 개체별 피해/럭키스트라이크를 계산해 대상 하나에 합산.<br>
+                - <b>[도감]</b> 당시 기본 배열 30종의 점수 예산을 방어 ×1.5, 레벨별 이동·사거리 가중치와 낮아진 배율로 재산정. 이후 추가 몬스터를 포함한 실행 시점 도감은 총 60종입니다. Lv.1~3 무제한, Lv.4 종별 최대 3회, Lv.5+ 종별 1회 소환으로 정리.<br>
+                - <b>[필드/소환]</b> 땅만 놓는 정식 전개도 행동 제거, Lv.4 이상부터 몬스터 소환용 정식 전개도 가능. 소환 창에 보유 별·비용·불가 레벨 안내.<br>
+                <br><b>ver. 1.7.0 (2026-10-11) - 도감·스웜·전투·전개도 규칙 확장</b><br>
+                - <b>[도감]</b> 몬스터 60종, 레벨 필터와 선택 목록. 몬스터 유형은 게임당 최초 소환 후 재소환 불가. 무기·역할에 맞게 일반 근접 사거리 1, 표준 원거리 2, 특수 사수 3, 공성 4로 정리.<br>
+                - <b>[방어력]</b> Lv.6 이상 DEF 1을 예산 밖 기본 제공으로 처리하고 추가 방어력마다 2점 차감. Lv.6 DEF 최대 3, Lv.7 이상 최대 4.<br>
+                - <b>[스웜]</b> Lv.1 최대 5, Lv.2 최대 4, Lv.3 이상 최대 3. Lv.1~2는 같은 레벨이면 종류 혼합 가능. 배치 소환은 최대 4마리, 다중 소환 비용 25% 할인, 4마리 소환은 레벨별 추가 비용.<br>
+                - <b>[전개도]</b> 정식 전개도 11종 및 6개 시작 면 선택, 회전·좌우 반전. 구버전의 정식 전개도 별 보너스 규칙은 현재 폐지했습니다. 간이 전개도는 개척력 4개를 사용합니다.<br>
+                - <b>[전투]</b> 공격 사거리 가중 거리 적용, 아군 몬스터 공격 확인, 본진 피해 보상 별 +1, 럭키스트라이크 로그, 이동/공격/취소 및 자동 전투 턴 종료 보완.<br>
+                - <b>[AI]</b> 더 높은 가치의 사용 가능 몬스터·정식 전개도 확장·이동 후 공격을 평가하도록 개선. 전략 수준은 지속 검증 필요.<br><br>
+                <b>ver. 1.6.0 (2026-10-11) - 전개도·전투·AI 개선</b><br>
+                - <b>[스탯]</b> Lv.1 ×5, Lv.2 ×4.5, Lv.3 ×4.3, Lv.4~9 ×3.4 기준으로 도감 60종을 재조정. 계산식은 HP+ATK+(DEF×2)+(MOV−1)+RNG이며, Lv.6 이상 기본 DEF 1은 예산에서 제외.<br>
+                - <b>[전개도]</b> 서로 다른 유효 정육면체 전개도 11종에서 모양과 시작 면을 따로 선택. 시작 면만 자기 필드와 연결되어야 하며, 땅만 놓는 전개도는 상대 필드로 확장 가능.<br>
+                - <b>[필드]</b> 1칸 길은 본진 가까운 자기 필드 4줄에만 생성. AI/플레이어가 만든 땅의 색을 구분하고 가장 최근에 만든 땅을 노란 테두리로 강조.<br>
+                - <b>[전투]</b> 남은 이동력을 여러 번 나눠 쓰고 이동 후 공격 가능. 공격 후 이동은 불가. 이동 가능 칸/호버 대상/남은 이동력·공격 횟수/행동 가능 유닛 테두리/공격 애니메이션 추가.<br>
+                - <b>[스웜]</b> 같은 이름·레벨의 몬스터만 최대 3마리까지 겹치며 분리 이동 불가. 피격은 기본적으로 한 마리만 적용하고 스웜의 본진 공격은 한 턴에 1회로 제한.<br>
+                - <b>[길 파괴]</b> 한 번에 1~2칸 파괴 가능, 두 칸은 인접해야 함. 유닛이 올라가 있거나 강화된 땅은 파괴 불가. 쿨타임은 각 플레이어의 턴 진입 기준.<br>
+                - <b>[전투 로그/자동 진행]</b> 럭키스트라이크 주사위 성공·실패를 기록하고, 이동/공격할 수 있는 유닛이 하나도 없으면 자동으로 전투 턴을 종료.<br>
+                - <b>[AI]</b> 소환 레벨과 자원, 합법적 배치 위치를 고려하고 전개도 확장, 이동 후 공격을 시도하도록 개선.<br>
+            </div>
+        </details>
+        </div>
+
+        <div id="tutorial-screen" class="screen">
+            <div class="tutorial-header">
+                <div>
+                    <div class="tutorial-kicker">브린홀트의 유희</div>
+                    <h2>전술 훈련소</h2>
+                    <p>실제 경기와 분리된 고정 시나리오입니다. 주사위·AI 시연 결과가 매번 같아 규칙을 차근차근 익힐 수 있어요.</p>
+                </div>
+                <button class="tutorial-exit" onclick="exitTutorial()">나가기 ✕</button>
+            </div>
+            <div class="tutorial-progress"><div id="tut-progress-bar"></div></div>
+            <div class="tutorial-step-meta"><span id="tut-step-count">1 / 17</span><span id="tut-step-category">기본</span></div>
+            <h3 id="tut-step-title">전장에 오신 것을 환영합니다</h3>
+            <div class="tutorial-stage-layout">
+                <div class="tutorial-board-wrap">
+                    <div class="tutorial-board-legend"><span>🔵 P1 내 진영</span><span>🔴 P2 상대 진영</span></div>
+                    <div id="tut-grid" class="tutorial-grid" aria-label="튜토리얼 예시 전장"></div>
+                    <div id="tut-base-status" class="tutorial-base-status">
+                        <span>🔵 내 본진 <b>HP 3/3</b></span><span>🔴 상대 본진 <b>HP 3/3</b></span>
+                    </div>
+                </div>
+                <div class="tutorial-side">
+                    <div id="tut-resources" class="tutorial-resource-card">
+                        <div class="tutorial-resource-top"><span>❤️ 생명 <b id="tut-life">3</b>/8</span><span>🌿 개척력 <b id="tut-earth">1</b>/8</span></div>
+                        <div class="tutorial-mini-note" id="tut-resource-caption">예시 자원</div>
+                    </div>
+                    <div id="tut-action-panel" class="tutorial-action-card">
+                        <div class="tutorial-card-label">이번 단계에서 볼 것</div>
+                        <div id="tut-action-content"></div>
+                    </div>
+                    <div class="tutorial-tip">
+                        <div class="tutorial-tip-icon">💡</div>
+                        <div><b id="tut-tip-title">기억할 점</b><p id="tut-tip-text"></p></div>
+                    </div>
+                </div>
+            </div>
+            <div id="tut-callout" class="tutorial-callout">
+                <div class="tutorial-callout-top"><span id="tut-callout-eyebrow">LESSON 01</span><span id="tut-callout-icon">🧭</span></div>
+                <h3 id="tut-callout-title">전장의 목표</h3>
+                <p id="tut-callout-text"></p>
+                <div id="tut-callout-detail"></div>
+                <div class="tutorial-controls">
+                    <button id="tut-prev" onclick="tutorialPrev()">← 이전</button>
+                    <span id="tut-current-counter">1 / 17</span>
+                    <button id="tut-next" class="accent" onclick="tutorialNext()">다음 단계 →</button>
+                </div>
+                <div class="tutorial-footer-actions">
+                    <button onclick="restartTutorial()">↺ 처음부터 다시 보기</button>
+                    <button onclick="exitTutorial()">튜토리얼 중단</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div id="turn-banner" class="turn-banner p1">
+                <span id="turn-banner-text">🔵 플레이어 1 차례 (액션 페이즈)</span>
+                <button style="background-color: #475569; padding: 5px 10px; margin:0; font-size:12px;" onclick="openRulebook()">룰북</button>
+            </div>
+
+
+            <div class="dtt-match-body">
+            <section class="dtt-stage" aria-label="대국 보드">
+            <div class="board-wrapper">
+                <div id="game-grid" class="grid"></div>
+            </div>
+            <button id="r24-board-return" type="button" class="secondary" hidden>미리보기 끝내고 배치 선택</button>
+            <div class="dtt-stage-caption" aria-label="보드 범례">
+              <span><i class="dtt-legend-mark p1" aria-hidden="true"></i>P1 길</span>
+              <span><i class="dtt-legend-mark p2" aria-hidden="true"></i>P2 길</span>
+              <span><i class="dtt-legend-mark move" aria-hidden="true"></i>이동 가능</span>
+            </div>
+            </section>
+            <section class="dtt-rail" aria-label="대국 조작">
+              <h2 class="dtt-rail-title">차례 조작</h2>
+              <div id="dtt-ai-readout" class="dtt-ai-readout" role="status" aria-live="polite"></div>
+
+            <style>@@DTT_CSS:006-inline@@</style>
+<div id="rotation-panel" class="net-rot-controls" style="display:none;">
+                <span>전개도 회전: <b id="rot-angle">0°</b><span id="r22-placement" role="status"> (금색 바닥면은 내 영역에서 길·본진에 붙어야 합니다)</span></span>
+                <div>
+                    <button id="r23-inspect" type="button" class="secondary" aria-pressed="false" hidden>배치 미리보기</button>
+                    <button onclick="rotateNet()">🔄 회전 (90°)</button>
+                    <button onclick="toggleNetFlip()">↔️ 좌우 반전</button>
+                    <button id="btn-back-summon-settings" style="background:#0d9488;" onclick="backToSummonModal()">⬅️ 이전 (설정)</button>
+                    <button class="secondary" onclick="cancelNetPlacement()">취소</button>
+                </div>
+            </div>
+            <div id="destroy-selection-panel" class="net-rot-controls" style="display:none; border:1px solid #f87171;">
+                <span id="destroy-selection-text">파괴할 길을 선택하세요 (최대 5칸, 선택 순서대로 상하좌우 인접)</span>
+                <div>
+                    <button id="btn-confirm-destroy" onclick="confirmDestroySelection()" disabled>선택한 길 파괴</button>
+                    <button class="secondary" onclick="cancelDestroySelection()">취소</button>
+                </div>
+            </div>
+            <div id="combat-readout" class="combat-readout" style="display:none;">전투 상태</div>
+            <div id="action-cancel-bar" class="net-rot-controls" style="display:none;border:1px solid #64748b;"><span>행동을 확정하기 전입니다. 취소하면 행동을 다시 고를 수 있습니다.</span><button class="secondary" onclick="cancelPendingAction()">행동 취소</button></div>
+            <div id="combat-selection-bar" class="net-rot-controls" style="display:none; border:1px solid #38bdf8;">
+                <span id="combat-selection-hint">대상 칸을 선택하세요.</span>
+                <button class="secondary" onclick="cancelCombatSelection()">선택 취소</button>
+            </div>
+
+            <div id="action-controls" class="control-panel">
+                <div style="width:100%; font-size:13px; color:#94a3b8; margin-bottom:4px;"><b>[행동 선택] (턴당 1개 선택)</b></div>
+                <button id="btn-roll" onclick="actionRollDice()">1. 별 획득 (주사위)</button>
+                <button id="btn-single-path" onclick="actionStartSinglePath()">2. 1칸 길 만들기</button>
+                <button id="btn-destroy" onclick="actionStartDestroyPath()">3. 길 파괴</button>
+                <button id="btn-summon" onclick="openSummonModal()">🧙 몬스터 소환</button>
+                <button class="secondary" onclick="skipActionPhase()">포기 및 패배</button>
+            </div>
+
+            <div id="combat-controls" class="control-panel" style="display:none;">
+                <div style="width:100%; font-size:13px; color:#94a3b8; margin-bottom:4px;"><b>[전투 턴] 유닛 이동 및 공격</b></div>
+                <button onclick="endCombatPhase()" style="width:100%; font-size:16px; padding:12px; background:#0284c7;">전투 턴 종료 (상대 차례로)</button>
+            </div>
+
+            <div class="tooltip-card" id="info-panel">
+                <span>칸에 마우스를 올리거나 기물을 눌러 정보를 확인하세요.</span>
+            </div>
+            </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <h3 style="margin:0; font-size:17px; color:#38bdf8; text-align:left;">양측 전력</h3>
+        <div class="hud-container">
+            <div id="status-p1" class="player-status-card active-p1">
+                <b>🔵 P1 (아래)</b><br>
+                소환력: <span id="p1-stars">0</span> <span class="star-info" title="자원 굴림으로 얻는 소환력은 기본 최대 8개입니다. 본진 피격 보상 소환력은 별도로 저장됩니다.">ⓘ</span><br>
+                🌿 개척력: <span id="p1-earth">0</span><br>
+                체력: <span id="p1-hp">███</span> (DEF:1)<br>
+                길 파괴 대기: <span id="p1-cd">0</span>턴
+            </div>
+            <div id="status-p2" class="player-status-card">
+                <b>🔴 P2 (위)</b><br>
+                소환력: <span id="p2-stars">0</span> <span class="star-info" title="자원 굴림으로 얻는 소환력은 기본 최대 8개입니다. 본진 피격 보상 소환력은 별도로 저장됩니다.">ⓘ</span><br>
+                🌿 개척력: <span id="p2-earth">0</span><br>
+                체력: <span id="p2-hp">███</span> (DEF:1)<br>
+                길 파괴 대기: <span id="p2-cd">0</span>턴
+            </div>
+        </div>
+        
+        <div class="dtt-log-toolbar">
+            <span class="dtt-log-heading">전투 기록</span>
+            <div>
+                <button id="sfx-toggle" style="background-color:#475569;padding:4px 8px;margin:0;font-size:11px;white-space:nowrap;" onclick="toggleGameSfx()" title="이동·공격·사망 효과음 켜기/끄기">🔊 효과음 켜짐</button>
+                <button style="background-color: #0d9488; padding: 4px 10px; margin:0; font-size:12px;" onclick="openRosterModal()">기물 도감</button>
+            </div>
+        </div>
+        
+        <div class="log-box-side" id="game-log">
+            [SYS] 브린홀트의 유희 v1.10.8 시작
+        </div>
+        <button class="secondary" onclick="giveUpGame()" style="margin-top:auto; padding:12px; font-size:15px;">게임 포기</button>
+    </div>
+</div>
+
+<div id="ai-select-modal">
+    <div class="modal-box" style="text-align:center; max-width:400px;">
+        <h3 style="color:#38bdf8; margin-top:0;">AI 대결 설정</h3>
+        <p style="font-size:13px; color:#94a3b8; margin-bottom:12px;">순서를 고른 뒤 원하는 난이도를 누르면 대국이 시작됩니다.</p>
+        <label for="player-order-select" style="display:block;text-align:left;color:#cbd5e1;font-size:13px;margin:8px 0 2px;">내 차례 순서</label>
+        <select id="player-order-select" style="width:100%;padding:11px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid #475569;margin-bottom:10px;">
+          <option value="first" selected>내가 선공 (P1 먼저)</option>
+          <option value="second">내가 후공 (AI가 먼저)</option>
+        </select>
+        <button style="width:100%; background:#0284c7; font-size:16px; padding:14px;" onclick="startAiGame('easy')"><span class="dtt-difficulty-name">이지</span><span class="dtt-difficulty-detail">여러 수를 고르는 AI와 가볍게 대결합니다.</span></button>
+        <button style="width:100%; background:#d97706; font-size:16px; padding:14px; margin-top:8px;" onclick="startAiGame('normal')"><span class="dtt-difficulty-name">노말</span><span class="dtt-difficulty-detail">전술적으로 비슷한 수 사이에서 선택합니다.</span></button>
+        <button style="width:100%; background:#dc2626; font-size:16px; padding:14px; margin-top:8px;" onclick="startAiGame('hard')"><span class="dtt-difficulty-name">하드</span><span class="dtt-difficulty-detail">가장 높은 평가를 받은 수를 우선합니다.</span></button>
+        <button class="secondary" style="width:100%; font-size:14px; padding:12px; margin-top:16px;" onclick="closeAiSelectModal()">취소</button>
+    </div>
+</div>
+
+<div id="roster-modal">
+    <div class="modal-box" style="max-width: 720px;">
+        <h3 style="color:#38bdf8; margin-top:0; font-size:19px;">📚 몬스터 도감 · 능력치와 전술 정보</h3>
+        <p style="font-size:12px; color:#94a3b8; margin-bottom:12px;">
+            레벨과 종류에 따라 소환 한도가 다릅니다. Lv.5는 플레이어별 종당 1회, Lv.6~8은 양측 합산 종당 1회이며, 대군체 슬라임은 융합으로만 등장합니다.
+        </p>
+        <div style="max-height: 420px; overflow-y: auto;">
+            <table class="roster-table" id="roster-table-content">
+                <tr>
+                    <th>Lv/비용</th>
+                    <th>이름</th>
+                    <th>HP/ATK/DEF</th>
+                    <th>MOV/RNG</th>
+                    <th>소환 상태</th>
+                </tr>
+            </table>
+        </div>
+        <br>
+        <button onclick="closeRosterModal()" style="width:100%; padding:12px; font-size:15px;">닫기</button>
+    </div>
+</div>
+
+<div id="monster-card-modal" onclick="onModalBgClick(event)">
+    <div class="modal-box" style="border-color:#22c55e; max-width:460px;">
+        <button class="close-card-btn" onclick="closeMonsterCard()">✕</button>
+        <div class="monster-card-header">
+            <div class="monster-portrait-box" id="card-portrait">♟️</div>
+            <div style="text-align:left;">
+                <h3 style="margin:0; color:#38bdf8; font-size:17px;" id="card-name">녹슨칼 고블린</h3>
+                <span style="font-size:12px; color:#94a3b8;" id="card-owner">소유자: P1 | 비용: ⭐2</span>
+            </div>
+        </div>
+        
+        <div class="monster-stat-grid">
+            <div>❤️ HP: <b id="card-hp" style="color:#22c55e;">3 / 3</b></div>
+            <div>⚔️ ATK: <b id="card-atk" style="color:#f87171;">2</b></div>
+            <div>🛡️ DEF: <b id="card-def" style="color:#60a5fa;">0</b></div>
+            <div>👟 MOV: <b id="card-mov" style="color:#fbbf24;">3 / 3</b></div>
+            <div>🎯 RNG: <b id="card-rng" style="color:#c084fc;">1칸</b></div>
+            <div>🎲 상태: <b id="card-status" style="color:#38bdf8;">정상</b></div>
+        </div>
+        <div id="card-action-buttons" style="display:flex; gap:10px; margin-top:12px;">
+            <button id="card-move-btn" onclick="chooseCombatAction('move')" style="flex:1; background:#0f766e;">👟 이동</button>
+            <button id="card-attack-btn" onclick="chooseCombatAction('attack')" style="flex:1; background:#b91c1c;">⚔️ 공격</button>
+            <button onclick="cancelCombatSelection()" style="flex:1; background:#475569;">취소</button>
+        </div>
+        <p id="card-action-hint" style="font-size:12px; color:#94a3b8; line-height:1.5; margin-bottom:0;">전투 페이즈에서 행동을 선택하세요.</p>
+    </div>
+</div>
+
+<div id="dice-modal">
+    <div class="modal-box" style="text-align: center; max-width:360px;">
+        <h3 style="color:#38bdf8; margin:0; font-size:18px;">🎲 주사위 굴리는 중...</h3>
+        <div class="dice-face" id="dice-rolling-face">⚅</div>
+        <p id="dice-result-text" style="font-size:15px; margin:12px 0;"></p>
+    </div>
+</div>
+
+<div id="summon-modal">
+    <div class="modal-box" style="max-width:520px;">
+        <h3 style="color:#38bdf8; margin-top:0; font-size:19px;">👾 몬스터 소환 설정</h3>
+        
+        <div id="summon-resource-info" style="background:#172554;border:1px solid #2563eb;border-radius:8px;padding:10px;margin-bottom:10px;font-size:14px;color:#e2e8f0;">보유 별: ⭐0</div>
+        <label style="font-size:13px; color:#94a3b8;">1. 레벨 선택:</label>
+        <select id="summon-level-filter" onchange="filterSummonMonsterByLevel()"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option><option value="6">Lv.6</option><option value="7">Lv.7</option><option value="8">Lv.8</option><option value="9">Lv.9</option></select>
+        <label style="font-size:13px; color:#94a3b8;">2. 해당 레벨의 몬스터 선택:</label>
+        <select id="summon-monster-select" onchange="updateSummonMethodOptions(); updateSummonCountOptions(); updateSummonCostPreview()"></select>
+
+        <div style="background:#0f172a; border: 1px solid #38bdf8; padding:10px; border-radius:8px; font-size:13px; margin-top:4px;" id="summon-monster-card-preview">
+        </div>
+
+        <label style="font-size:13px; color:#94a3b8; margin-top:10px; display:block;">3. 소환 마리수 선택 (한 번에 최대 4마리; 스웜 한도는 레벨별 적용):</label>
+        <select id="summon-count-select" onchange="updateSummonCostPreview()">
+            <option value="1">1마리</option>
+            <option value="2">2마리</option>
+            <option value="3">3마리</option>
+            <option value="4">4마리 (레벨별 추가비용 포함)</option>
+        </select>
+
+        <label style="font-size:13px; color:#94a3b8;">4. 소환 방식 선택:</label>
+        <select id="summon-method-select">
+            <option value="instant">기존 길 위에 즉시 소환 (Lv.1~2 전용, 본진 직선거리 2칸 이내)</option>
+            <option value="net">정식 정육면체 전개도 소환 (11종)</option>
+            <option value="mininet">간이 전개도 (4칸) + 소환 (개척력 4)</option>
+        </select>
+
+        <div style="background:#0f172a; padding:10px; border-radius:8px; font-size:14px; margin-top:8px;" id="summon-cost-preview">
+            예상 소요 별: ⭐1
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+            <button id="btn-confirm-summon" onclick="confirmSummonModal()" style="padding:10px 18px; font-size:15px;">다음 (위치 선택)</button>
+            <button class="secondary" onclick="closeSummonModal()" style="padding:10px 18px; font-size:15px;">취소</button>
+        </div>
+    </div>
+</div>
+
+<div id="net-modal">
+    <div class="modal-box" style="max-width:580px;">
+        <h3 style="color:#38bdf8; margin-top:0; font-size:19px;" id="net-modal-title">📐 전개도 선택</h3>
+        <p style="font-size:13px; color:#94a3b8; margin-bottom:12px;">먼저 전개도 모양을 고른 뒤, <b style="color:#facc15;">시작 면(바닥면)</b>을 지정하세요. 선택한 시작 면만 연결 판정에 사용됩니다.</p>
+        
+        <div class="net-grid" id="net-card-container"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:18px;">
+            <button id="net-back-btn" style="background:#0d9488; padding:10px 18px; font-size:15px;" onclick="closeNetSelectorAndBackToSummon()">⬅️ 이전 단계</button>
+            <button class="secondary" onclick="closeNetSelector()" style="padding:10px 20px; font-size:15px;">전체 취소</button>
+        </div>
+    </div>
+</div>
+
+
+<div id="world-lore-modal" role="dialog" aria-modal="true" aria-label="브린홀트의 유희 세계관">
+  <article class="lore-paper">
+    <div class="lore-kicker">The Rosvant Roadside Tavern · A Tale of Living Dice</div>
+    <h2 class="lore-title">브린홀트의 유희<br>생명의 주사위와 장난감 병정들</h2>
+    <div class="lore-subtitle">여행자들의 소문을 타고 번진, 작지만 제법 유명한 놀이</div>
+    <div class="lore-divider">✦ ───────── ✦</div>
+    <div class="lore-copy">
+      <p>해 질 무렵, 로스반트 왕국 서부 변경의 작은 교차로 선술집에는 저마다 다른 길에서 온 사람들이 모여든다. 동쪽 황금 들판 연맹의 상인은 먼지 묻은 장부를 펼치고, 서쪽 벨마르 항구에서 온 뱃사람은 젖은 망토를 난롯가에 널어 둔다. 북쪽으로 향하는 용병은 부츠에 낀 진흙을 털며 빈자리를 찾고, 어디선가 길을 잃은 방랑자는 따뜻한 스튜 냄새를 따라 문을 밀고 들어온다.</p>
+      <p>이 선술집은 대륙의 대도시에서나 들을 법한 유명한 명소는 아니다. 하지만 상인과 용병, 여행자들이 오가는 길 위에서는 제법 이름이 알려져 있다. “그 집에는 잔보다 작은 병정들이 진짜 전쟁처럼 싸우는 탁자가 있다더라.” “주인의 주사위가 굴러가면 나무 조각이 혼자 걷는다더라.” 소문은 조금씩 과장되지만, 이야기 끝에는 늘 같은 말이 붙는다. 한 판만 구경하려고 들렀다가 해가 뜨는 줄도 모른다는 것이다.</p>
+      <h3>주인은 장난감을 만들고, 길손들은 재료를 가져온다</h3>
+      <p>선술집 주인은 손님이 뜸한 시간에 장작을 다듬다가 병정 하나를 깎고, 깨진 술잔의 주석을 두드려 방패를 만들고, 버려진 마차 바퀴의 못으로 괴물의 발톱을 만든다. 그에게 장난감 제작은 거창한 마법 공예라기보다 심심풀이에 가깝다. 다만 그가 손에 쥐면 아무렇게나 생긴 나뭇조각에도 어쩐지 성격이 생긴다. 창병의 창은 늘 삐뚤고, 돌 골렘의 한쪽 어깨는 다른 쪽보다 크며, 어떤 기사는 투구가 너무 커서 고개를 돌릴 때마다 덜컥 소리를 낸다.</p>
+      <p>재료가 모두 주인의 손에서 나오는 것은 아니다. 모험가는 던전에서 주운 검은 유리 조각을 술값 대신 두고 가고, 상인은 금속 조각이나 희귀한 안료를 교역품에 끼워 가져오며, 여행자는 먼 지방의 나무나 기묘한 돌을 선물하기도 한다. 어떤 이는 잃어버린 동료를 기리는 작은 병정을 부탁하고, 어떤 이는 괴상한 재료가 주인의 손에서 무엇으로 바뀌는지 보고 싶어 쓸모없어 보이는 물건을 내민다. 주인은 재료를 고르고 다듬어 장난감으로 만든다. 손님은 자신의 장난감을 들고 오는 것이 아니라, 선술집에 준비된 진열대에서 그날 쓸 병정을 고르는 셈이다.</p>
+      <p>이 놀이는 왕실이 후원하는 정식 경기나 대륙 전체의 거대한 스포츠가 아니다. 그저 무역로와 용병 숙영지, 항구의 여관을 따라 은근히 퍼진 유행이다. 다른 곳에서도 흉내 낸 놀이판이 생겼지만, 이 선술집의 주사위처럼 작은 병정들을 움직이게 하는 물건은 어디에도 없다고 한다.</p>
+      <h3>주사위가 굴러가면, 빌린 생명이 깨어난다</h3>
+      <p>놀이가 시작될 때면 주인은 오래된 마법 주사위를 탁자 위에 놓는다. 그 주사위는 언제 만들어졌는지, 누가 깎았는지, 왜 눈금 사이로 별빛 같은 흔적이 도는지 아무도 모른다. 주사위가 나무를 구르는 소리가 나면 주위의 마력이 작은 불꽃처럼 모여든다. 손님들은 그 빛을 <b>생명의 불씨</b>라 부르고, 병정에게 불씨를 나누어 주고 움직이게 하는 힘을 게임 화면에서는 <b>소환력</b>이라 부른다.</p>
+      <p>불씨는 장난감을 진짜 생명체로 바꾸지 않는다. 잠시 움직이고, 주변을 살피고, 명령을 이해하는 듯 행동하게 만드는 ‘빌린 생명’일 뿐이다. 병정의 팔다리는 종종 나무 태엽처럼 덜컥거리고, 골목길 풋내기 도적은 이쑤시개만 한 화살을 덜덜 떨며 겨눈다. 견습 마법사는 콩알만 한 불꽃을 손끝에서 놓칠까 봐 조심스럽게 들고 다닌다. 탁자 위에서는 영웅담이 펼쳐지지만, 가까이 들여다보면 어딘가 우스꽝스럽다.</p>
+      <p><b>이 힘은 선술집의 마법이 닿는 안쪽에서만 잠시 유지된다.</b> 탁자를 벗어나 문밖으로 가져가려 하면 병정은 이내 멈춰 선다. 주사위가 허락한 빌린 생명은 이곳의 나무 탁자와 벽, 오래된 결계에 묶여 있는 듯하다. 왜 그런지는 주인도 시원하게 설명하지 않는다. 경기에서 쓰러진 장난감 역시 진짜 시체가 되는 것이 아니라 불씨가 꺼져 다시 잠든다. 조각이 부서지면 고치고, 불씨를 다시 붙잡을 수 있는 물건은 다음 경기를 기다린다.</p>
+      <h3>왜 어떤 병정은 여럿이고, 어떤 병정은 하나뿐일까?</h3>
+      <p>모든 장난감이 같은 방식으로 불씨를 견디는 것은 아니다. 낮은 등급의 조각은 흔한 나무와 돌, 뼈와 고철로 만들어져 수리와 재충전이 쉽다. 그렇다고 끝없이 꺼내 놓을 수 있는 것은 아니다. 탁자 위에 동시에 세울 수 있는 수와 충전량이 정해져 있다. 3·4등급은 세공과 결속이 더 까다로워, 한 경기에서 사용할 수 있는 수량이나 무리를 다시 보충하는 조건이 엄격해진다.</p>
+      <p><b>5등급 정예 병정은 주인이 같은 설계로 만든 한 쌍을 준비해 둔다.</b> 두 조각은 이름과 모양이 같아도 서로 다른 물건이다. 한 손님이 자기 몫의 조각에 불씨를 붙였다고 해서 다른 조각까지 사라지지 않는다. 그래서 한 경기에서 양쪽 진영에 같은 종류의 5등급 정예가 하나씩 마주 서는 장면도 가능하다. 각각의 조각은 해당 경기에서 한 번만 불씨를 받아들일 수 있으므로, 쓰러진 뒤 같은 편이 다시 꺼내 들 수는 없다.</p>
+      <p>6~8등급은 이야기가 달라진다. 주인이 가진 것은 같은 종류마다 단 하나뿐인 시험작이거나, 단 한 번의 강한 공명만 견딜 수 있는 귀한 작품이다. 한쪽이 먼저 불씨를 불어넣으면 핵심 재료가 과열되고 결이 타들어 간다. 그 경기에서는 상대가 같은 종류를 꺼낼 수도 없고, 그 시험작이 쓰러진 뒤 다시 깨울 수도 없다. 8등급 불사조 서약기사도 예외가 아니다. 불사조의 귀환은 장난감이 한 번 더 일어서는 특수능력이지, 두 번째 불사조 서약기사를 만들어 내는 능력은 아니다.</p>
+      <p>일반적인 9등급 작품은 아직 평범한 소환 절차로 다룰 수 없다. 단 하나의 예외로 알려진 대군체 슬라임은 진열대에서 골라 바로 깨우는 장난감이 아니라, 서로 다른 슬라임 조각을 한자리에 모아 융합해야만 나타나는 작품이다. 어떤 등급이든 실제로 몇 개를 사용할 수 있는지, 어떤 조건에서 다시 불러낼 수 있는지는 그날의 놀이 규칙이 결정한다.</p>
+      <h3>매 경기 달라지는 진열대</h3>
+      <p>선술집 주인은 매번 모든 장난감을 탁자에 올려놓지 않는다. 어떤 것은 수리 중이고, 어떤 것은 불씨를 흡수한 뒤 식히는 중이며, 어떤 것은 귀한 재료가 손에 들어왔을 때만 조립할 수 있다. 그래서 새 경기가 시작되면 주인은 그날 쓸 진열대를 다시 꾸린다. 준비된 장난감 중 일부는 오늘의 경기에서 빠지고, 남은 장난감만 출전할 수 있다. 양쪽 손님에게는 같은 출전 명단이 주어진다. 어느 한쪽에 유리하도록 상대편의 목록을 따로 바꾸는 것이 아니라, 같은 탁자와 같은 진열대를 두고 실력을 겨루기 위해서다.</p>
+      <p>주사위와 진열대는 매 턴마다 새로 바뀌는 것이 아니다. 자원은 각 손님의 차례가 시작될 때 다시 굴리지만, 그 경기에서 쓸 장난감의 명단은 <b>새 경기가 시작될 때</b> 정해진다. 손님들은 “오늘은 불사조 서약기사가 나올까?”, “저 골렘은 아직 수리 중인가?” 하고 서로 내기를 걸기도 한다. 전술은 같아도 매 경기의 진열대가 달라지기에, 어제 이긴 전략이 오늘도 통한다는 보장은 없다.</p>
+      <h3>길을 놓으면 작은 전쟁이 시작된다</h3>
+      <p>병정들은 탁자 아무 곳이나 마음대로 달릴 수 없다. 주인이 그어 놓은 길과 연결된 칸이 전장이며, 손님들은 개척력을 써서 길을 늘리거나 끊는다. 길 하나가 열리면 본진을 향한 공격로가 생기고, 길 하나가 끊기면 앞서 달리던 병정이 고립될 수도 있다. 소환력을 모아 정예를 깨울지, 개척력을 아껴 길을 지킬지, 값싼 병정 여럿으로 길목을 막을지 선택해야 한다.</p>
+      <p>이 놀이는 대륙의 진짜 전쟁을 본뜬다. 왕국과 변경백령의 국경 분쟁, 상단의 호위 행렬, 해상 약탈자와 항구 수비대의 대치가 탁자 위에서는 나무 조각과 금속 병정의 싸움으로 바뀐다. 하지만 판돈은 영토나 왕관이 아니다. 승자는 오늘 밤 술값을 면제받고, 패자는 약속대로 맥주와 안주 값을 낸다. 가끔은 귀한 재료 한 조각이나 먼 지역의 소문이 판돈으로 오가기도 한다.</p>
+      <h3>선술집의 불문율</h3>
+      <p>이곳에서 진짜 전쟁이 벌어지는 일은 없다. 선술집 주인은 문 안쪽에 오래된 구속 마법을 걸어 두었다. 탁자 위의 승부를 핑계로 손님에게 진짜 칼을 휘두르거나 피를 흘리게 하려 하면, 손가락이 굳고 칼집은 꿈쩍도 하지 않는다. 이곳의 다툼은 반드시 병정과 주사위로 끝내야 한다.</p>
+      <div class="lore-quote">“내 식탁 위에서 진짜 싸움을 벌이는 놈은, 다시는 이 문턱을 넘지 못할 줄 알아.”</div>
+      <p>주인이 왜 이런 마법을 다루는지, 주사위의 정체가 무엇인지, 그리고 어떻게 장난감에 빌린 생명을 나누어 줄 수 있는지는 여전히 수수께끼다. 아르케니아의 학자들이 이 주사위를 연구하고 싶어 한다는 소문도 있지만, 주인은 그때마다 잔을 닦거나 손님에게 새 접시를 내밀며 이야기를 돌린다.</p>
+      <h3>마지막 주사위</h3>
+      <p>한쪽 본진이 무너지면 장난감 병정들은 차례로 움직임을 멈춘다. 승자는 의자를 밀고 일어나 잔을 들고, 패자는 못마땅한 얼굴로 남은 맥주를 비운다. 병정들은 천과 나무 상자에 담기고, 부서진 방패와 깨진 돌 조각은 수리용 바구니로 돌아간다. 내일의 진열대에는 오늘과 다른 병정이 올라올지도 모른다.</p>
+      <p>난롯불이 낮아지고 마지막 손님이 외투를 챙길 즈음, 누군가 조용히 주사위를 한 번 더 굴린다. 탁자 위에서 작은 빛이 반짝인다. 선술집 주인은 웃으며 말한다. “한 판만 더? 이번엔 술값을 걸어 보지.”</p>
+    </div>
+    <div class="lore-divider">✦ ───────── ✦</div>
+    <button class="lore-close" onclick="closeWorldLore()">잔을 비우고 돌아가기</button>
+  </article>
+</div>
+
+<!-- OPERATOR-ONLY: WORLD BIBLE MODAL START — 배포판에서는 이 모달 전체 삭제 -->
+<div id="operator-world-bible-modal" role="dialog" aria-modal="true" aria-labelledby="operator-world-bible-title">
+  <article class="bible-paper">
+    <header class="bible-top">
+      <div class="bible-kicker">PRIVATE WORLD BIBLE · OPERATOR BUILD ONLY</div>
+      <h2 id="operator-world-bible-title">에단하르 대륙 설정집</h2>
+      <div>세력 · 지도자 · 지정학 · 이야기 확장 메모</div>
+    </header>
+    <div class="bible-warning"><b>운영자 전용 / 배포 전 제거.</b> 이 설정집은 향후 대화가 끊기거나 인수인계가 필요할 때 세계관을 보존하기 위한 문서다. 게임 화면에 직접 노출되는 선술집 이야기와 구분한다. 이 버튼은 보안 기능이 아니라 운영자 파일 안의 문서 접근 버튼이며, HTML 소스를 열면 내용 자체는 확인할 수 있다.</div>
+    <nav class="bible-nav" aria-label="설정집 목차">
+      <a href="#wb-principles">기준과 표기</a><a href="#wb-handover">개발 인수인계</a><a href="#wb-continent">대륙 지도</a><a href="#wb-factions">8개 세력</a><a href="#wb-relationships">세력 관계망</a><a href="#wb-tavern">선술집 위치</a><a href="#wb-table-game">장난감·주사위·경기</a><a href="#wb-open">미확정 질문</a><a href="#wb-continuity">연속성 점검</a>
+    </nav>
+    <div class="bible-content">
+      <h3 id="wb-principles">1. 이 문서의 기준</h3>
+      <p><span class="tag-source">제공된 원안</span> 아래의 국가명, 지도자명, 각 세력의 기본 정치 체제와 대표 서사는 사용자가 제공한 초안을 기반으로 정리했다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 세력 간 이해관계, 각 지도자의 권력 한계, 지리적 연결과 같은 내용은 설정을 더 깊게 만들기 위한 추가 제안이다. 사용자가 채택하기 전에는 절대적인 정사로 취급하지 않는다.</p>
+      <p><span class="tag-open">미정</span> 왕의 이름, 세력 간 조약의 세부 조항, 전쟁의 정확한 연도, 선술집 주인과 주사위의 기원 등은 의도적으로 열어 둔다.</p>
+      <p>작업 원칙: 이 대륙 설정은 게임의 플레이 규칙·전투 수치·AI 동작을 바꾸지 않는다. 서사가 게임 규칙과 충돌하면, 게임 규칙은 실제 코드와 최신 규칙 문서를 기준으로 별도로 검증한다.</p>
+      <h3 id="wb-handover">1-1. 게임 개발 인수인계 기준</h3>
+      <p><b>목적:</b> 새 대화나 작업자에게 HTML과 이 문서를 전달했을 때, 게임의 현재 구현과 사용자의 의도를 최대한 잃지 않고 이어서 작업한다. HTML은 실행 가능한 현재 구현의 기준이고, 이 문서는 의도·결정 이유·주의사항·미해결 과제를 보존한다.</p>
+      <ul>
+        <li><b>중요 맥락의 선제 기록:</b> 사용자가 “인수인계에 넣어 줘”라고 명시하면 반드시 기록한다. 명시하지 않았더라도 장기적으로 반복 적용될 선호, 확정된 기획 결정, 규칙·밸런스 원칙, 알려진 버그/예외, 향후 작업에서 잊으면 손실이 큰 맥락이라고 판단되면 먼저 “이건 인수인계 파일에 작성할게”라고 알리고 기록한다. 사용자가 이후 빼 달라고 하면 제외하거나 삭제한다. 아이디어·제안·확정 사항은 각각 구분하며, 중요하지 않은 일회성 대화는 무조건 넣지 않는다.</li>
+        <li><b>AI 지능:</b> AI는 단순히 공격 가능한 대상을 고르는 것보다 승리 조건, 본진 방어, 자원과 행동 비용, 이동 경로, 상대 위협, 특수능력, 다음 턴의 위험을 함께 고려해야 한다. 다만 실제로 구현된 판단은 코드로 확인하고, 문서상의 목표를 이미 달성했다고 단정하지 않는다.</li>
+        <li><b>컨셉과 플레이 감각:</b> 게임은 선술집에서 즐기는 탁상 미니어처 전쟁이라는 정체성을 유지한다. 설정과 시각 표현은 분위기를 강화하되, 사용자가 요청하지 않은 규칙이나 밸런스를 서사 때문에 바꾸지 않는다.</li>
+        <li><b>밸런스:</b> 능력치 하나만 보고 변경하지 말고 비용, 이동, 사거리, 공격 방식, 생존력, 소환 제한, 맵 구조, AI의 활용 능력과 다른 몬스터의 대체 가능성을 함께 본다. 변경 전후의 근거와 예상 부작용을 기록하고, 시뮬레이터 결과는 실제 플레이 결과와 구분한다.</li>
+        <li><b>몬스터 도감과 코드:</b> 실제 동작은 실행 코드가 기준이다. 도감 설명과 코드가 다르면 임의로 한쪽을 고치지 말고 불일치를 기록한 뒤 사용자의 의도 또는 최신 규칙을 확인한다. 몬스터를 추가·수정하면 도감, 소환 데이터, AI 판단, 전투 로그, UI, 테스트를 함께 점검한다.</li>
+        <li><b>전투 로그와 UI:</b> 로그는 어떤 행동이 일어났는지, 대상과 좌표가 무엇인지, 피해·효과가 왜 발생했는지 이해할 수 있게 한다. 시각 개선은 가독성과 조작 편의성을 높이되, 표시만 바뀐 것인지 규칙도 바뀐 것인지 명확히 구분한다.</li>
+        <li><b>변경 안전성:</b> 변경 범위를 작게 유지한다. 사용자가 게임 규칙 변경을 요청하지 않았다면 규칙·밸런스·AI 로직을 건드리지 않는다. 여러 기능을 함께 바꿔야 한다면 먼저 범위와 위험을 설명한다.</li>
+        <li><b>검증과 정직성:</b> JavaScript 문법 검사 통과는 전체 게임의 정상 동작을 뜻하지 않는다. 가능한 경우 메뉴 열기/닫기, 전투 시작, 소환, 이동, 공격, 사망, 특수능력, 새 게임 초기화 등 관련 동작을 실제로 확인하고, 확인하지 못한 항목은 미검증으로 적는다.</li>
+        <li><b>버전 및 산출물:</b> 업데이트마다 운영자 HTML과 인수인계 TXT를 함께 제공한다. TXT는 변경이 없어도 해당 버전과 동일하게 다시 내보낸다. 버전·날짜·변경 요약·테스트 범위·미해결 사항을 기록하고, 이전 버전의 불일치가 발견되면 조용히 덮지 말고 명시한다.</li>
+        <li><b>운영자/배포판 분리:</b> 운영자 설정집, 디버그·시뮬레이터, 개발자 메모는 운영자판에만 둔다. ‘숨김’은 보안이 아니므로 배포판 생성 시 관련 UI뿐 아니라 연결된 코드와 데이터도 제거한다. 플레이어용 세계관에 개발자 용어를 넣지 않는다.</li>
+        <li><b>세계관 기록:</b> 확정 설정, 보완 제안, 미정 질문을 분리한다. 사용자가 미정으로 남기려 한 내용을 임의로 확정하지 않는다. 선술집 주인과 주사위의 기원은 별도 요청 전까지 미스터리로 유지한다.</li>
+      </ul>
+
+      <h4>v1.10.33 · AI 자원 주사위 보정과 난이도 분리 (운영자 메모)</h4>
+      <p><b>설계 결정:</b> 주사위 보정 강도와 AI 난이도를 분리한다. 사용자는 ‘사용 안 함 / 소폭 / 대폭’을 선택하고, 노말·하드는 같은 보정 확률을 사용한다. 난이도 차이는 주사위 운이 아니라 AI의 전략 선택·공격성·대응 방식으로 만든다. 보정은 기본적으로 꺼져 있다.</p>
+      <ul>
+        <li><b>적용 범위:</b> AI(P2)의 턴 시작 자원 굴림 중 소환력과 개척력 주사위 모두에 적용한다. 인간 플레이어와 이지 AI는 모든 설정에서 균등 확률을 유지한다. 노말·하드 AI에만 선택 보정을 적용한다.</li>
+        <li><b>소폭:</b> 눈 1에서 약 3.33%p, 눈 2에서 약 1.67%p를 눈 3으로 옮긴다. 결과 분포는 눈 1 30%, 눈 2 약 31.67%, 눈 3 약 38.33%다.</li>
+        <li><b>대폭:</b> 소폭 이동량의 두 배다. 결과 분포는 눈 1 약 26.67%, 눈 2 30%, 눈 3 약 43.33%다. 따라서 3이 나올 확률은 보정 단계 어느 쪽에서도 50%를 넘지 않는다.</li>
+        <li><b>평균과 해석:</b> 자원 주사위 하나의 평균은 보정 없음 2.00, 소폭 약 2.083, 대폭 약 2.167이다. 자원 주사위 두 개의 합 기대값은 각각 4.00, 약 4.167, 약 4.333이다. 자원 보유 상한 8에 가까우면 실제 획득량은 일부 제한될 수 있다.</li>
+        <li><b>UI·재현성:</b> 플레이 화면에는 확률 수치를 표시하지 않고 옵션 강도만 표시한다. 이는 HTML 소스에서 비밀로 보호한다는 뜻이 아니다. 설정은 페이지 새로고침 시 기본값 ‘사용 안 함’으로 초기화되며, 재대전/저장 설정과의 연동은 별도 구현 전까지 보장하지 않는다.</li>
+        <li><b>검증 상태:</b> 확률 계산과 JavaScript 문법을 검사하되, 실제 승률과 체감 난이도는 별도 플레이 테스트가 필요하다. 문법 검사만으로 전체 게임 정상 동작을 단정하지 않는다.</li>
+      </ul>
+
+      <h4>후속 작업 우선순위 후보 (아직 확정된 개발 요구사항은 아님)</h4>
+      <ol>
+        <li><b>v1.10.63 소환 규칙 감사 결과:</b> 구버전의 “Lv.4 이상 필드 1회·사망 후 2턴 뒤 재소환” 문구는 현재 플레이어용 룰북에서는 대체되어 더 이상 현행 규칙이 아닙니다. 최신 코드 대조로 발견된 두 실제 오류를 수정했습니다. (1) Lv.5 조회 함수가 플레이어별 이력 대신 양측 공용 이력을 반환해 상대의 소환까지 막을 수 있던 문제, (2) Lv.4의 기존 동종 개체가 모두 쓰러진 뒤 누적 한도 3 미만이면 재소환을 다시 허용하던 문제입니다. 현행 정책은 Lv.4 양측 합산 누적 3·한 번에 최대 2·동종 생존 중에만 보충, Lv.5 플레이어별 1회, Lv.6~8 양측 합산 1회, 일반 Lv.9 잠금·대군체 슬라임 융합 전용입니다. 실제 브라우저 통합 검증은 별도로 필요합니다.</li>
+        <li><b>규칙 정합성 점검:</b> 실제 게임 코드, 룰북, 몬스터 도감, AI 판단, 운영자 시뮬레이터의 규칙이 일치하는지 확인한다. 알려진 버전 문자열 불일치와 레벨별 소환·재소환 규칙은 특히 우선 확인한다.</li>
+        <li><b>핵심 플레이 회귀 테스트:</b> 새 게임, 선공/후공, 각 AI 난이도, 자원 획득·교환, 소환·배치, 이동·공격, 본진 공격, 특수능력, 사망·스웜, 자동 턴 종료, 재시작 및 게임 종료를 체크리스트로 반복 검증한다.</li>
+        <li><b>AI 품질 검증:</b> “똑똑해 보이는지”만으로 판단하지 않는다. 양 진영 선공/후공, 여러 전략과 맵 상태를 나눠 테스트하고, 승률·턴 수·본진 피해·자원 효율과 수동 플레이 관찰을 함께 본다. 시뮬레이터와 실제 엔진이 다르면 결과를 섞지 않는다.</li>
+        <li><b>처음 하는 사람 기준 점검:</b> 이미 있는 튜토리얼과 룰북을 새 사용자가 보고 실제 한 판을 끝낼 수 있는지 확인한다. 설명이 막히는 지점과 실수하기 쉬운 버튼을 찾는다.</li>
+        <li><b>배포판 분리 및 기기 확인:</b> 운영자 설정집·시뮬레이터·디버그 기능과 연결 코드를 배포용에서 제거하고, 데스크톱·좁은 화면에서 메뉴와 전투 조작이 되는지 확인한다.</li>
+        <li><b>저장/이어하기는 필요성부터 결정:</b> 현재 게임 흐름과 한 판의 길이를 고려해 실제로 필요한지 먼저 판단한다. 사용자가 원하지 않는 복잡성을 자동으로 추가하지 않는다.</li>
+      </ol>
+      <h4>현재 인수인계 주의사항</h4>
+      <ul>
+        <li>이전 HTML의 버전 문자열이 일부 스크립트와 운영자 시뮬레이터 내부에 서로 다르게 남아 있을 수 있다. 표시 버전만으로 전체 코드의 버전 일관성을 보장하지 않는다.</li>
+        <li>레벨별 소환 제한과 재소환 조건은 공개 세계관 문구에서 단정하지 않는다. 게임 규칙을 손볼 일이 생기면 실제 소환 코드·룰북·도감·AI를 대조해 불일치 여부를 먼저 확인한다.</li>
+        <li>운영자 설정집은 HTML 소스에서 누구나 읽을 수 있으므로, 배포 전 제거해야 한다.</li>
+      </ul>
+
+      <h3 id="wb-continent">2. 대륙 청사진: 에단하르(Edanhar)</h3>
+      <p><span class="tag-source">제공된 원안</span> 청사진에서 확인되는 큰 배치는 다음과 같다.</p>
+      <ul>
+        <li><b>중앙:</b> 로스반트 왕국 — 왕권과 영주제, 선술집이 자리한 서부 변경.</li>
+        <li><b>동쪽:</b> 황금 들판 연맹 — 상인 원로원과 거대 상단이 지배하는 경제 세력.</li>
+        <li><b>서쪽 바다:</b> 해상 공화국 벨마르 — 항구와 함대, 해상 무역로를 쥔 세력.</li>
+        <li><b>북쪽:</b> 재의 변경백령 — 로스반트의 최전선이자 높은 군사적 자치권을 누리는 변경. 그 동북쪽 방향에는 광산과 드워프 요새로 알려진 안개기둥 산맥이 있다.</li>
+        <li><b>북쪽 고산지대:</b> 아르케니아 마법 학술원 — 고립된 요새 도시이자 마법 연구의 중심.</li>
+        <li><b>중앙 남쪽:</b> 발트하펜 도시동맹 — 내륙 호수와 수운, 금융의 중심지.</li>
+        <li><b>남쪽:</b> 실반 원시 자치령 — 드루이드와 고대 숲, 늪지의 세력.</li>
+        <li><b>남서쪽 황무지:</b> 아쉬란 사막 부족 연맹 — 유목 부족과 물·초지를 둘러싼 생존의 세력.</li>
+      </ul>
+      <p><span class="tag-proposal">보완 제안</span> 이 지도는 현재로서는 정확한 축척이나 국경선을 나타내는 지도가 아니라, 상대적인 방향과 교역·이동 축을 보여 주는 <b>개념도</b>로 취급한다. 선으로 연결되었다고 해서 반드시 국경이나 공식 동맹이 있다는 뜻은 아니다. 추후 정식 지도를 만들 때 국경, 주요 도로, 항로, 산맥·강·초지대를 서로 다른 표식으로 구분하면 좋다.</p>
+
+      <h3 id="wb-factions">3. 세력별 설정 및 주요 인물</h3>
+      <h4>3-1. 로스반트 왕국 (The Kingdom of Rosvant)</h4>
+      <p><span class="tag-source">제공된 원안</span> 중앙 집권적 왕권과 지방 세습 영주들의 봉건제가 혼재된 대륙 중앙의 왕국이다. 왕실은 세금과 통치권을 넓히려 하고, 영주들은 지방 자치권을 지키려 한다.</p>
+      <p><b>철혈의 대공 루돌프 폰 가를바르 (Grand Duke Rudolph von Galvar)</b> — 왕국 서부의 광산 및 국경 지대를 다스리는 대영주. 독자적인 사병 집단을 거느리고 중앙의 통제에 저항한다. 그의 신념은 “변두리의 안전은 내 칼끝이 지킨다”로 요약된다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 루돌프의 강점은 국경 방어와 광산 자원을 통제한다는 점이고, 약점은 그만큼 왕실의 승인과 무역로, 자금이 필요하다는 점으로 잡을 수 있다. 그는 당장 왕국에서 독립하려 하기보다 세금 납부와 병력 제공을 협상 카드로 삼아 자치권을 넓히는 인물일 수 있다. 그러면 단순한 반역자가 아니라 “중앙이 하지 못하는 일을 자신이 한다고 믿는 위험한 실력자”가 된다.</p>
+
+      <h4>3-2. 황금 들판 연맹 (The Golden Plains Confederation)</h4>
+      <p><span class="tag-source">제공된 원안</span> 왕이나 군주 대신 거대 상단과 길드 수장들이 모인 대원로원이 이끄는 상인 과두제 국가다. 군대뿐 아니라 곡물, 운송, 신용과 무역 계약을 통해 영향력을 행사한다.</p>
+      <p><b>최고 집정관 엘레나 벤 로렌 (High Consul Elena van Loren)</b> — 노예 출신으로 연맹의 최고 지위에 오른 인물. 자금력과 경제적 통찰로 무역로를 장악하고, 외부의 군사적 압박에 맞서 연맹의 경제적 독립을 수호한다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 엘레나의 출신은 강력한 서사적 자산이다. 다만 “노예 출신인데 성공했다”에서 끝나면 연맹의 과두제와 모순이 생긴다. 그녀의 등장을 계기로 제도가 실제로 변하고 있는지, 아니면 그녀 한 사람만 예외적으로 체제의 정점에 올랐는지를 갈등으로 남겨 두면 좋다. 오래된 상단 가문 중 일부는 그녀를 필요로 하면서도 출신을 이유로 업신여길 수 있고, 평민은 그녀에게 개혁을 기대할 수 있다.</p>
+
+      <h4>3-3. 해상 공화국 벨마르 (The Maritime Republic of Velmar)</h4>
+      <p><span class="tag-source">제공된 원안</span> 강력한 함대를 가진 세 명의 해상 대공이 합의제로 통치하는 해양 세력이다. 해상 무역과 항구, 함대의 힘이 국가의 중심이다.</p>
+      <p><b>해상 대공 제라드 블러드웨이브 (Grand Duke Gerard Bloodwave)</b> — 전설적인 해적 출신. 외세 침략 때 함대를 이끌어 영웅이 되었지만, 합법적 지배자가 된 뒤에도 위협과 보복을 중시하는 과거의 방식을 버리지 못했다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 세 명이 합의제로 다스린다는 설정을 살리려면 제라드 혼자 모든 결정을 내리게 하지 않는 것이 중요하다. 다른 두 해상 대공은 아직 이름과 성격을 확정하지 말고, 각각 <b>무역·항로의 안정</b>과 <b>함대·전통의 자율성</b> 같은 이해관계를 대표하는 자리로만 기록해 둘 수 있다. 제라드는 전쟁 영웅이자 강경파지만, 다른 대공들의 동의 없이는 함대를 마음대로 움직이지 못한다는 제약이 생긴다.</p>
+
+      <h4>3-4. 실반 원시 자치령 (The Sylvan Enclave)</h4>
+      <p><span class="tag-source">제공된 원안</span> 인간 왕권의 통치를 거부하고 고대 숲과 늪지를 수호하는 드루이드들의 장로 원로원이 이끄는 신정 정치 체제다.</p>
+      <p><b>대드루이드 아이리스 윈드러너 (Arch-Druid Iris Windrunner)</b> — 수백 년을 살아온 지도자. 무분별한 개발과 채굴이 대륙의 마력 균형을 파괴한다고 경고하며, 침략자에게 자연재해와 정령으로 맞선다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 모든 드루이드가 인간과의 접촉을 거부하는 것은 아니라고 두면 내부 갈등이 생긴다. 아이리스는 숲을 지키기 위해 냉혹한 결정을 내리는 수호자지만, 일부 장로는 제한적 교역과 외교가 장기적으로 숲을 지킬 방법이라 주장할 수 있다. 이 갈등은 아이리스를 선악 중 하나로 단순화하지 않도록 도와준다.</p>
+
+      <h4>3-5. 재의 변경백령 (The Ash Marches)</h4>
+      <p><span class="tag-source">제공된 원안</span> 로스반트 왕국 최북단의 전선이다. 이민족과 몬스터를 막는다는 명분 아래 중앙의 법과 행정이 제대로 미치지 않으며, 군사 지휘관의 결정이 일상생활을 좌우한다.</p>
+      <p><b>철의 변경백 칼레드 펜릴 (Margrave Khaled Fenrir)</b> — 전쟁터에서 평생을 보낸 백전노장. 중앙 귀족들의 권력 다툼을 냉소하며 영지의 생존과 부하들의 생계를 최우선으로 삼는다.</p>
+      <p><span class="tag-proposal">보완 제안</span> “왕국 최북단의 영지”와 “왕국의 법이 미치지 않는 군사 독재 체제”는 양립할 수 있다. 법적으로는 왕국에 속하지만, 중앙이 제때 병력·식량·보급을 보내지 못해 사실상 독자적으로 살아남는 곳이라고 정리하면 된다. 칼레드는 왕에게 충성을 맹세했더라도, 왕실 명령이 부하들을 굶기거나 성벽을 무너뜨릴 것이라 판단하면 따르지 않을 수 있다.</p>
+
+      <h4>3-6. 발트하펜 도시동맹 (The Free City-State of Balthafen)</h4>
+      <p><span class="tag-source">제공된 원안</span> 왕국과 연맹 사이의 내륙 호수와 강줄기를 끼고 수운 및 철강업을 독점한 도시동맹이다. 거대 길드장들의 평의회가 운영하며, 금융으로 대륙 각국의 권력자와 연결된다.</p>
+      <p><b>최고 은행가 카이사르 폰 루크 (Chief Banker Caesar von Luke)</b> — 발트하펜 금융조합의 수장이자 대륙의 금고지기. 왕족과 영주들이 전쟁 자금을 빌리기 위해 찾아오는 인물이며, 대출과 채무를 통해 정세에 영향력을 행사한다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 카이사르가 강력한 이유는 전쟁을 직접 지휘해서가 아니라, 어느 쪽이 전쟁을 계속할 수 있는지를 좌우하기 때문이다. 그러나 모든 채무자가 파산하거나 모든 교역로가 끊기면 발트하펜도 손해를 본다. 그는 전쟁에서 이익을 얻을 수 있지만, 대륙 전체가 무너지는 것은 바라지 않는 계산적인 중재자가 될 수 있다.</p>
+
+      <h4>3-7. 아쉬란 사막 부족 연맹 (The Aschran Sand-Wastes)</h4>
+      <p><span class="tag-source">제공된 원안</span> 사막과 황무지를 이동하며 사는 유목 부족들의 연합체다. 칸과 부족장들의 회의로 중대사를 결정한다. 기후 변화로 식량이 부족해지자 풍요로운 북쪽 국경을 위협하며 남하를 준비한다.</p>
+      <p><b>폭풍의 대칸 타르간 바르 (High Khan Targan Bar)</b> — 수십 개 부족을 무력과 카리스마로 통합한 초대 대칸. 호전적이고 명예를 중시하지만, 그가 이끄는 부족들의 생존은 물과 초지, 이동로에 달려 있다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 아쉬란 전체를 단순한 침략자로 묘사하지 않는 편이 좋다. 어떤 부족은 무력 남하를 지지하지만, 다른 부족은 통행권·곡물 교환·우물 사용권을 얻는 협상을 원할 수 있다. 타르간이 강경책을 택하는 까닭도 정복욕만이 아니라, 부족 연맹을 유지할 만큼 충분한 생존 자원을 확보해야 한다는 압박에서 찾을 수 있다.</p>
+
+      <h4>3-8. 아르케니아 마법 학술원 (The Arcane Academy City of Arkania)</h4>
+      <p><span class="tag-source">제공된 원안</span> 국가의 경계를 초월해 학문과 마법 연구를 목적으로 삼는 독립 요새 도시다. 원로 대마법사 의회가 통치하고, 세속의 정치보다는 연구 성과와 마법적 현상에 관심을 둔다.</p>
+      <p><b>수석 대마법사 메르비린 폰 아스트라 (Arch-Mage Mervyrin von Astra)</b> — 연구에 몰두해 인간적 감정이 메말라 버린 천재 마법사. 선술집의 생명의 불씨 같은 기묘한 현상을 발견하면 조사하고 통제하려 든다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 메르비린을 단순한 악역이나 미친 학자로 고정할 필요는 없다. 그는 통제되지 않는 마법이 사람을 다치게 할 수 있다고 진심으로 믿을 수 있다. 문제는 안전을 명분으로 연구 대상과 사람의 자유를 어디까지 제한할 수 있다고 생각하느냐는 점이다. 선술집의 불씨는 그에게 중요한 연구 대상이 될 수 있지만, 그것의 기원과 주인의 정체를 알아냈다고 지금 확정하지 않는다.</p>
+
+      <h3 id="wb-relationships">4. 세력 간 이해관계: 대륙을 움직이는 연결고리</h3>
+      <p><span class="tag-proposal">보완 제안</span> 아래 연결고리는 새롭게 추가한 관계 모델이다. 동맹이나 전쟁이 이미 확정되었다는 뜻은 아니며, 향후 사건을 만들 때 사용할 수 있는 압력점이다.</p>
+      <ul>
+        <li><b>로스반트 ↔ 황금 들판:</b> 왕국은 세금과 통치권을 원하고, 연맹은 안정적인 육상 교역로와 예측 가능한 통행 조건을 원한다. 관세 인상 하나가 외교 문제로 커질 수 있다.</li>
+        <li><b>로스반트 ↔ 재의 변경백령:</b> 왕실은 변경의 충성을 요구하지만, 변경백은 실질적인 보급과 병력 지원을 요구한다. 서로 상대를 필요로 하면서도 상대가 약속을 지키지 않는다고 생각한다.</li>
+        <li><b>로스반트 서부 ↔ 벨마르:</b> 항구에서 들어온 물자가 내륙 시장으로 가려면 서부 도로가 필요하다. 해상 대공은 항로를, 로스반트의 영주들은 육상 통행과 광물 자원을 협상 카드로 삼는다.</li>
+        <li><b>황금 들판 ↔ 발트하펜:</b> 상단은 신용과 운송 금융을 필요로 하고, 발트하펜은 상단의 거래량이 필요하다. 서로 의존하지만 수수료와 부채 조건을 놓고 갈등할 수 있다.</li>
+        <li><b>발트하펜 ↔ 여러 전쟁 세력:</b> 전쟁 대출은 수익을 낳지만, 전쟁이 무역망 전체를 파괴하면 채권도 휴지 조각이 될 수 있다. 카이사르에게는 승자를 맞히는 것만큼 전쟁이 끝날 시점을 관리하는 일이 중요하다.</li>
+        <li><b>재의 변경백령·로스반트 서부 ↔ 안개기둥 산맥:</b> 광산과 금속, 요새 기술은 방어와 산업에 중요하다. 자원 채굴이 실반의 자연관과 충돌할 수 있다는 연결을 만들 수 있으나, 드워프의 정치 체제와 현재 외교 관계는 아직 미정이다.</li>
+        <li><b>실반 ↔ 광산 개발 세력:</b> 숲과 늪의 마력 균형을 해친다는 이유로 채굴·벌목에 반대할 수 있다. 반대로 실반 내부에도 외교와 제한적 교환이 필요하다고 보는 흐름을 둬, 갈등을 단순한 선악 대립으로 만들지 않을 수 있다.</li>
+        <li><b>아쉬란 ↔ 북쪽·동쪽의 정착 국가:</b> 가뭄과 초지 감소가 이동을 압박한다. 충돌은 실제 침공뿐 아니라 물 사용권, 겨울 목초지, 곡물 가격, 피난 행렬로도 나타날 수 있다.</li>
+        <li><b>아르케니아 ↔ 실반:</b> 마법을 학문적으로 분석하고 통제하려는 학술원과, 생태적 균형의 일부로 마법을 보는 드루이드 사이에는 철학적 긴장이 있을 수 있다. 단, 두 세력이 이미 적대 중이라고 확정하지 않는다.</li>
+      </ul>
+      <p>핵심은 어느 한 세력이 모든 것을 소유하지 않는다는 점이다. 군사력만으로는 곡물과 금융을 대신할 수 없고, 돈만으로는 안정적인 항로와 방어를 보장할 수 없으며, 마법 지식만으로는 생태계나 사람들의 신뢰를 통제할 수 없다.</p>
+
+      <h3 id="wb-tavern">5. 선술집의 자리와 역할</h3>
+      <p><span class="tag-source">제공된 원안</span> 선술집은 로스반트 왕국 서부 변경의 허름한 교차로 마을에 있다. 동쪽 황금 들판 연맹으로 향하는 상인들의 길, 북쪽 재의 변경백령으로 향하는 용병의 행군로, 서쪽 벨마르 항구에서 내륙으로 들어오는 길이 만나는 장소다. 상인, 용병, 뱃사람, 방랑자와 지역 주민이 같은 공간을 공유한다.</p>
+      <p><span class="tag-proposal">보완 제안</span> 선술집을 정식 외교 회담장이나 국가 간 조약으로 중립화할 필요는 없다. 오히려 여러 세력에 속한 사람들이 피곤한 몸으로 잠시 쉬러 오는 평범한 장소인데, 주인의 불문율만은 누구도 어기지 못한다는 대비가 매력적이다. 이곳에서 오가는 말은 대륙의 대전략이 아니라 식량 가격, 사라진 마차, 변경의 소문, 항구의 봉쇄, 뜻밖의 의뢰처럼 생활과 맞닿은 정보부터 시작할 수 있다.</p>
+      <p><span class="tag-open">미정</span> 마을 이름, 선술집의 정식 상호, 루돌프 폰 가를바르의 직할 영지 안인지 여부, 마을의 공식 행정권자는 아직 정하지 않는다. 필요할 때 지도와 정치 상황에 맞춰 확정한다.</p>
+      <p><b>확정 설정 v1.10.62:</b> 주인은 심심할 때 장난감 병정과 괴물을 직접 만들고 수리한다. 재료는 주인이 직접 구하거나 사들이기도 하지만, 모험가·여행자·상인들이 가져오거나 교역·선물·술값으로 남기기도 한다. 손님은 자신의 재료로 각자 같은 몬스터를 만드는 것이 아니라, 주인이 준비한 진열대에서 그 경기의 장난감을 선택한다. 이 놀이는 대륙 전체를 휩쓴 대회가 아니라 교역로와 용병들 사이에 은근히 이름이 알려진 취미다.</p>
+      <p><b>확정 설정 v1.10.62:</b> 낡은 마법 주사위가 생명의 불씨를 끌어들이고, 손님이 불씨를 장난감에 쓰는 힘을 게임 안에서는 소환력이라 부른다. 장난감은 진짜 생명체가 되지 않으며, 선술집의 마법이 닿는 안쪽에서만 잠시 움직인다. 문밖으로 나가면 움직임이 멈춘다. 주사위의 기원과 주인이 이 힘을 다루는 이유는 계속 미스터리로 남긴다.</p>
+
+      <h3 id="wb-table-game">5-1. 장난감·마법 주사위·경기 진열대</h3>
+      <p><b>소품의 출처:</b> 주인이 설계를 고르고 직접 깎고 조립한다. 길손들이 가져온 광석·금속·뼈·나무·유리·안료 등은 새 장난감의 재료가 될 수 있다. 재료를 가져온 손님이 그 조각을 소유하거나 조작하는 것은 아니다. 제작과 수리는 주인이 맡고, 참가자는 그날 출전 가능한 선술집의 진열대에서 병정을 고른다.</p>
+      <p><b>매 경기 출전 명단:</b> 새 경기가 시작될 때 진열대가 다시 정해진다. 일부 장난감은 수리 중이거나 재료가 모자라거나 핵심 부품을 식히는 중이므로 그 경기에 나오지 못한다. 양쪽 플레이어는 같은 출전 명단을 사용한다. 이는 매 턴 갱신되는 규칙이 아니라 새 경기 시작 시 적용되는 로스터 제한이다. 게임 UI의 ‘밴’은 이번 경기에 출전하지 않는 장난감을 뜻하는 편의상 용어이며, 세계관 속 인물들은 보통 ‘오늘 진열대에 없는 물건’이라고 부른다.</p>
+      <p><b>레벨별 정합성:</b></p>
+      <ul>
+        <li><b>Lv.1~2:</b> 흔한 재료로 만든 장난감. 수리와 재충전이 쉬우나, 동시에 세울 수 있는 개체 수와 충전량 제한이 있다.</li>
+        <li><b>Lv.3:</b> 세공이 한 단계 정교해진 소량 제작품. 같은 종은 플레이어별로 한 경기 누적 최대 4개체까지 사용할 수 있다.</li>
+        <li><b>Lv.4:</b> 결속 부품이 까다로운 소형 무리 작품. 양측 합산 종별 누적 최대 3개체, 한 번에 최대 2개체이며, 같은 종 무리가 살아 있을 때만 보충할 수 있다. 무리가 완전히 사라진 뒤에는 그 경기에서 다시 불러낼 수 없다.</li>
+        <li><b>Lv.5:</b> 주인이 같은 설계로 만든 한 쌍의 정예 장난감. 각각 별개의 물건이며, 각 플레이어가 한 경기에서 종별 1개체씩 사용할 수 있다. 한쪽이 소환해도 상대편에 있는 짝의 기회는 사라지지 않는다.</li>
+        <li><b>Lv.6~8:</b> 종마다 하나뿐인 시험작 또는 한 번의 강한 공명만 견딜 수 있는 귀한 작품. 양측 합산 종별 경기당 1개체이며, 소환 후 사망해도 다시 부를 수 없다. Lv.8 불사조 서약기사의 부활은 그 한 개체의 특수능력이지 두 번째 개체를 생성하는 효과가 아니다.</li>
+        <li><b>일반 Lv.9:</b> 일반 소환 잠금. 대군체 슬라임은 진열대에서 직접 소환하는 대신 지정된 슬라임 장난감들을 융합해야 하는 예외다.</li>
+      </ul>
+      <p>이 설명은 현행 게임 규칙을 세계관에 연결하기 위한 설정이다. 실제 수량·비용·상태 조건의 최종 기준은 게임 코드와 최신 플레이어 룰북이다. 규칙이 바뀌면 이 설명도 같은 버전에서 갱신한다.</p>
+
+      <h3 id="wb-open">6. 나중에 발전시킬 질문</h3>
+      <ul>
+        <li><b>로스반트:</b> 왕의 이름과 통치 방식은 무엇인가? 루돌프와 왕실은 실제로 어느 선까지 대립 중인가?</li>
+        <li><b>황금 들판:</b> 최고 집정관은 어떤 절차로 뽑히며, 엘레나는 누구의 지지를 기반으로 통치하는가? 연맹의 노예제·채무 예속 제도는 어떤 모습인가?</li>
+        <li><b>벨마르:</b> 나머지 두 해상 대공은 어떤 세력 기반을 가졌으며, 세 사람 사이의 합의는 무엇으로 유지되는가?</li>
+        <li><b>재의 변경백령:</b> 왕실은 변경의 자치를 어디까지 묵인하는가? 군대의 식량과 무기는 누가 공급하는가?</li>
+        <li><b>발트하펜:</b> 금융조합과 길드 평의회는 어떻게 권력을 나누는가? 카이사르도 마음대로 어길 수 없는 규칙은 무엇인가?</li>
+        <li><b>아쉬란:</b> 기후가 악화된 원인은 무엇인가? 부족 연맹의 모든 집단이 타르간을 지지하는가?</li>
+        <li><b>실반·안개기둥 산맥:</b> 드루이드와 드워프는 자원 이용 문제로 실제로 충돌하는가, 혹은 협력의 전통이 있는가?</li>
+        <li><b>아르케니아:</b> 연구 윤리와 안전을 누가 판단하는가? 학술원은 다른 세력의 연구·마법 교육을 독점하려 하는가?</li>
+        <li><b>선술집:</b> 누가 마을을 행정적으로 관리하는가? 지역 주민들은 선술집의 규칙을 일상의 일부로 받아들이는가?</li>
+        <li><b>대륙 전체:</b> 지금 실제로 진행 중인 전쟁은 있는가, 아니면 모두가 충돌 직전의 긴장 속에 있는가? 이 질문은 작품의 첫 사건을 정할 때 결정해도 늦지 않다.</li>
+      </ul>
+
+      <h3 id="wb-continuity">7. 연속성·설정 충돌 점검 메모</h3>
+      <ul>
+        <li><b>정치적 자치와 영토 소속:</b> 재의 변경백령은 왕국 소속이지만 실제 통치에서는 중앙의 영향력이 약한 지역으로 해석하면 된다. 둘 중 하나를 삭제할 필요는 없다.</li>
+        <li><b>세 명의 해상 대공:</b> 제라드는 세 명 가운데 한 명이다. 나머지 두 명의 부재는 의도적인 미확정 사항이며, 앞으로도 합의제라는 구조를 잊지 않는다.</li>
+        <li><b>지도의 정보 수준:</b> 현 지도는 배치 개념도다. 선을 공식 국경, 동맹, 정확한 이동 거리로 단정하지 않는다.</li>
+        <li><b>생명의 불씨와 실제 소환 규칙(v1.10.62 정합화):</b> 손님 개인이 자기 몬스터를 만들어 오는 설정이 아니라, 주인이 제작·수리하고 길손들이 재료를 보태는 선술집 공용 진열대 설정을 기준으로 한다. Lv.5는 주인이 만든 같은 설계의 짝 두 개를 양측이 하나씩 사용할 수 있다. Lv.6~8은 종마다 단 하나뿐인 시험작이므로 양측 합산 종별 경기당 1개체다. 일반 Lv.9 직접 소환 잠금, 대군체 슬라임 융합 전용을 유지한다. 정확한 수량·비용·행동 조건은 게임 구현과 최신 룰북이 기준이다.</li>
+        <li><b>운영자 문서와 공개 문서:</b> 이 설정집의 세력 정치와 지도자 서사는 운영자용 배경 자료다. 플레이어에게 보이는 선술집 이야기에는 필요한 부분만 나중에 선택적으로 반영한다. ‘운영자 전용’ 표시는 편집 편의를 위한 것이지 암호화나 접근 통제는 아니다.</li>
+      </ul>
+      <p><b>운영자 메모:</b> 이 문서는 세계관을 완성된 백과사전으로 고정하기보다, 후속 대화에서 설정을 잃어버리지 않게 하는 기준점이다. 명시적으로 채택한 내용, 보완 제안, 미정 질문을 구분하고, 미정인 항목을 새 답변에서 저절로 확정하지 않는다.</p>
+    </div>
+    <button class="bible-close" onclick="closeOperatorWorldBible()">설정집 닫기</button>
+  </article>
+</div>
+<!-- OPERATOR-ONLY: WORLD BIBLE MODAL END -->
+
+<div id="rulebook-modal">
+    <div class="modal-box" style="max-width: 640px;">
+        <h2 style="color:#38bdf8; margin-top:0; font-size:20px;">📖 브린홀트의 유희 룰북</h2>
+        <div style="font-size:13px; color:#94a3b8; margin-bottom:14px; line-height:1.6;">
+            <b>목차</b><br>
+            1. <a href="#rule-1" style="color:#38bdf8;">게임 개요 및 본진</a><br>
+            2. <a href="#rule-2" style="color:#38bdf8;">이동/공격 분리 및 소환 첫 턴 공격 제한</a><br>
+            3. <a href="#rule-3" style="color:#38bdf8;">4레벨 이상 유니크 소환 제한 및 쿨타임</a><br>
+            4. <a href="#rule-4" style="color:#38bdf8;">주사위 연속 사용 제한 및 전개도 규칙</a>
+        </div>
+        <hr style="border-color:#334155;">
+        <div id="rulebook-content" style="font-size:14px; line-height:1.7; text-align:left; max-height:380px; overflow-y:auto; padding-right:6px;">
+            <h3 id="rule-1" style="color:#38bdf8; font-size:15px;">1. 게임 개요 및 본진 방어력(DEF 1)</h3>
+            - 본진 체력은 3이며, 적 몬스터의 공격 1회당 본진 HP가 1 감소합니다. 현재 버전에서 표시되는 본진 DEF 1은 본진 피해 계산에는 반영되지 않습니다.<br><br>
+            <h3 id="rule-2" style="color:#38bdf8; font-size:15px;">2. 이동/공격 분리 및 소환 첫 턴 공격 제한</h3>
+            - 몬스터를 선택하면 [이동] 또는 [공격]을 선택할 수 있습니다. 이동력은 한 번에 모두 쓰지 않고 나눠 사용할 수 있으며, 남은 이동력이 있으면 추가 이동도 가능합니다.<br>
+            - 이동 후 공격할 수 있지만, 공격한 뒤에는 이동할 수 없습니다. 이 규칙의 예외는 향후 해당 특수효과가 구현된 경우에만 허용됩니다.<br>
+            - 새로 소환된 몬스터는 소환한 턴에 이동·공격할 수 없습니다.<br><br>
+            <h3 id="rule-3" style="color:#38bdf8; font-size:15px;">3. 4레벨 이상 유니크 소환 제한 및 재소환 쿨타임</h3>
+            - 소환 제한은 레벨별로 다릅니다. Lv.1~3은 종별 활성 개체 상한 내에서 재소환할 수 있습니다. Lv.4는 양측 합산 종별 누적 최대 3개체이며 한 번에 최대 2개체까지 가능합니다. 같은 종의 생존 무리가 있을 때만 보충할 수 있고 전멸 후에는 재소환할 수 없습니다. Lv.5는 각 플레이어가 종별 경기당 1개체씩, Lv.6~8은 양측 합산 종별 경기당 1개체만 소환할 수 있습니다. 일반 Lv.9는 직접 소환할 수 없으며 대군체 슬라임은 융합으로만 생성됩니다.<br><br>
+            <h3 id="rule-4" style="color:#38bdf8; font-size:15px;">4. 주사위 연속 사용 제한 및 전개도 규칙</h3>
+            - 별 획득(주사위)은 연속으로 사용할 수 없습니다. 사이에 길 생성/전개도 배치/길 파괴/몬스터 소환 등 실제 행동이 필요합니다.<br>
+            - 정육면체 전개도는 검증된 서로 다른 11종입니다. 금색 바닥면(앵커)만 자신의 길 또는 본진에 인접해야 하고, 전개도 전체 칸은 비어 있어야 합니다. 전개도 소환 시 앵커 칸이 몬스터가 놓이는 칸입니다.<br>
+            - 계산식: HP + 공격력 + (방어력 × 2) + (이동력 − 1) + 사거리. 이동력은 반드시 1 이상입니다.<br>
+            - 기준 배율: Lv.1 ×5, Lv.2 ×4.5, Lv.3 ×4.3, Lv.4 이상 ×3.4. 레벨 1~5의 일반 몬스터는 방어력을 거의 배정하지 않고, 방어 특화형만 Lv.4~5에서 방어력 1을 사용할 수 있습니다.<br>
+            - Lv.6은 방어력 최대 3, Lv.7 이상은 최대 4까지 허용합니다. 방어력 2~3은 방어 특화·특수 콘셉트에 한해 신중히 부여하고, 방어력 4는 매우 단단한 전설급·중장갑 콘셉트에만 부여합니다. 최대 허용치와 일반적인 설계 기준은 구분합니다.
+        </div>
+        <br>
+        <button onclick="closeRulebook()" style="width:100%; padding:12px; font-size:15px;">닫기</button>
+    </div>
+</div>
+
+
+<script>@@DTT_JS:005-game-engine@@</script>
+
+
+<script>@@DTT_JS:006-v194-rules-and-ai@@</script>
+
+<script>@@DTT_JS:007-v195-swarmed-combat@@</script>
+
+<script>@@DTT_JS:008-v196-combat-odds@@</script>
+
+
+<script>@@DTT_JS:009-v196-music@@</script>
+
+
+<script>@@DTT_JS:010-v197-ai-failsafe@@</script>
+
+<script>@@DTT_JS:011-v198-swarm-and-ui@@</script>
+
+
+<script>@@DTT_JS:012-v199-summon-cost@@</script>
+<script>@@DTT_JS:013-v1910-base-defense@@</script>
+
+
+<script>@@DTT_JS:014-v1911-summon-and-spells@@</script>
+
+
+<script>@@DTT_JS:015-v1912-spell-hit@@</script>
+
+
+<script>@@DTT_JS:016-v1913-special-abilities@@</script>
+<script>@@DTT_JS:017-v1913-ai-fusion@@</script>
+<script>@@DTT_JS:018-v1914-roster@@</script>
+
+<script>@@DTT_JS:019-inline@@</script>
+
+<script>@@DTT_JS:020-inline@@</script>
+
+<script>@@DTT_JS:021-v1101-mobile-hud@@</script>
+
+<script>@@DTT_JS:022-v1106-tutorial-board@@</script>
+
+<style id="v1106-tutorial-board-style">@@DTT_CSS:007-v1106-tutorial-board-style@@</style>
+
+
+<script>@@DTT_JS:023-v1106-summon-limits@@</script>
+
+
+<!-- v1.10.8 real-match UX/economy patch: intentionally does not edit tutorial flow/content. -->
+<style id="v1107-live-game-style">@@DTT_CSS:008-v1107-live-game-style@@</style>
+<script>@@DTT_JS:024-inline@@</script>
+
+<style id="v1108-core-patch-style">@@DTT_CSS:009-v1108-core-patch-style@@</style>
+<script id="v1108-core-patch">@@DTT_JS:025-v1108-core-patch@@</script>
+
+<script id="v1108-record-rematch-patch">@@DTT_JS:026-v1108-record-rematch-patch@@</script>
+
+
+<style id="v1109-terrain-style">@@DTT_CSS:010-v1109-terrain-style@@</style>
+<script id="v1109-terrain-and-balance-patch">@@DTT_JS:027-v1109-terrain-and-balance-patch@@</script>
+
+<style id="v1110-charge-style">@@DTT_CSS:011-v1110-charge-style@@</style>
+<script id="v1110-charge-ban-stability-patch">@@DTT_JS:028-v1110-charge-ban-stability-patch@@</script>
+
+
+<script id="v1112-critical-ux-fixes">@@DTT_JS:029-v1112-critical-ux-fixes@@</script>
+
+<script id="v113-combat-narrative-patch">@@DTT_JS:030-v113-combat-narrative-patch@@</script>
+
+
+<script id="v118-log-ai-range-phase-patch">@@DTT_JS:031-v118-log-ai-range-phase-patch@@</script>
+
+
+
+
+
+<script id="v114-cap-mininet-ai-recovery-narrative-patch">@@DTT_JS:032-v114-cap-mininet-ai-recovery-narrative-patch@@</script>
+
+
+<script id="v115-stable-ai-cap-and-ui-patch">@@DTT_JS:033-v115-stable-ai-cap-and-ui-patch@@</script>
+
+
+<script id="v116-log-ai-ui-patch">@@DTT_JS:034-v116-log-ai-ui-patch@@</script>
+
+
+<script id="v117-starting-lanes-earth-cost-patch">@@DTT_JS:035-v117-starting-lanes-earth-cost-patch@@</script>
+
+<script id="v119-strategy-log-phase-patch">@@DTT_JS:036-v119-strategy-log-phase-patch@@</script>
+
+<script id="v120-range-stat-summon-policy">@@DTT_JS:037-v120-range-stat-summon-policy@@</script>
+
+
+<script id="v121-spell-budget-and-narrative">@@DTT_JS:038-v121-spell-budget-and-narrative@@</script>
+
+<script id="v122-codex-drag-patch">@@DTT_JS:039-v122-codex-drag-patch@@</script>
+<script id="v123-roster-traits-balance-and-combat">@@DTT_JS:040-v123-roster-traits-balance-and-combat@@</script>
+
+<script id="v124-summon-lock-resource-balance-finalize">@@DTT_JS:041-v124-summon-lock-resource-balance-finalize@@</script>
+
+
+<script>@@DTT_JS:042-tavern-story@@</script>
+
+
+<script id="v130-ai-archetype-policy">@@DTT_JS:043-v130-ai-archetype-policy@@</script>
+
+<script id="v131-ai-resource-dice-bias">@@DTT_JS:044-v131-ai-resource-dice-bias@@</script>
+
+<script id="v132-ai-strategy-planner">@@DTT_JS:045-v132-ai-strategy-planner@@</script>
+
+
+
+
+<script id="v138-user-request-fixes">@@DTT_JS:046-v138-user-request-fixes@@</script>
+
+
+
+
+
+
+<!-- v1.10.42 operator-only AI laboratory -->
+<script id="operator-ai-lab-v11042">@@DTT_JS:047-operator-ai-lab-v11042@@</script>
+
+
+<script id="v148-ai-lab-finish-batch-controls">@@DTT_JS:048-v148-ai-lab-finish-batch-controls@@</script>
+
+
+<script id="v151-sfx-volume-rematch-summon-guard">@@DTT_JS:049-v151-sfx-volume-rematch-summon-guard@@</script>
+
+
+<script id="v153-special-trait-audit">@@DTT_JS:050-v153-special-trait-audit@@</script>
+
+<script id="v155-roster-balance-patch">@@DTT_JS:051-v155-roster-balance-patch@@</script>
+
+
+
+
+<script id="v135-memory-rule-fix">@@DTT_JS:052-v135-memory-rule-fix@@</script>
+
+
+<script id="v137-final-version-and-start-log">@@DTT_JS:053-v137-final-version-and-start-log@@</script>
+
+
+<script id="v139-user-patch">@@DTT_JS:054-v139-user-patch@@</script>
+
+
+<script id="v140-version-marker">@@DTT_JS:055-v140-version-marker@@</script>
+
+<script id="v141-reviewed-gameplay-fixes">@@DTT_JS:056-v141-reviewed-gameplay-fixes@@</script>
+<script id="v142-final-active-path-fixes">@@DTT_JS:057-v142-final-active-path-fixes@@</script>
+
+<script id="v143-ai-lab-final-version-marker">@@DTT_JS:058-v143-ai-lab-final-version-marker@@</script>
+
+
+<script id="v144-seed-exchange-tutorial-fix">@@DTT_JS:059-v144-seed-exchange-tutorial-fix@@</script>
+
+
+<script id="v145-ai-combat-and-seed-fix">@@DTT_JS:060-v145-ai-combat-and-seed-fix@@</script>
+
+
+<script id="v146-pvai-combat-review">@@DTT_JS:061-v146-pvai-combat-review@@</script>
+
+<script>@@DTT_JS:062-battle-report@@</script>
+<script id="v147-unified-concise-action-log">@@DTT_JS:063-v147-unified-concise-action-log@@</script>
+
+
+
+<script id="v152-aura-resource-delay-fixes">@@DTT_JS:064-v152-aura-resource-delay-fixes@@</script>
+
+<script id="v154-siege-range-charge-patch">@@DTT_JS:065-v154-siege-range-charge-patch@@</script>
+<script id="v156-roster-balance-and-charge-fixes">@@DTT_JS:066-v156-roster-balance-and-charge-fixes@@</script>
+
+<script id="v157-global-high-tier-limit-herald-audit">@@DTT_JS:067-v157-global-high-tier-limit-herald-audit@@</script>
+
+
+<script id="v158-per-player-lv5-budget-curve">@@DTT_JS:068-v158-per-player-lv5-budget-curve@@</script>
+
+<style id="v11059-player-rulebook-style">@@DTT_CSS:012-v11059-player-rulebook-style@@</style>
+<script id="v11060-player-friendly-codex">@@DTT_JS:069-v11060-player-friendly-codex@@</script>
+
+
+<script id="v11065-rulebook-swarm-cost-alignment">@@DTT_JS:070-v11065-rulebook-swarm-cost-alignment@@</script>
+
+
+<script>@@DTT_JS:071-v11066-swarm-cost@@</script>
+
+<script>@@DTT_JS:072-v11067-special-summon@@</script>
+
+<script>@@DTT_JS:073-v11068-cost-ceiling@@</script>
+
+<script>@@DTT_JS:074-v11069-special-summon-cost@@</script>
+
+
+<script>@@DTT_JS:075-v11070-abyss-lord@@</script>
+
+
+<script id="v171-ai-lv9-strategy">@@DTT_JS:076-v171-ai-lv9-strategy@@</script>
+
+
+<script id="v172-wyvern-and-lab-fix">@@DTT_JS:077-v172-wyvern-and-lab-fix@@</script>
+
+
+<script id="v173-wyvern-same-species-rule-clarification">@@DTT_JS:078-v173-wyvern-same-species-rule-clarification@@</script>
+<script id="v174-trait-specific-budget-and-role-stat-plan">@@DTT_JS:079-v174-trait-specific-budget-and-role-stat-plan@@</script>
+
+<script id="v175-level9-nerf-king-slime-trait">@@DTT_JS:080-v175-level9-nerf-king-slime-trait@@</script>
+
+
+<script>@@DTT_JS:081-inline@@</script>
+<script>@@DTT_JS:082-inline@@</script>
+<script id="v179-slime-fusion-and-slow-move">@@DTT_JS:083-v179-slime-fusion-and-slow-move@@</script>
+
+<script id="v182-special-summon-shockwave-and-qa-hardening">@@DTT_JS:084-v182-special-summon-shockwave-and-qa-hardening@@</script>
+
+<script id="v184-roster-reconciliation">@@DTT_JS:085-v184-roster-reconciliation@@</script>
+<style id="qa-test-lab-v183-styles">@@DTT_CSS:013-qa-test-lab-v183-styles@@</style>
+<script id="qa-test-lab-v183-script">@@DTT_JS:086-qa-test-lab-v183-script@@</script>
+
+
+<script id="v11086-stability-turn-serial">@@DTT_JS:087-v11086-stability-turn-serial@@</script>
+<script id="dt003-version-only">@@DTT_JS:088-dt003-version-only@@</script>
+<script id="dt009-herald-confirmed-recovery-fix">@@DTT_JS:089-dt009-herald-confirmed-recovery-fix@@</script>
+<script id="dtt-step-range-20261028">@@DTT_JS:090-dtt-step-range-20261028@@</script>
+<script id="dtt-lore-names-20261028">@@DTT_JS:091-dtt-lore-names-20261028@@</script>
+<script id="dtt-conditional-nine">@@DTT_JS:092-dtt-conditional-nine@@</script>
+<style id="dtt-tavern-theme">@@DTT_CSS:014-dtt-tavern-theme@@</style>
+<style id="dtt-crafted-board">@@DTT_CSS:015-dtt-crafted-board@@</style>
+<style id="dtt-hearth-style">@@DTT_CSS:016-dtt-hearth-style@@</style>
+<style id="dtt-table-layout">@@DTT_CSS:017-dtt-table-layout@@</style>
+<style id="dtt-one-tile-css">@@DTT_CSS:018-dtt-one-tile-css@@</style>
+<script id="dtt-one-tile">@@DTT_JS:093-dtt-one-tile@@</script>
+<script id="dtt-tavern-ui">@@DTT_JS:094-dtt-tavern-ui@@</script>
+<script id="dtt-main-audio">@@DTT_JS:095-dtt-main-audio@@</script>
+<style id="dtt-action-style">@@DTT_CSS:019-dtt-action-style@@</style>
+<script id="dtt-piece-actions">@@DTT_JS:096-dtt-piece-actions@@</script>
+<style id="dtt-variants-style">@@DTT_CSS:020-dtt-variants-style@@</style>
+<style id="dtt-attack-extra">@@DTT_CSS:021-dtt-attack-extra@@</style>
+<style id="dtt-early-fx">@@DTT_CSS:022-dtt-early-fx@@</style>
+            <nav id="dtt-watch-controls" aria-label="AI 대 AI 관전 조작" hidden>
+                <label>행동 간격 <select id="dtt-watch-speed"><option value="500">0.5초</option><option value="1000">1초</option></select></label>
+                <button id="dtt-watch-pause" type="button" aria-pressed="false">일시 정지</button>
+                <button id="dtt-watch-exit" type="button">관전 종료</button>
+                <span id="dtt-watch-status" role="status"></span>
+            </nav>
+<style id="dtt-watch-style">@@DTT_CSS:023-dtt-watch-style@@</style>
+<script id="dtt-watch">@@DTT_JS:097-dtt-watch@@</script>
+<style>@@DTT_CSS:024-inline@@</style>
+<style>@@DTT_CSS:025-inline@@</style><script>@@DTT_JS:098-inline@@</script><style>@@DTT_CSS:026-inline@@</style><style>@@DTT_CSS:027-inline@@</style><style>@@DTT_CSS:028-inline@@</style><style>@@DTT_CSS:029-inline@@</style><style>@@DTT_CSS:030-inline@@</style><style>@@DTT_CSS:031-inline@@</style><style id="dtt-r23-placement-inspect-style">@@DTT_CSS:032-dtt-r23-placement-inspect-style@@</style>
+<script id="dtt-r23-placement-inspect">@@DTT_JS:099-dtt-r23-placement-inspect@@</script>
+<style>@@DTT_CSS:033-inline@@</style><style id="dtt-asset02-board">@@DTT_CSS:034-dtt-asset02-board@@</style>
+<style id="ui01-record-style">@@DTT_CSS:035-ui01-record-style@@</style>
+<script id="ui01-record">@@DTT_JS:100-ui01-record@@</script>
+<style id="ui02-table">@@DTT_CSS:036-ui02-table@@</style>
+<script id="ui02-table-controls">@@DTT_JS:101-ui02-table-controls@@</script>
+<style id="ui03-garrison">@@DTT_CSS:037-ui03-garrison@@</style>
+<style id="ui03-record-column">@@DTT_CSS:038-ui03-record-column@@</style>
+<style id="dtt-ui03-formation">@@DTT_CSS:039-dtt-ui03-formation@@</style>
+<style id="dtt-ui03-formation-narrow">@@DTT_CSS:040-dtt-ui03-formation-narrow@@</style>
+
+
+<style id="ui04-desktop-columns">@@DTT_CSS:041-ui04-desktop-columns@@</style>
+<script id="ui04-desktop-columns-script">@@DTT_JS:102-ui04-desktop-columns-script@@</script>
+
+<style id="ui04-record-window">@@DTT_CSS:042-ui04-record-window@@</style>
+<script id="ui04-record-window-script">@@DTT_JS:103-ui04-record-window-script@@</script>
+
+
+<style id="ui05-inline-log-details">@@DTT_CSS:043-ui05-inline-log-details@@</style>
+
+<style id="ui05-inspection-style">@@DTT_CSS:044-ui05-inspection-style@@</style>
+<script id="ui05-inspection-script">@@DTT_JS:104-ui05-inspection-script@@</script>
+
+<style id="ui06-fit">@@DTT_CSS:045-ui06-fit@@</style>
+<script id="ui06-fit-sizing">@@DTT_JS:105-ui06-fit-sizing@@</script>
+</body>
+</html>
+

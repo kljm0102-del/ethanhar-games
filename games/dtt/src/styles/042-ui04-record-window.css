@@ -1,0 +1,56 @@
+
+#game-screen .record-book[data-log-mode] {box-sizing:border-box}
+#game-screen .record-book[data-log-mode] .record-head {gap:4px;flex-wrap:nowrap}
+#game-screen .record-book[data-log-mode] .dtt-log-heading {margin-right:auto}
+#game-screen .record-book[data-log-mode] .record-head button,
+#game-screen .record-book .log-launch {
+ box-sizing:border-box;flex:none;width:auto;min-height:32px;padding:4px 7px;margin:0;white-space:nowrap;
+ border:1px solid #92734d;border-radius:5px;background:#413226;color:#fae5c3;
+ font:650 13px/1.25 system-ui,sans-serif!important;box-shadow:none
+}
+#game-screen .record-book [hidden] {display:none!important}
+#game-screen .record-book button:focus-visible,#game-screen .record-book #game-log:focus-visible {
+ outline:2px solid #f4cd85;outline-offset:-3px
+}
+#game-screen.active .record-book:is([data-log-mode="float"],[data-log-mode="sheet"]) {
+ position:fixed!important;display:flex;flex-direction:column;gap:3px;z-index:1510;
+ margin:0;padding:9px 10px 11px;background:#2c231b;border:1px solid #ab895e;border-radius:8px;
+ box-shadow:0 8px 27px #100c09b3,inset 0 1px 0 #72583a;overflow:hidden
+}
+#game-screen.active .record-book[data-log-mode="float"] {
+ left:var(--log-x);top:var(--log-y);width:var(--log-w);height:var(--log-h);padding-bottom:18px
+}
+#game-screen.active .record-book[data-log-mode="float"] .record-head {cursor:move;touch-action:none;user-select:none}
+#game-screen.active .record-book[data-log-mode="float"] .dtt-log-heading::before {content:"⠿";color:#bd9969;margin-right:5px}
+.main-layout #game-screen.active .record-book:is([data-log-mode="float"],[data-log-mode="sheet"]) #game-log {
+ flex:1 1 0%;height:0!important;min-height:0!important;max-height:none!important
+}
+#game-screen .record-book .log-grip {
+ position:absolute;bottom:0;right:0;width:34px;height:26px;min-height:0;min-width:0;
+ background:transparent;border:0;margin:0;padding:0;touch-action:none;cursor:nwse-resize;box-shadow:none
+}
+#game-screen .record-book .log-grip::after {
+ content:"";position:absolute;right:3px;bottom:3px;width:12px;height:12px;
+ background:repeating-linear-gradient(135deg,transparent 0 2px,#cba471 2px 3px,transparent 3px 5px);
+ clip-path:polygon(100% 0,100% 100%,0 100%)
+}
+#game-screen.active .record-book[data-log-mode="collapsed"] {
+ align-self:start;width:max-content;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none
+}
+#game-screen.active .record-book[data-log-mode="collapsed"] :is(.record-head,#game-log) {display:none!important}
+#game-screen .record-book .log-launch {
+ min-height:44px;padding:5px 14px;border-color:#b38c59;background:#34271d;
+ color:#ffe2ad;box-shadow:inset 0 1px 0 #654e36,0 3px 11px #120d0980
+}
+#game-screen .record-book .log-launch::after {content:"▴";display:inline-block;margin-left:8px;color:#c9a777}
+@media(max-width:929px) {
+ #game-screen.active .record-book[data-log-mode="collapsed"] {
+  position:fixed;z-index:1490;right:max(10px,env(safe-area-inset-right));bottom:max(var(--log-launch-bottom,9px),env(safe-area-inset-bottom))
+ }
+ #game-screen.active .record-book[data-log-mode="collapsed"][data-launch-inline] {position:static;align-self:flex-end}
+ #game-screen.active .record-book[data-log-mode="sheet"] {
+  inset:auto 0 0;width:100%;height:50vh;height:50dvh;max-height:100%;padding:5px 12px max(10px,env(safe-area-inset-bottom));
+  border-radius:13px 13px 0 0;border-bottom:0
+ }
+ #game-screen.active .record-book[data-log-mode="sheet"] .record-head button {min-height:44px;min-width:44px}
+}

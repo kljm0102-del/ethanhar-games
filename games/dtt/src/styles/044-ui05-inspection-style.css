@@ -1,0 +1,23 @@
+
+#ui05-inspection{box-sizing:border-box;display:flex;flex-direction:column;gap:5px;height:148px;padding:8px 12px;border-bottom:1px solid #98784f;background:#241e19;color:#f1e6d2;text-align:left;font:14px/1.4 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+#ui05-inspection [hidden]{display:none!important}
+#ui05-inspection header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#ui05-inspection header strong{color:#ffdfa5;font-size:15px}
+#ui05-inspection .inspection-scroll{min-height:0;overflow:auto;flex:1;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#967b5c #2a211b}
+#ui05-inspection .inspection-roster{margin:0 0 4px;color:#dcd2bf;font-size:13px}
+#ui05-inspection article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
+#ui05-inspection article+article{margin-top:6px;border-top:1px solid #62503b;padding-top:6px}
+#ui05-inspection article img{display:block;width:44px;height:44px;object-fit:contain}
+#ui05-inspection article b{color:#f4d6a7}
+#ui05-inspection article p{margin:1px 0;font:inherit}
+#ui05-inspection .unit-stats{color:#eee8da}
+#ui05-inspection .unit-state{color:#eec491}
+#ui05-inspection .unit-effect,#ui05-inspection #card-action-hint{color:#d3c5b5!important;font-size:13px!important}
+#ui05-inspection #card-action-hint{margin:4px 0 0!important}
+#ui05-inspection #card-action-buttons{flex:none;flex-wrap:wrap;gap:5px!important;margin:0!important}
+#ui05-inspection #card-action-buttons button{flex:0 1 auto!important;width:auto!important;min-height:32px;margin:0!important;padding:3px 10px!important;font:600 13px/1.3 system-ui,sans-serif}
+#ui05-inspection:focus-visible,#ui05-inspection :focus-visible,#game-grid .cell[aria-controls="ui05-inspection"]:focus-visible{outline:2px solid #b7e3ff;outline-offset:-2px}
+@media(max-width:600px){
+ #ui05-inspection{height:164px;padding:7px 9px;gap:3px}
+ #ui05-inspection #card-action-buttons button{min-height:36px}
+}

@@ -1,0 +1,7 @@
+
+/* v1.10.8: persistent status, isolation warning, mobile touch and log reading */
+#v1108-status-strip{position:sticky;top:0;z-index:80;display:none;padding:7px 10px;background:#111827;color:#f8fafc;border:1px solid #475569;border-radius:8px;font-size:12px;font-weight:800;box-shadow:0 4px 14px #0005}
+#v1108-status-strip .sub{font-weight:500;color:#cbd5e1;font-size:11px;margin-top:2px}
+#game-log.v1108-reading{scroll-behavior:auto}
+.v1108-isolated-badge{display:block;margin-top:2px;padding:2px 3px;border-radius:4px;background:#7f1d1d;color:#fee2e2;font-size:9px;line-height:1.2;font-weight:900}
+@media(max-width:650px){#v1108-status-strip{display:block}#game-log{overscroll-behavior:contain;touch-action:pan-y}}

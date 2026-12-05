@@ -1,0 +1,1 @@
+#game-grid .cell.move-available[data-r25-merge]::after{content:'합류 ' attr(data-move-cost) '칸';right:2px;left:2px;text-align:center;white-space:nowrap;padding-inline:0}

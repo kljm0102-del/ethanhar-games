@@ -1,0 +1,12 @@
+
+#game-screen #game-log .v147-log-row {display:block}
+#game-screen #game-log .v119-log-row {padding-block:3px!important}
+#game-screen #game-log .v119-log-row .v119-summary {font-size:calc(1em - .5px)}
+#game-screen #game-log .v147-log-row .v147-summary {display:inline}
+#game-screen #game-log .v119-log-row .v119-details {display:inline!important;margin:0}
+#game-screen #game-log .v119-details>summary {
+ display:inline-block;margin-inline-start:4px;white-space:nowrap;vertical-align:baseline
+}
+#game-screen #game-log .v119-details>summary:focus-visible {
+ outline:2px solid #f4cd85;outline-offset:-1px;border-radius:3px
+}

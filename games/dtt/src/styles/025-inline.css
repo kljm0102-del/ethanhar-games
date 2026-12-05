@@ -1,0 +1,9 @@
+#game-screen .dtt-rail #info-panel{display:none!important}
+#rulebook-modal .modal-box.field-book{display:flex;flex-direction:column;overflow:hidden;width:min(740px,96vw)!important;height:min(82vh,790px);max-height:92vh;background:#271e18!important;color:#f1e8d8;border:1px solid #a27a4d;padding:0!important;text-align:left}
+.field-book header,.field-book footer{padding:12px 18px;background:#33251b;flex:none}.field-book h2,.field-book h3{color:#edce97!important;margin:0 0 7px!important}.field-book header h2{font-size:21px}
+#guide-scroll{overflow:auto;min-height:0;flex:1;padding:16px 20px;overscroll-behavior:contain}
+#guide-scroll nav>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:5px}
+#rulebook-modal .field-book button{margin:0;background:#453122;color:#f8e8ca;border:1px solid #82613f;border-radius:5px;padding:8px 12px;cursor:pointer;font-size:14px}
+#guide-scroll nav button{text-align:left}
+#guide-scroll section{padding:15px 0;border-top:1px solid #63503c}#guide-scroll nav{padding-bottom:15px}#guide-scroll section p{line-height:1.65;margin:6px 0;color:#eee1ce}
+.field-book footer{display:flex;justify-content:space-between}.field-book button:focus-visible{outline:2px solid #f1cb8b}
