@@ -48,6 +48,7 @@
     "src/js/19-tutorial.js",
     "src/data/heroes.js",
     "src/backend/run-controller.js",
+    "src/backend/campaign-session.js",
     "src/frontend/audio/sound.js",
     "src/js/22-enemy-display.js",
     "src/js/23-coach.js",

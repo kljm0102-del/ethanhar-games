@@ -7,7 +7,7 @@ const {HERO_TRAITS}=__module6;
 const {relicAward,relicCollection,relicDescription,relicMedallion,relicStrip}=__module29;
 const {cardTheme,narrative}=__module28;
 const {statusText,statusChip,statusLabel,cardEffectHelp,showStatusTooltip,hideStatusTooltip}=__module27;
-const {withFeedback}=__module9;
+const {createCampaignSession,syncProgress,executeRunAction,finishRunEvent}=ADO_SESSION;
 const {FeedbackController,feedbackSnapshot,feedbackPlan,feedbackPositions}=__module26;
 const {ExchangeAnimator,exchangeSnapshot,exchangePlan,exchangePositions}=__module25;
 const {DEPTH_RULES,difficultyFor,balanced,enemyFor,BLOOM_PAUSE}=__module11;
@@ -15,7 +15,7 @@ const A=__module15;
 const {archiveHome,archiveLinks,researchDesk,researchConfirm,recordShelf}=__module24;
 const {MONSTERS,EXPEDITION_EVENTS,ROUTE_LABELS,journey,stageCount,campaignLength,expeditionFloor,descentCampaign,descentEvent,DESCENT_BATTLE_FLOOR,DESCENT_ROUTES,routeChoices,visibleMap,routeRisk,riskOdds}=__module3;
 const {DIFFICULTIES,ELEMENTS,HERO_AFFINITIES,VARIANTS,abilityText,rangeText}=__module8;
-const {HEROES,startingDeck,heroRun,journeyRun,researchRun,chronicleRun,campaignRun,PROFILE_KEY,createProfileStore,trackDiscovery,validateProfile}=__module19;
+const {HEROES,startingDeck,heroRun,journeyRun,researchRun,chronicleRun,campaignRun,validateProfile}=__module19;
 const {FINAL_APPROACH,WORKSHOP_ROUTE,WORKSHOP_REWARDS,SEALED_STACKS_ROUTE,SEALED_STACKS_REWARDS,TERRAIN_ROUTES,terrainShopPreparations,FINAL_KIT_PRICE,FINAL_FIELD_HEAL,finalKit,deepEliteSupply,DEEP_ELITE_RECOVERY,GOLD_ELITE_RECOVERY,GOLD_ELITE_OPENING_BLOCK,goldEliteSupplyRoute}=__module13;
 const E=__module17;
 const T=__module18;
@@ -44,20 +44,20 @@ const sound=createSound();
 let autoReveal=false;try{autoReveal=localStorage.getItem('arkenia-auto-reveal')==='on';}catch{}
 const feedback=new FeedbackController(document,{sound:kind=>sound.effect(kind),onRollEnd:()=>{state.visualRolling=false;state.rollLog=null;render();}});
 sound.set('music',false);sound.set('effects',false);
-const CAMPAIGN_PROFILE_KEY='arkenia-g24-common';
-const profileStore=createProfileStore({
- getItem:key=>key===PROFILE_KEY?localStorage.getItem(CAMPAIGN_PROFILE_KEY)??localStorage.getItem('arkenia-campaign-candidate-v1')??localStorage.getItem(PROFILE_KEY):localStorage.getItem(key),
- setItem:(_,value)=>localStorage.setItem(CAMPAIGN_PROFILE_KEY,value)
-});
+const campaignSession=createCampaignSession(()=>localStorage);
+const profileStore=campaignSession.store;
 let profile=profileStore.data;
 let pendingImport=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(label,action,cls='',attrs='')=>`<button class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
-const state={run:profile.run,practice:null,view:'opening',seed:'',card:null,dice:[],modal:null,notice:'',flash:'',first:!profile.tutorialSeen&&!readFlag(),openingReady:false,lastEnd:0,burst:null,coachKey:'',sceneKey:'',difficulty:'standard',awaitingRoll:false};
-function readFlag(){try{return localStorage.getItem('arkenia-tutorial-v1')==='seen';}catch{return false;}}
-function writeFlag(){profile.tutorialSeen=true;profileStore.save(profile);try{localStorage.setItem('arkenia-tutorial-v1','seen');}catch{/* Optional storage never blocks play. */}}
-function saveProgress(){if(state.watch){const {run,guest}=state.watch;trackDiscovery(guest,run);A.syncArchive(guest,run);return;}profile.run=state.run;if(state.run){trackDiscovery(profile,state.run);let messages=A.syncArchive(profile,state.run);if(messages.length)state.notice=messages.join(' · ');}profileStore.save(profile);}
+const state={run:profile.run,practice:null,view:'opening',seed:'',card:null,dice:[],modal:null,notice:'',flash:'',first:!profile.tutorialSeen&&!campaignSession.readTutorialFlag(),openingReady:false,lastEnd:0,burst:null,coachKey:'',sceneKey:'',difficulty:'standard',awaitingRoll:false};
+function writeFlag(){campaignSession.markTutorialSeen(profile);}
+function saveProgress(){
+ if(state.watch){syncProgress(state.watch.guest,state.watch.run);return;}
+ const messages=campaignSession.saveRun(profile,state.run);
+ if(messages.length)state.notice=messages.join(' · ');
+}
 function active(){return state.watch?.run??(state.practice?state.practice.run:state.run);}
 let watchTimer=0;
 const entranceRollWidth=matchMedia('(max-width:430px)');
@@ -161,7 +161,7 @@ function watchNext(r){
  if(r.screen==='eventResult')return {type:'continue',label:'다음 경로로'};
 }
 function continueEvent(r){
- r.screen='map';state.notice='';if(!state.practice)saveProgress();render();
+ finishRunEvent(r);state.notice='';if(!state.practice)saveProgress();render();
 }
 function tickWatch(){
  const w=state.watch;if(!w||w.paused||w.result)return;
@@ -195,7 +195,7 @@ function act(type,args=[]){
  let hp=r?.player.hp,enemyHp=r?.combat?.enemy.hp,oldScreen=r?.screen,instance=type==='cast'?r?.combat?.hand.find(c=>c.uid===args[0]):null,card=instance?CARDS[instance.id]:null;
  if(type==='takeReward'){let e=document.querySelector('.rewards .card[data-id="'+args[0]+'"]');if(e){let b=e.getBoundingClientRect();positions.reward={x:b.left+b.width/2,y:b.top+b.height/2};}}
  const phantomBefore=r.monsterTactics&&r.combat?.key==='echoCat'&&r.combat.tactics?.strikes===0? r.combat.turn : null;
- let observed=withFeedback(r,()=>state.practice?T.tutorialAction(state.practice,type,args):E[type](r,...args)),res=observed.result;
+ const observed=executeRunAction(r,type,args,state.practice),res=observed.result;
  if(res.ok){state.routeArrival=type==='enterRoute';state.notice='';state.flash=type==='cast'?'spell':'';let kind=type==='cast'?(args[2]?'force':card.block?'block':card.burn?'fire':card.weak?'frost':'cast'):type==='endTurn'?'enemy':type==='basic'?(args[1]==='block'?'block':'cast'):type==='observe'?'observe':type==='tune'?'tune':type==='takeReward'?'reward':type==='enterNode'||type==='enterRoute'?'route':'select';
  if(type==='cast'||type==='endTurn'||type==='basic')state.burst={kind,phantomBroke:phantomBefore!==null&&phantomBefore===r.combat.turn&&r.combat.tactics.strikes===1,damage:Math.max(0,(enemyHp||0)-(r.combat?.enemy.hp||0)),hurt:Math.max(0,hp-r.player.hp),block:Math.max(0,r.player.block-before.player.block),heal:Math.max(0,r.player.hp-hp),burn:Math.max(0,(r.combat?.enemy.burn||0)-(before.enemy?.burn||0)),weak:Math.max(0,(r.combat?.enemy.weak||0)-(before.enemy?.weak||0))};
  sound.effect(kind);if(r.screen==='won'||r.screen==='reward'&&oldScreen==='combat')sound.effect('victory');if(r.screen==='lost')sound.effect('defeat');if(res.preview?.backlash)sound.effect('backlash');clearSelection();

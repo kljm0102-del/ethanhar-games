@@ -27,3 +27,9 @@ Based on 5b5e553dd2438af80023efa2a68195a652752483. The 94 card definitions and t
 The build and all seven Node tests passed. They compare serialized catalog ordering, every card price, reward eligibility and order across legacy, expanded and draft pools, and opening combat with old saves over 64 hero, difficulty and seed combinations. The standalone G29 reference HTML still matches its original SHA-256. The new build is 21,717,713 bytes, SHA-256 `b589b83467f88ba02b9c10a93f727d708fae501b1b36cababd7ee26fdce9e84d`.
 
 Chromium 131 at a 390px viewport matched the two pilot builds at seed 32020 when accepting a card reward, recovering the Academy Shield Fragment at the entry event and reading its award panel, and buying a card at the first shop. Both builds produced identical saved profiles after each action. The candidate reopened each resulting save through Resume, including the baseline saves. The starting positions were prepared with the existing engine and controlled early victories. This was an interaction regression sample, not a full campaign playthrough or a physical-device test.
+
+## Campaign commands and save routing
+
+The campaign session runs gameplay and tutorial commands through the existing feedback observer. It owns the campaign storage adapter, current and legacy save-key precedence, the tutorial flag, and discovery/archive synchronization. The screen still chooses a command, renders the outcome, and controls animations, focus, and sound. Spectator progress continues to update the guest profile only. The save schema, game balance, and G29 reference HTML are unchanged.
+
+The build and ten Node tests passed. The session tests compare rejected and accepted casts and the next turn against G29 (including feedback events), exercise all four save keys and backup round-trips, and check tutorial and spectator isolation.
