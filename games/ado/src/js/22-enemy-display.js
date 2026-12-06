@@ -6,7 +6,8 @@ const {MONSTER_TACTICS,actionTacticsText}=__module1;
 const {MONSTERS}=__module3;
 const {ELEMENTS,abilityText,enemyTemplate,effectRange,rangeText}=__module8;
 const {HEROES}=__module19;
-const {BIOMES,ENEMIES,CARDS}=__module0;
+const {CARDS}=ADO_CARDS;
+const {BIOMES,ENEMIES}=__module0;
 function sprite(slot,cls='',label=''){let x=slot%6,y=Math.floor(slot/6);return `<span class="pixel-sprite ${cls}" style="--sx:${x*20}%;--sy:${y*20}%" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}></span>`;}
 function scenery(biome='archive',cls=''){let b=BIOMES[biome]||BIOMES.archive;return `<span class="pixel-backdrop ${cls}" style="--bx:${b.index*50}%" aria-hidden="true"></span>`;}
 function enemyPose(r,intent,burst=null){

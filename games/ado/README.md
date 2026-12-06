@@ -19,3 +19,6 @@ Open `dist/index.html` in a browser. For later intentional code changes, omit `-
 GitHub main baseline commit: `6a7577af31689c70881bdad9cf8203761e7f6d0e`. Original ADO blob SHA-1: `23675395e1fbea368a4a6e1cc070ba34327a1210`, matched against local bytes. Original and rebuilt HTML: 21,717,386 bytes; SHA-256 `80a88ad81b18f15212b7ea14cfc4bb23583656b613c90d3e0234912e2a9b03aa`; cmp identical. Node syntax check passed. Chromium navigation was blocked by environment policy for both local file and local HTTP; runtime and gameplay testing not completed. No rules, values, assets or save keys were changed in the rebuilt file. No external publication, remote commit or merge was performed. Original has an operator-only/no-distribution label; confirm publication scope before any push to public repository.
 
 Next: baseline browser regression, isolate actual ES module dependencies and extract embedded media (with licensing checks), then evaluate build/test framework migration. Keep the standalone build requirement until explicitly changed.
+
+## Three-layer migration pilot
+See `docs/three-layer-pilot.md` for the partial migration, remaining legacy fragments, and validation requirements. For new source use the manifest paths. The original baseline hash is historical; do not use `--check-baseline` as a gameplay test for the modified source.

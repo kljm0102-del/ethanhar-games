@@ -1,28 +1,4 @@
 const __module0=(()=>{
-const CARDS = {
- bolt:{name:'공명탄',type:'충격',icon:'✦',condition:'any',need:1,damage:6},
- shield:{name:'보호 인장',type:'방호',icon:'⬡',condition:'any',need:1,block:5},
- flame:{name:'화염 각인',type:'원소',icon:'♨',condition:'even',need:1,damage:8,burn:2},
- frost:{name:'냉기 고리',type:'원소',icon:'❄',condition:'high',need:1,damage:7,weak:2},
- correct:{name:'교정식',type:'조율',icon:'⌘',condition:'odd',need:1,draw:2,tune:1},
- burst:{name:'마력 방출',type:'충격',icon:'✹',condition:'sum',need:2,damage:17},
- wall:{name:'학술원의 방벽',type:'방호',icon:'⬢',condition:'different',need:2,block:14},
- stable:{name:'안정화 주문',type:'조율',icon:'◎',condition:'any',need:1,reduce:3,block:3},
- record:{name:'관측 기록',type:'조율',icon:'▤',condition:'any',need:1,draw:2,block:2},
- forbidden:{name:'금제 파동',type:'금제',icon:'☍',condition:'high',need:1,damage:14,instability:1},
- ember:{name:'잔불 문장',type:'원소',icon:'♨',condition:'odd',need:1,burn:5},
- mirror:{name:'거울 방벽',type:'방호',icon:'◇',condition:'even',need:1,block:9},
- needle:{name:'마력 바늘',type:'충격',icon:'⟐',condition:'low',need:1,damage:9},
- mend:{name:'회복 공식',type:'방호',icon:'✚',condition:'high',need:1,heal:5,exhaust:true},
- lens:{name:'초점 조정',type:'조율',icon:'⊙',condition:'high',need:1,tune:2,draw:2},
- fracture:{name:'균열의 맥동',type:'금제',icon:'☍',condition:'different',need:2,damage:24,instability:2},
- coldwall:{name:'서리 장막',type:'원소',icon:'❄',condition:'odd',need:1,block:5,weak:1},
- echo:{name:'이월 공명',type:'충격',icon:'⌁',condition:'any',need:1,damage:5,carryBonus:7},
- siphon:{name:'잔향 회수',type:'금제',icon:'◈',condition:'even',need:1,damage:7,reduce:2},
- precision:{name:'완전 관측',type:'충격',icon:'✧',condition:'six',need:1,damage:16}
-};
-const CONDITIONS={any:'임의 1개',even:'짝수 1개 (2·4·6)',highEven:'눈 4 또는 6 · 1개',odd:'홀수 1개 (1·3·5)',high:'4 이상 1개',low:'3 이하 1개',sum:'합계 8 이상 · 2개',different:'서로 다른 눈 · 2개',six:'눈 6 · 1개'};
-const STARTER=['bolt','bolt','bolt','shield','shield','shield','flame','frost','correct','forbidden'];
 const BIOMES={"archive": {"name": "봉인 서고", "subtitle": "잉크와 금서의 길", "index": 0, "boss": "dragon"}, "forge": {"name": "마력 공방", "subtitle": "태엽과 용광로의 길", "index": 1, "boss": "boss"}, "garden": {"name": "지하 온실", "subtitle": "균사와 뿌리의 길", "index": 2, "boss": "bloom"},
  "canal": {"name":"침수 수로","subtitle":"침수된 조율 통로","index":2},
  "containment": {"name":"마력 차폐실","subtitle":"역류하는 차폐 구획","index":1},
@@ -973,16 +949,6 @@ const ENEMIES={
   ]
  }
 };
-const RELICS={
- lens:{name:'정밀 보정 렌즈',icon:'⊙',text:'매 턴 조율 횟수 +1. ±1 또는 재굴림을 한 번 더 사용할 수 있다.'},
- echo:{name:'잔향 보존기',icon:'⌁',text:'관측 슬롯에 주사위를 보관하면 방어도 2 획득.'},
- coil:{name:'안정화 코일',icon:'◎',text:'반동의 방어 무시 HP 피해가 4에서 2로 감소.'},
- shard:{name:'학술원의 방패 파편',icon:'⬡',text:'각 전투 첫 턴에 방어도 6 획득.'},
- compass:{name:'마력 측정 나침반',icon:'✧',text:'눈 6을 포함한 공격 카드의 피해 +2.'},
- kilnChip:{name:'가마 유리편',icon:'◇',text:'직접 공격하는 화염 카드의 기본 피해 +1.'},
- indexTab:{name:'서고 교환표',icon:'▤',text:'눈 1·2를 카드로 변환하면 2장을 뽑습니다(남은 카드·손패 한도까지).'},
- tablet:{name:'고대 기록판',icon:'▤',text:'각 전투 첫 턴에 카드 1장 추가 드로우.'}
-};
 const EVENTS=[
  {name:'망가진 관측 장치',text:'흔들리는 렌즈 안에 아직 빛이 남아 있다. 손을 대면 마력 파편에 다칠 수 있다.',options:[{label:'렌즈 복구 · HP 4 지불, 정밀 보정 렌즈 획득',cost:4,relic:'lens'},{label:'안전하게 기록 복사 · HP 3 회복',heal:3}]},
  {name:'봉인된 연구 일지',text:'금제 주문의 여백에 누군가 경고문을 남겼다. “조건이 맞지 않는다고, 결과가 없는 것은 아니다.”',options:[{label:'금제 연구 · HP 5 지불, 균열의 맥동 획득',cost:5,card:'fracture'},{label:'안정화 기록 필사 · 안정화 주문 획득',card:'stable'}]},
@@ -999,5 +965,5 @@ const NODES=[
 ];
 const NODE_LABELS={battle:'⚔ 일반 전투',elite:'⚔ 정예 전투 · 유물 보상',event:'▤ 연구 이벤트',rest:'✚ 휴식 또는 카드 강화',boss:'☉ 최종 보스'};
 
-return {CARDS,CONDITIONS,STARTER,BIOMES,BASE_BIOMES,ENEMIES,RELICS,EVENTS,NODES,NODE_LABELS};
+return {BIOMES,BASE_BIOMES,ENEMIES,EVENTS,NODES,NODE_LABELS};
 })();

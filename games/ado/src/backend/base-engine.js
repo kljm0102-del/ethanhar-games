@@ -1,9 +1,11 @@
 const __module10=(()=>{
 const {recordFeedback}=__module9;
-const {CARDS,STARTER,ENEMIES,RELICS,EVENTS,NODES,CONDITIONS,BIOMES}=__module0;
+const {CARDS,STARTER,CONDITIONS}=ADO_CARDS;
+const RELICS=ADO_RELICS;
+const {ENEMIES,EVENTS,NODES,BIOMES}=__module0;
 const fail=reason=>({ok:false,reason});
 const ok=extra=>({ok:true,...extra});
-function random(r){r.rng=(Math.imul(r.rng,1664525)+1013904223)>>>0;return r.rng/4294967296;}
+const random=adoRandom;
 function shuffle(r,array){let a=[...array];for(let i=a.length-1;i>0;i--){let j=Math.floor(random(r)*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.length&&a.every(c=>c&&Number.isInteger(c.uid)))recordFeedback(r,{type:"shuffle",count:a.length});return a;}
 function newRun(seed=Date.now()){let n=Number(seed);if(!Number.isFinite(n))n=1;let mixed=n>>>0;mixed=Math.imul(mixed^(mixed>>>16),0x85ebca6b);mixed=Math.imul(mixed^(mixed>>>13),0xc2b2ae35);mixed=(mixed^(mixed>>>16))>>>0;return {version:'0.3.0',seed:n>>>0,rng:mixed,seq:100,screen:'map',node:-1,biome:'archive',encounters:[],player:{hp:64,maxHp:64,block:0,burn:0,weak:0},deck:STARTER.map((id,i)=>({id,uid:i+1,up:false})),relics:[],history:[],kills:0,combat:null,rewards:[],event:null};}
 function addLog(r,text,event=null){let c=r.combat;if(!c)return;if(!c.journal)c.journal=c.log.map((detail,i)=>({serial:-(i+1),turn:c.turn,detail,event:null}));c.logSerial=(c.logSerial||0)+1;c.journal.unshift({serial:c.logSerial,turn:c.turn,detail:text,event});c.journal=c.journal.slice(0,200);c.log.unshift(text);c.log=c.log.slice(0,30);}

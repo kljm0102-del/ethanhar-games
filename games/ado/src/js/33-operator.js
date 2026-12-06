@@ -1,6 +1,8 @@
 const __module32=(()=>{
-const {BIOMES,CONDITIONS,RELICS,EVENTS}=__module0;
-const {ALL_CARDS,REWARD_POOL,cardPrice}=__module7;
+const {ALL_CARDS,CONDITIONS}=ADO_CARDS;
+const RELICS=ADO_RELICS;
+const {BIOMES,EVENTS}=__module0;
+const {REWARD_POOL,cardPrice}=__module7;
 const {MONSTERS,EXPEDITION_EVENTS,DESCENT_ROUTES,DESCENT_CAMPAIGN,campaignLength}=__module3;
 const {EXPANSION_ENCOUNTERS,MONSTER_TACTICS,actionTacticsText}=__module1;
 const {BESTIARY_LAYOUT,maneuver}=__module2;
