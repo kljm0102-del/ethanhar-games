@@ -1,6 +1,28 @@
-const __module7=(()=>{
-const {CARDS}=__module0;
-const {identified}=__module6;
+const ADO_CARDS=(()=>{
+const CARDS = {
+ bolt:{name:'공명탄',type:'충격',icon:'✦',condition:'any',need:1,damage:6},
+ shield:{name:'보호 인장',type:'방호',icon:'⬡',condition:'any',need:1,block:5},
+ flame:{name:'화염 각인',type:'원소',icon:'♨',condition:'even',need:1,damage:8,burn:2},
+ frost:{name:'냉기 고리',type:'원소',icon:'❄',condition:'high',need:1,damage:7,weak:2},
+ correct:{name:'교정식',type:'조율',icon:'⌘',condition:'odd',need:1,draw:2,tune:1},
+ burst:{name:'마력 방출',type:'충격',icon:'✹',condition:'sum',need:2,damage:17},
+ wall:{name:'학술원의 방벽',type:'방호',icon:'⬢',condition:'different',need:2,block:14},
+ stable:{name:'안정화 주문',type:'조율',icon:'◎',condition:'any',need:1,reduce:3,block:3},
+ record:{name:'관측 기록',type:'조율',icon:'▤',condition:'any',need:1,draw:2,block:2},
+ forbidden:{name:'금제 파동',type:'금제',icon:'☍',condition:'high',need:1,damage:14,instability:1},
+ ember:{name:'잔불 문장',type:'원소',icon:'♨',condition:'odd',need:1,burn:5},
+ mirror:{name:'거울 방벽',type:'방호',icon:'◇',condition:'even',need:1,block:9},
+ needle:{name:'마력 바늘',type:'충격',icon:'⟐',condition:'low',need:1,damage:9},
+ mend:{name:'회복 공식',type:'방호',icon:'✚',condition:'high',need:1,heal:5,exhaust:true},
+ lens:{name:'초점 조정',type:'조율',icon:'⊙',condition:'high',need:1,tune:2,draw:2},
+ fracture:{name:'균열의 맥동',type:'금제',icon:'☍',condition:'different',need:2,damage:24,instability:2},
+ coldwall:{name:'서리 장막',type:'원소',icon:'❄',condition:'odd',need:1,block:5,weak:1},
+ echo:{name:'이월 공명',type:'충격',icon:'⌁',condition:'any',need:1,damage:5,carryBonus:7},
+ siphon:{name:'잔향 회수',type:'금제',icon:'◈',condition:'even',need:1,damage:7,reduce:2},
+ precision:{name:'완전 관측',type:'충격',icon:'✧',condition:'six',need:1,damage:16}
+};
+const CONDITIONS={any:'임의 1개',even:'짝수 1개 (2·4·6)',highEven:'눈 4 또는 6 · 1개',odd:'홀수 1개 (1·3·5)',high:'4 이상 1개',low:'3 이하 1개',sum:'합계 8 이상 · 2개',different:'서로 다른 눈 · 2개',six:'눈 6 · 1개'};
+const STARTER=['bolt','bolt','bolt','shield','shield','shield','flame','frost','correct','forbidden'];
 const ORIGINAL_NEW_CARDS={
  theorem:{name:'분광 정리',hero:'scholar',type:'조율',icon:'△',condition:'even',need:1,damage:7,tune:1,element:'light'},
  synthesis:{name:'연쇄 증명',hero:'scholar',type:'충격',icon:'∴',condition:'different',need:2,damage:13,block:7,nextDraw:1,element:'metal'},
@@ -84,25 +106,5 @@ const DRAFT_CARDS={
 const NEW_CARDS={...ORIGINAL_NEW_CARDS,...EXPANSION_CARDS,...DRAFT_CARDS};
 
 const ALL_CARDS={...CARDS,...NEW_CARDS};
-const REWARD_POOL=Object.keys(ALL_CARDS).filter(id=>!ALL_CARDS[id].curse);
-const EXPANDED_CARD_POOL='expanded-v1';
-const DRAFT_CARD_POOL='expanded-v2';
-
-function splitCardPool(r){
- return r?.cardPool===EXPANDED_CARD_POOL || r?.cardPool===DRAFT_CARD_POOL;
-}
-
-function availableCard(r,id){
- const card=Object.hasOwn(ALL_CARDS,id)?ALL_CARDS[id]:null;
- return !!card && (!Object.hasOwn(EXPANSION_CARDS,id) || splitCardPool(r))
-   && (!Object.hasOwn(DRAFT_CARDS,id) || r?.cardPool===DRAFT_CARD_POOL)
-   && (!card.hero || (identified(r) && card.hero===r.heroId));
-}
-
-function rewardPool(r){return REWARD_POOL.filter(id=>availableCard(r,id));}
-// Keep prior shop prices for adjusted cards, including stock in existing saves.
-const CARD_PRICE_OVERRIDES={correct:14,lens:14,lucid:13,warmSigil:15};
-function cardPrice(id){let c=ALL_CARDS[id];return CARD_PRICE_OVERRIDES[id]??( 12+Math.round(((c.damage||0)+(c.block||0)+(c.heal||0)*1.5+(c.burn||0)*2+(c.draw||0)*3+(c.gainDice||0)*5+(c.nextDice||0)*3+(c.nextDraw||0)*2)*.6)+(c.need===2?3:0));}
-
-return {EXPANSION_CARDS,DRAFT_CARDS,NEW_CARDS,ALL_CARDS,REWARD_POOL,EXPANDED_CARD_POOL,DRAFT_CARD_POOL,splitCardPool,availableCard,rewardPool,cardPrice};
+return {CARDS,CONDITIONS,STARTER,EXPANSION_CARDS,DRAFT_CARDS,NEW_CARDS,ALL_CARDS};
 })();

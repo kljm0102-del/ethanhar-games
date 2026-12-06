@@ -37,13 +37,15 @@ test('data catalogs resolve starting decks, stories, conditions and event reward
     source('src/data/base-data.js'),
     source('src/data/story-data.js'),
     source('src/data/heroes.js'),
-    '({ ...__module0, ...__module5, heroes: ADO_HEROES })'
+    source('src/data/cards.js'),
+    source('src/data/relics.js'),
+    '({ ...__module0, ...__module5, ...ADO_CARDS, RELICS: ADO_RELICS, heroes: ADO_HEROES })'
   ].join('\n'));
   assert.deepEqual(Object.keys(data.heroes).sort(), Object.keys(data.HERO_STORIES).sort());
   for (const id of [...data.STARTER, ...Object.values(data.heroes).flatMap(hero => hero.deck)]) {
     assert.ok(Object.hasOwn(data.CARDS, id), id);
   }
-  for (const card of Object.values(data.CARDS)) {
+  for (const card of Object.values(data.ALL_CARDS)) {
     assert.ok(Object.hasOwn(data.CONDITIONS, card.condition), card.condition);
   }
   for (const event of data.EVENTS) {

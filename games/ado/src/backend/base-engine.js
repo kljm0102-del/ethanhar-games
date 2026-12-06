@@ -1,6 +1,8 @@
 const __module10=(()=>{
 const {recordFeedback}=__module9;
-const {CARDS,STARTER,ENEMIES,RELICS,EVENTS,NODES,CONDITIONS,BIOMES}=__module0;
+const {CARDS,STARTER,CONDITIONS}=ADO_CARDS;
+const RELICS=ADO_RELICS;
+const {ENEMIES,EVENTS,NODES,BIOMES}=__module0;
 const fail=reason=>({ok:false,reason});
 const ok=extra=>({ok:true,...extra});
 const random=adoRandom;

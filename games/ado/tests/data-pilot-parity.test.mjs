@@ -10,7 +10,19 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 function gameCore(script) {
   const boundary = script.indexOf('const __module20=(()=>{');
   assert.ok(boundary > 0, 'expected the G29 sound module after the run controller');
-  const exports = 'return {base:__module0, story:__module5, map:__module3, difficulties:__module8.DIFFICULTIES, engine:__module17, profile:__module19};})();';
+  const exports = `
+    return {
+      base: __module0,
+      cards: typeof ADO_CARDS === 'undefined' ? {
+        CARDS: __module0.CARDS, CONDITIONS: __module0.CONDITIONS, STARTER: __module0.STARTER,
+        EXPANSION_CARDS: __module7.EXPANSION_CARDS, DRAFT_CARDS: __module7.DRAFT_CARDS,
+        NEW_CARDS: __module7.NEW_CARDS, ALL_CARDS: __module7.ALL_CARDS
+      } : ADO_CARDS,
+      relics: typeof ADO_RELICS === 'undefined' ? __module0.RELICS : ADO_RELICS,
+      pool: __module7, story: __module5, map: __module3,
+      difficulties: __module8.DIFFICULTIES, engine: __module17, profile: __module19
+    };
+  })();`;
   return runInNewContext(script.slice(0, boundary) + exports, { structuredClone });
 }
 
@@ -21,9 +33,31 @@ const manifest = JSON.parse(read('manifest.json'));
 const candidate = gameCore(manifest.scripts.map(read).join(''));
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('all serialized base, story and hero catalog values match G29', () => {
-  for (const key of ['base', 'story']) assert.deepEqual(plain(candidate[key]), plain(baseline[key]));
+test('base, story, hero, card and relic catalogs match G29', () => {
+  const { CARDS, CONDITIONS, STARTER, RELICS, ...world } = baseline.base;
+  assert.deepEqual(plain(candidate.base), plain(world));
+  for (const key of ['story', 'cards', 'relics']) {
+    assert.equal(JSON.stringify(candidate[key]), JSON.stringify(baseline[key]), key);
+  }
   assert.deepEqual(plain(candidate.profile.HEROES), plain(baseline.profile.HEROES));
+});
+
+test('all card prices and ordered reward pools match G29', () => {
+  const cardIds = Object.keys(baseline.cards.ALL_CARDS);
+  for (const id of cardIds) {
+    assert.equal(candidate.pool.cardPrice(id), baseline.pool.cardPrice(id), id);
+  }
+  for (const cardPool of [undefined, baseline.pool.EXPANDED_CARD_POOL, baseline.pool.DRAFT_CARD_POOL]) {
+    for (const heroId of Object.keys(baseline.profile.HEROES)) {
+      for (const identity of [undefined, 'identity-v2']) {
+        const run = { cardPool, heroId, identity };
+        assert.deepEqual(plain(candidate.pool.rewardPool(run)), plain(baseline.pool.rewardPool(run)));
+        for (const id of cardIds) {
+          assert.equal(candidate.pool.availableCard(run, id), baseline.pool.availableCard(run, id), id);
+        }
+      }
+    }
+  }
 });
 
 function enterBattle(game, hero, seed, difficulty) {

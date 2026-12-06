@@ -1,5 +1,5 @@
 const __module25=(()=>{
-const {ALL_CARDS}=__module7;
+const {ALL_CARDS}=ADO_CARDS;
 const {resourcePlan}=__module13;
 const token=(kind,uid,value)=>({kind,uid,value});
 function exchangeSnapshot(r){if(!r?.combat)return null;let c=r.combat,b=resourcePlan(r);return {screen:r.screen,economic:r.economy==='cross-v1',hand:c.hand.map(x=>({...x,curse:Boolean(ALL_CARDS[x.id].curse)})),dice:c.dice.map(x=>({...x})),observed:c.observed?{...c.observed}:null,baseDice:b.baseDice,baseDraw:b.baseDraw,retainedCard:c.retainedCard,tradeDice:b.tradeDice,observationDraw:r.heroId==='cartographer'&&r.identity&&c.observed?1:0,nextDice:c.nextDice||0,nextDraw:c.nextDraw||0};}

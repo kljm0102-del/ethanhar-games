@@ -1,5 +1,5 @@
 const __module28=(()=>{
-const {ALL_CARDS}=__module7;
+const {ALL_CARDS}=ADO_CARDS;
 const {CARD_ELEMENTS,ELEMENTS}=__module8;
 const TONES={neutral:'#89a9b8',fire:'#de8b70',ice:'#79c5db',earth:'#c5a071',metal:'#bfcbd4',wood:'#8fc49a',light:'#dfc46e',shadow:'#b78ac9',arcane:'#929ee0'};
 function cardTheme(id){let c=ALL_CARDS[id],element=CARD_ELEMENTS[id]||'neutral',role=c.curse?'curse':c.block?'guard':c.draw||c.nextDraw?'draw':c.heal?'heal':c.tune||c.reduce||c.gainDice||c.nextDice?'tune':'attack';let labels={curse:'저주',guard:'방어',draw:'카드 뽑기',heal:'회복',tune:'조율',attack:'공격'}[role];return {element,tone:TONES[element],role,label:c.block&&(c.draw||c.nextDraw)?'방어·뽑기':labels,elementName:ELEMENTS[element].name};}

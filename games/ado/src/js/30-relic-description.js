@@ -1,5 +1,5 @@
 const __module29=(()=>{
-const {RELICS}=__module0;
+const RELICS=ADO_RELICS;
 const {effectRange,rangeText}=__module8;
 const {modern}=__module17;
 function relicDescription(id,r){if(id==='shard'&&modern(r))return `각 전투 첫 턴에 방어 ${rangeText(effectRange(6))} 획득.`;if(id==='coil'&&modern(r))return `반동 기본 피해를 4에서 2로 낮춥니다. 현재 난이도에서 반동 1회당 HP ${rangeText(effectRange(2,r.difficulty==='forbidden'?1.25:r.difficulty==='deep'?1.10:1))} 감소 · 방어 무시.`;if(id==='compass'&&modern(r))return '눈 6을 포함한 공격 카드의 기본 피해 +2. 이후 난이도·상성 보정이 적용됩니다.';return RELICS[id].text;}

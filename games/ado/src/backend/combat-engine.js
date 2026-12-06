@@ -7,10 +7,12 @@ const {recordFeedback}=__module9;
 const {difficultyFor,enemyFor}=__module11;
 const A=__module15;
 const X=__module13;
-const {ALL_CARDS,DRAFT_CARD_POOL,rewardPool,splitCardPool}=__module7;
+const {ALL_CARDS,CARDS:BASE_CARDS,CONDITIONS}=ADO_CARDS;
+const RELICS=ADO_RELICS;
+const {DRAFT_CARD_POOL,rewardPool,splitCardPool}=__module7;
 const {MONSTERS,EXPEDITION_EVENTS,makeMap,journey,routeChoices,expeditionFloor,descentCampaign,descentEvent,DESCENT_ROUTES,routeRisk,riskOdds}=__module3;
 const L=__module10;
-const {CARDS:BASE_CARDS,ENEMIES,RELICS,EVENTS,NODES,BIOMES,CONDITIONS}=__module0;
+const {ENEMIES,EVENTS,NODES,BIOMES}=__module0;
 const {DIFFICULTIES,VARIANTS,MONSTER_RULES,monsterRule,CARD_ELEMENTS,HERO_AFFINITIES,ELEMENTS,effectRange,rangeText,enemyTemplate,elementMultiplier:affinityMultiplier}=__module8;
 const CARDS=ALL_CARDS;
 // Support spells improve one effect. Extra supply arrives next turn to avoid a free casting loop.

@@ -1,5 +1,5 @@
 const __module8=(()=>{
-const {NEW_CARDS}=__module7;
+const {NEW_CARDS}=ADO_CARDS;
 const {ENEMIES}=__module0;
 const {MONSTERS,MIDBOSS_RULES}=__module3;
 const DIFFICULTIES={
