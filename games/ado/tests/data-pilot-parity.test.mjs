@@ -20,7 +20,9 @@ function gameCore(script) {
       } : ADO_CARDS,
       relics: typeof ADO_RELICS === 'undefined' ? __module0.RELICS : ADO_RELICS,
       pool: __module7, story: __module5, map: __module3,
-      difficulties: __module8.DIFFICULTIES, engine: __module17, profile: __module19
+      difficulties: __module8.DIFFICULTIES, engine: __module17, profile: __module19,
+      observe: __module9.withFeedback, tutorial: __module18,
+      session: typeof ADO_SESSION === 'undefined' ? null : ADO_SESSION
     };
   })();`;
   return runInNewContext(script.slice(0, boundary) + exports, { structuredClone });
@@ -106,4 +108,78 @@ test('G29 combat saves resume and advance identically for each hero and difficul
       }
     }
   }
+});
+
+test('session executes combat with the same outcome, events and save data as G29', () => {
+  const before = enterBattle(baseline, 'scholar', 32020, 'standard');
+  const after = enterBattle(candidate, 'scholar', 32020, 'standard');
+  const storage = new Map();
+  const session = candidate.session.createCampaignSession(() => storageAdapter(storage));
+
+  const card = before.run.combat.hand.find(card => baseline.engine.available(before.run, card.uid));
+  assert.ok(card);
+  const dice = baseline.engine.available(before.run, card.uid);
+  for (const [type, args] of [
+    ['cast', [card.uid, [-1], false]],
+    ['cast', [card.uid, dice, false]],
+    ['endTurn', []]
+  ]) {
+    const expected = baseline.observe(before.run, () => baseline.engine[type](before.run, ...args));
+    const actual = candidate.session.executeRunAction(after.run, type, args);
+    assert.deepEqual(plain(actual), plain(expected), type);
+    assert.deepEqual(plain(after.run), plain(before.run), type);
+  }
+
+  session.saveRun(after, after.run);
+  const reopened = candidate.session.createCampaignSession(() => storageAdapter(storage)).store.data;
+  assert.deepEqual(plain(reopened), plain(candidate.profile.validateProfile(storage.get('arkenia-g24-common'))));
+  assert.equal(reopened.run.combat.turn, 2);
+});
+
+function storageAdapter(storage) {
+  return {
+    getItem: key => storage.get(key) ?? null,
+    setItem: (key, value) => storage.set(key, value)
+  };
+}
+
+test('campaign saves prefer the current key, read legacy keys and retain backup compatibility', () => {
+  const keys = ['arkenia-g24-common', 'arkenia-campaign-candidate-v1', 'arkenia-profile-v2', 'arkenia-profile-v1'];
+  const storage = new Map(keys.map((key, i) => [
+    key, JSON.stringify(enterBattle(baseline, 'scholar', i + 1, 'standard'))
+  ]));
+  for (const [i, key] of keys.entries()) {
+    const session = candidate.session.createCampaignSession(() => storageAdapter(storage));
+    assert.equal(session.store.data.run.seed, i + 1);
+    storage.delete(key);
+  }
+
+  const session = candidate.session.createCampaignSession(() => storageAdapter(storage));
+  const profile = session.store.replace(JSON.stringify(enterBattle(baseline, 'scholar', 42, 'standard')));
+  session.markTutorialSeen(profile);
+  assert.equal(session.readTutorialFlag(), true);
+  assert.equal(JSON.parse(storage.get(keys[0])).tutorialSeen, true);
+  assert.deepEqual(JSON.parse(session.store.export()), JSON.parse(storage.get(keys[0])));
+  assert.deepEqual([...storage.keys()], [keys[0], 'arkenia-tutorial-v1']);
+});
+
+test('tutorial commands and spectator progression stay separate from the main save', () => {
+  const profile = enterBattle(baseline, 'scholar', 32020, 'standard');
+  const saved = JSON.stringify(profile);
+  const storage = new Map([['arkenia-g24-common', saved]]);
+  const session = candidate.session.createCampaignSession(() => storageAdapter(storage));
+  const practice = candidate.tutorial.createTutorial();
+  const expectedPractice = baseline.tutorial.createTutorial();
+
+  const expected = baseline.observe(expectedPractice.run, () => baseline.tutorial.tutorialAction(expectedPractice, 'next', []));
+  const actual = candidate.session.executeRunAction(practice.run, 'next', [], practice);
+  assert.deepEqual(plain(actual), plain(expected));
+  assert.deepEqual(plain(practice), plain(expectedPractice));
+
+  const guest = enterBattle(candidate, 'scholar', 1, 'standard');
+  const combatKey = guest.run.combat.key;
+  candidate.session.syncProgress(guest, guest.run);
+  assert.ok(guest.codex.seen.includes(combatKey));
+  assert.deepEqual(plain(session.store.data), plain(candidate.profile.validateProfile(saved)));
+  assert.equal(storage.get('arkenia-g24-common'), saved);
 });
