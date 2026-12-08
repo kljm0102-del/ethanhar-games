@@ -1,11 +1,11 @@
 const __module28=(()=>{
 const {ALL_CARDS}=ADO_CARDS;
 const {CARD_ELEMENTS,ELEMENTS}=__module8;
-const TONES={neutral:'#89a9b8',fire:'#de8b70',ice:'#79c5db',earth:'#c5a071',metal:'#bfcbd4',wood:'#8fc49a',light:'#dfc46e',shadow:'#b78ac9',arcane:'#929ee0'};
+const TONES={neutral:'#90989b',fire:'#bb7964',ice:'#82acbe',earth:'#b1956c',metal:'#98a4b7',nature:'#8fa278',wood:'#70a79a',light:'#c5b47f',shadow:'#996f89',arcane:'#9988bb'};
 function cardTheme(id){let c=ALL_CARDS[id],element=CARD_ELEMENTS[id]||'neutral',role=c.curse?'curse':c.block?'guard':c.draw||c.nextDraw?'draw':c.heal?'heal':c.tune||c.reduce||c.gainDice||c.nextDice?'tune':'attack';let labels={curse:'저주',guard:'방어',draw:'카드 뽑기',heal:'회복',tune:'조율',attack:'공격'}[role];return {element,tone:TONES[element],role,label:c.block&&(c.draw||c.nextDraw)?'방어·뽑기':labels,elementName:ELEMENTS[element].name};}
 function particle(name,withFinal,withoutFinal){let code=String(name).trim().slice(-1).charCodeAt(0)-0xac00;return name+(code>=0&&code<11172&&code%28!==0?withFinal:withoutFinal);}
 function pick(list,n){return list[Math.abs(n)%list.length];}
-const ATTACKS={neutral:['응축한 마력을 쏘았다','마력탄을 날렸다','정면으로 마력을 밀어 넣었다'],fire:['불길을 뿜어냈다','타오르는 불꽃을 던졌다','붉은 화염을 쏘아 보냈다'],ice:['날카로운 서리를 날렸다','얼음 파편을 쏘았다','냉기를 응축해 내질렀다'],earth:['솟구친 석편을 날렸다','단단한 결정으로 내리쳤다','바위의 힘을 실어 타격했다'],metal:['은빛 칼날을 날렸다','금속의 파편을 쏘았다','날 선 금속의 고리를 던졌다'],wood:['휘감기는 잎날을 날렸다','생명의 힘을 실어 내질렀다','뻗어 나가는 뿌리로 타격했다'],light:['눈부신 빛을 쏘았다','빛줄기를 곧게 뻗었다','모은 광채를 터뜨렸다'],shadow:['짙은 그림자를 내질렀다','어두운 마력을 쏘았다','검은 마력의 창을 날렸다'],arcane:['비전의 빛을 쏘았다','응축한 비전을 터뜨렸다','빛나는 마법진에서 마력을 쏘았다']};
+const ATTACKS={neutral:['응축한 마력을 쏘았다','마력탄을 날렸다','정면으로 마력을 밀어 넣었다'],fire:['불길을 뿜어냈다','타오르는 불꽃을 던졌다','붉은 화염을 쏘아 보냈다'],ice:['날카로운 서리를 날렸다','얼음 파편을 쏘았다','냉기를 응축해 내질렀다'],earth:['솟구친 석편을 날렸다','단단한 결정으로 내리쳤다','바위의 힘을 실어 타격했다'],metal:['은빛 칼날을 날렸다','금속의 파편을 쏘았다','날 선 금속의 고리를 던졌다'],nature:['가시덩굴을 뻗었다','뿌리를 솟구치게 했다','휘어진 가지로 후려쳤다'],wood:['휘감기는 잎날을 날렸다','생명의 힘을 실어 내질렀다','뻗어 나가는 뿌리로 타격했다'],light:['눈부신 빛을 쏘았다','빛줄기를 곧게 뻗었다','모은 광채를 터뜨렸다'],shadow:['짙은 그림자를 내질렀다','어두운 마력을 쏘았다','검은 마력의 창을 날렸다'],arcane:['비전의 빛을 쏘았다','응축한 비전을 터뜨렸다','빛나는 마법진에서 마력을 쏘았다']};
 function narrative(entry,r,actor){let e=entry.event,n=(entry.serial||0)+(entry.turn||0)*7+(r.seed||0),enemy=r.combat.enemy.name,subject=particle(actor,'이','가'),target=particle(enemy,'은','는');
  if(e?.kind==='cast'||e?.kind==='basic'){
   let c=ALL_CARDS[e.card]||{},attack=e.kind==='basic'||Boolean(c.damage),opening=attack?`${subject} ${enemy}에게 ${pick(ATTACKS[e.element]||ATTACKS.neutral,n)}!`:'';

@@ -130,8 +130,34 @@ function tracksStrikes(enemy) {
  return enemy.pattern.some(action => action.warding || action.strikes);
 }
 
+function currentEnemyAction(combat){
+ const pattern=combat.enemy.pattern;
+ if(combat.key==='boss'&&combat.overloadTurn){
+  if((combat.turn-combat.overloadTurn)%2===0)return {label:'폭주 · 중심축 노출',opening:3,calm:true,tell:'봉인이 깨져 중심축이 드러났습니다. 직접 피해 +3. 다음 턴 공명 방출.'};
+  return {...pattern[3],label:'폭주 · 공명 방출',tell:'공명이 터집니다. 불안정을 낮추면 충격이 줄고, 다음 턴 중심축이 열립니다.'};
+ }
+ if(combat.key==='furnaceheart'&&combat.coreOpenedTurn){
+  if((combat.turn-combat.coreOpenedTurn)%2===0)return {label:'노심 노출 · 다음 턴 분출',opening:3,calm:true,tell:'노심이 열려 직접 피해 +3. 다음 턴에는 불길이 분출합니다.'};
+  return {...pattern[2],label:'열린 노심 분출'};
+ }
+ const index=(combat.turn-1)%pattern.length;
+ const action=pattern[index];
+ if(combat.enemy.gatheringBells){
+  const extra=Math.min(2,Math.floor((combat.turn-1)/pattern.length));
+  const hits=pattern[1].hits+extra;
+  const next=Math.min(pattern[1].hits+2,hits+1);
+  if(index===0)return {...action,tell:`종줄이 팽팽해집니다. 다음 턴 기본 ${hits}회 타격.`};
+  if(index===1){
+   const tell=next>hits?`전부 막아도 종 하나가 합류합니다. 다음 울림은 기본 ${next}회 타격.`:'모든 종이 합류했습니다. 다음 울림도 기본 4회 타격.';
+   return {...action,hits,tell,bellJoined:next>hits,checked:{...action.checked,hits:1+extra,bellJoined:next>hits}};
+  }
+  return {...action,tell:`종줄이 느슨해졌습니다. 다음 울림은 기본 ${next}회 타격.`};
+ }
+ return action;
+}
+
 function strikeAdjustment(combat, element, diceUsed, block) {
- const {warding} = combat.enemy.pattern[(combat.turn-1) % combat.enemy.pattern.length];
+ const {warding} = currentEnemyAction(combat);
  const {strikes, lastElement} = combat.tactics ?? {};
  const active = {
   first:!strikes, repeat:Boolean(strikes), echo:lastElement===element,
@@ -249,7 +275,7 @@ const reactions = {
 
 function enemyTell(combat,intent=null){
  const enemy=combat.enemy;
- const action=enemy.pattern[(combat.turn-1)%enemy.pattern.length];
+ const action=currentEnemyAction(combat);
  const key=combat.key;
  if(action.tell)return action.tell;
  if(key==='fracturedMeridian'){
@@ -297,12 +323,12 @@ function enemyTell(combat,intent=null){
 }
 
 function strikeReaction(combat,power,element,dice,block){
- const action=combat.enemy.pattern[(combat.turn-1)%combat.enemy.pattern.length];
+ const action=currentEnemyAction(combat);
  const kind=strikeAdjustment(combat,element,dice,block);
  if(kind)return reactions[kind];
  if(power>0&&action.quietThorns)return '타격이 닿았지만 접힌 가시는 움직이지 않았다.';
  return '';
 }
 
-return {MONSTER_TACTICS,EXPANSION_MONSTERS,applyMonsterTactics,tracksStrikes,strikePower,actionTacticsText,EXPANSION_ENCOUNTERS,enemyTell,strikeReaction};
+return {currentEnemyAction,MONSTER_TACTICS,EXPANSION_MONSTERS,applyMonsterTactics,tracksStrikes,strikePower,actionTacticsText,EXPANSION_ENCOUNTERS,enemyTell,strikeReaction};
 })();

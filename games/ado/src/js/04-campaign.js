@@ -8,14 +8,22 @@ const MIDBOSSES={
  rootchoir:{name:'침묵한 뿌리 합창단',symbol:'❧',atlas:2,rank:'midboss',biomes:['garden'],hp:56,trait:'가면들의 노래가 회복을 부른다. 불꽃은 합창을 끊는다.',pattern:[{label:'뿌리의 악절',attack:4,hits:2},{label:'삼중 화음',block:5,heal:3},{label:'끝없는 후렴',attack:10,unstable:1}]}
 };
 const MIDBOSS_RULES={gatekeeper:{level:6,element:'earth',weak:['wood'],resist:['metal'],kind:'armor',power:2,name:'천체 석갑'},furnaceheart:{level:7,element:'fire',weak:['ice'],resist:['fire'],kind:'scorch',power:1,period:3,name:'노심의 세 번째 박동'},rootchoir:{level:8,element:'wood',weak:['fire'],resist:['wood'],kind:'regen',power:2,name:'가면의 재생 합창'}};
-const MONSTERS={...ENEMIES,...MIDBOSSES,...NEW_MONSTERS,...EXPANSION_MONSTERS};
+const RARE_BOSSES={
+ pendulumWarden:{...MIDBOSSES.gatekeeper,name:'추를 삼킨 문지기',trait:'추 낙하가 예고되면 직접 피해를 주어 사슬을 끊을 수 있다.',rule:MIDBOSS_RULES.gatekeeper,
+ pattern:[{label:'추 감아 올리기',block:6},{label:'추 낙하',attack:14,interrupt:8,checked:{label:'끊긴 사슬',attack:4}},{label:'사슬 회수',attack:4,hits:2}]},
+ ashCantor:{...MIDBOSSES.furnaceheart,name:'재의 성가대장',trait:'불씨를 모아 연속으로 노래한다. 후렴을 끊으면 화상을 막을 수 있다.',rule:MIDBOSS_RULES.furnaceheart,
+ pattern:[{label:'잿빛 전주',attack:4,burn:1},{label:'세 겹의 후렴',attack:4,hits:3,burn:2,interrupt:7,checked:{label:'꺼진 후렴',block:3}},{label:'숨 고르기',heal:3}]}
+};
+const MONSTERS={...ENEMIES,...MIDBOSSES,...NEW_MONSTERS,...EXPANSION_MONSTERS,...RARE_BOSSES};
 const EXPEDITION_EVENTS=[
  {name:'살아 있는 약초실',tone:'positive',text:'봉인된 유리 안에서 약초가 자라고 있다. 수분은 아직 따뜻하다.',options:[{label:'약초를 달인다',heal:18,risk:1},{label:'잎의 공식을 베낀다',card:'mend',risk:1}]},
  {name:'분실된 관측 보급함',tone:'positive',text:'주인을 잃은 보급함. 빛을 가져가면 뒤쪽 봉인의 경보가 켜진다.',options:[{label:'보급을 받는다',heal:12,relic:'shard',risk:1},{label:'지나간다 · 경보 없음',risk:0}]},
  {name:'떠돌이 공식 교환자',tone:'neutral',text:'유령 연구원이 서로 다른 두 공식을 내민다. 대가는 작은 마력이다.',options:[{label:'회복 공식을 교환',cost:3,card:'siphon',risk:0},{label:'안정화 공식을 받는다',card:'stable',risk:0}]},
  {name:'잠든 관측 렌즈',tone:'neutral',text:'파손된 장치의 렌즈가 미세하게 깜박인다. 복구와 안전한 우회 사이에서 고른다.',options:[{label:'렌즈를 복구',cost:5,relic:'lens',risk:1},{label:'안전하게 우회한다',heal:3,risk:0}]},
  {name:'역류하는 마력 분진',tone:'negative',text:'길을 막은 분진을 뚫거나, 남겨진 봉인을 해체해야 한다. 어느 길에도 대가는 있다.',options:[{label:'보호 장비를 소모한다',cost:7,risk:-1},{label:'봉인을 열고 우회한다',risk:2}]},
- {name:'금제 연구의 속삭임',tone:'negative',text:'지워진 공식이 손끝을 잡아끈다. 위험을 받아들일수록 회수할 정보가 늘어난다.',options:[{label:'금제 공식을 회수한다',cost:6,card:'fracture',risk:2},{label:'속삭임을 떨친다',risk:2}]}
+ {name:'금제 연구의 속삭임',tone:'negative',text:'지워진 공식이 손끝을 잡아끈다. 위험을 받아들일수록 회수할 정보가 늘어난다.',options:[{label:'금제 공식을 회수한다',cost:6,card:'fracture',risk:2},{label:'속삭임을 떨친다',risk:2}]},
+ {name:'봉인된 맥동 샘',tone:'rare',text:'상처에 닿은 물방울이 피부를 여민다. 물을 뜰 때마다 수면 아래 경보석이 하나씩 켜진다.',options:[{label:'샘물을 마신다',heal:16,risk:2},{label:'경보석을 끄고 떠난다',risk:-1}]},
+ {name:'소실된 번개 도식',tone:'rare',text:'타버린 동판에 마지막 획만 비어 있다. 손끝으로 회로를 닫으면 주문을 복원할 수 있다.',options:[{label:'피로 회로를 잇는다',cost:5,card:'bolt',risk:-2},{label:'동판을 덮고 떠난다',risk:0}]}
 ];
 const JOURNEY_ODDS={
  surface:{types:[52,5,23,20],tones:[65,25,10]},

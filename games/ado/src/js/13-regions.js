@@ -47,5 +47,15 @@ const REGIONAL_ENCOUNTERS={
  containment:{battle:['rift','golem','collector','lantern','gauntlet'],elite:['sentinel','minotaur']}
 };
 
-return {REGIONS,REGIONAL_NEW_ENCOUNTERS,REGIONAL_ENCOUNTERS};
+// Ordinary encounters in the three selectable regions of a run. Scripted terrain
+// and the final descent keep their authored encounters.
+const REGION_WILDLIFE={
+ archive:{local:['grimoire','shelf','owl','rehearsalQuill','paperkite','monk','candle'],shared:['collector','ink','golem','echoCat']},
+ forge:{local:['salamander','kilnHusk','ventMite','beetle'],shared:['lantern','gauntlet','slagcrawler','flask']},
+ canal:{local:['serpent','lily','sluicegrazer','capillaryLeech'],shared:['ink','glassCrab','pressureSap','seedlantern']},
+ glass:{local:['scorpion','spider','prismmidge','ore'],shared:['glassCrab','slagcrawler','flask','gauntlet']},
+ containment:{local:['rift','sealant','doll','ballastGolem'],shared:['collector','golem','lantern','echoCat']},
+ garden:{local:['mushroom','moth','stag','pitcher','seed'],shared:['seedlantern','pressureSap','golem']}
+};
+return {REGIONS,REGIONAL_NEW_ENCOUNTERS,REGIONAL_ENCOUNTERS,REGION_WILDLIFE};
 })();

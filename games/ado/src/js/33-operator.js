@@ -14,7 +14,7 @@ const {abilityText,CARD_ELEMENTS,ELEMENTS,HERO_AFFINITIES,VARIANTS,effectRange,r
 const {DEPTH_RULES,BLOOM_WINDOW,enemyFor}=__module11;
 const {effectText,recoveryRange}=__module17;
 const {FINAL_APPROACH,FINAL_KIT_PRICE,FINAL_FIELD_HEAL,TERRAIN_ROUTES,finalKit,regionalMap,terrainShopPreparations,GOLD_ELITE_RECOVERY,GOLD_ELITE_OPENING_BLOCK}=__module13;
-const {HEROES,startingDeck}=__module19;
+const {HEROES,visitorStartingDeck}=__module19;
 const {HELP}=__module23;
 const {monsterSprite,spellArt}=__module21;
 const {relicDescription,relicMedallion}=__module29;
@@ -68,7 +68,7 @@ function monsterRows(run,floor,variant){
 function cardRows(run){
  return Object.entries(ALL_CARDS).map(([id,card])=>{
   const owner=card.hero?HEROES[card.hero].name:'공용';
-  const condition=card.curse?'사용 불가':card.need===0?'주사위 0개':CONDITIONS[card.condition];
+  const condition=card.curse?'사용 불가':card.need===0?'주사위 0개':CONDITIONS[__module17.upgradedSpell(id,false,run).condition];
   const price=REWARD_POOL.includes(id)?`상점 기준 ${cardPrice(id)}전`:'저주 · 판매품 제외';
   return row(id,card.name,`${owner} · ${card.type} · ${condition}`,`
    <p><b>기본</b> · ${effectText(card,false,run)}</p>
@@ -149,7 +149,7 @@ function catalog(category,run,floor,variant){
    const trait=HERO_TRAITS[id],a=HERO_AFFINITIES[id];
    return row(id,h.name,h.title,`<p>${h.text}</p><p><b>${trait.name}</b> · ${trait.text}</p>
     <p>속성 ${ELEMENTS[a.element].name} · 약점 ${texts(a.weakness,ELEMENTS)} · 저항 ${texts(a.resistance,ELEMENTS)}</p>
-    <p>시작 덱 · ${texts(startingDeck(id),ALL_CARDS)}</p>`);
+    <p>시작 덱 · ${texts(visitorStartingDeck(id),ALL_CARDS)}</p>`);
   });
   default:return [];
  }

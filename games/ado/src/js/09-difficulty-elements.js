@@ -8,7 +8,7 @@ const DIFFICULTIES={
  deep:{name:'심층 조사',en:'Deep Investigation',tag:'실수 허용 폭 작음',text:'강한 적과 부족한 여유 · 방어와 상성 준비',hp:52,damage:.90,block:.90,heal:.90,enemyHp:1.26,enemyPower:1.25,variantWeights:[10,50,40]},
  forbidden:{name:'금제 영역',en:'Forbidden Zone',tag:'선택과 좋은 운 필요',text:'최심부의 압박 · 높은 위협과 적은 생존 자원',hp:46,damage:.83,block:.84,heal:.82,enemyHp:1.44,enemyPower:1.40,variantWeights:[6,39,55]}
 };
-const ELEMENTS={neutral:{name:'무속성',symbol:'◇'},fire:{name:'화염',symbol:'♨'},ice:{name:'냉기',symbol:'❄'},earth:{name:'대지',symbol:'◆'},metal:{name:'금속',symbol:'⬡'},wood:{name:'생명',symbol:'❧'},light:{name:'빛',symbol:'✧'},shadow:{name:'암영',symbol:'☾'},arcane:{name:'비전',symbol:'✦'}};
+const ELEMENTS={neutral:{name:'무속성',symbol:'◇'},fire:{name:'화염',symbol:'♨'},ice:{name:'냉기',symbol:'❄'},earth:{name:'대지',symbol:'◆'},metal:{name:'금속',symbol:'⬡'},nature:{name:'자연',symbol:'❦'},wood:{name:'생명',symbol:'❧'},light:{name:'빛',symbol:'✧'},shadow:{name:'암영',symbol:'☾'},arcane:{name:'비전',symbol:'✦'}};
 const CARD_ELEMENTS={bolt:'arcane',shield:'neutral',flame:'fire',frost:'ice',correct:'arcane',burst:'arcane',wall:'earth',stable:'neutral',record:'arcane',forbidden:'shadow',ember:'fire',mirror:'light',needle:'metal',mend:'wood',lens:'light',fracture:'earth',coldwall:'ice',echo:'arcane',siphon:'wood',precision:'light'};
 for(let [id,c]of Object.entries(NEW_CARDS))CARD_ELEMENTS[id]=c.element||'neutral';
 const HERO_AFFINITIES={scholar:{element:'arcane',weakness:['shadow'],resistance:['arcane']},alchemist:{element:'fire',weakness:['ice'],resistance:['fire']},envoy:{element:'ice',weakness:['fire'],resistance:['ice']},cartographer:{element:'light',weakness:['shadow'],resistance:['light']}};

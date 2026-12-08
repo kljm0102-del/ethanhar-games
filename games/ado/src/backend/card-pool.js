@@ -11,7 +11,8 @@ function splitCardPool(r){
 
 function availableCard(r,id){
  const card=Object.hasOwn(ALL_CARDS,id)?ALL_CARDS[id]:null;
- return !!card && (!Object.hasOwn(EXPANSION_CARDS,id) || splitCardPool(r))
+ return !!card && (!Object.hasOwn(ADO_CARDS.FINAL_SIGNATURES,id) || r?.signatureTwelve===true) && (!Object.hasOwn(ADO_CARDS.FRONTIER_SPELLS,id) || r?.frontierSpells===true) && (!Object.hasOwn(ADO_CARDS.HERO_LINK_SPELLS,id) || r?.heroLinks===true) && (!Object.hasOwn(ADO_CARDS.FOCUS_SPELLS,id) || r?.focusSpells===true) && (!Object.hasOwn(ADO_CARDS.NATURE_SPELLS,id) || r?.natureSpells===true) && (!Object.hasOwn(ADO_CARDS.SPECIALIST_SPELLS,id) || r?.specialistSpells===true) && (!Object.hasOwn(ADO_CARDS.REROLL_SPELLS,id) || r?.rerollSupply===true) && (!Object.hasOwn(ADO_CARDS.DICE_OPTIONS,id) || r?.cardEdition==='dice-options-v1') && (id!=='prismRay' || ADO_PRISMATIC.enabled(r))
+   && (!Object.hasOwn(EXPANSION_CARDS,id) || splitCardPool(r))
    && (!Object.hasOwn(DRAFT_CARDS,id) || r?.cardPool===DRAFT_CARD_POOL)
    && (!card.hero || (identified(r) && card.hero===r.heroId));
 }
