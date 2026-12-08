@@ -60,7 +60,7 @@ const NEW_MONSTERS={
 };
 
 function turnPattern(combat){
- return combat.enemy.pattern[(combat.turn-1)%combat.enemy.pattern.length];
+ return __module1.currentEnemyAction(combat);
 }
 
 function maneuver(combat,block){

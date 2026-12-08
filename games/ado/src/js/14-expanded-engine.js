@@ -42,7 +42,7 @@ function buyFinalKit(r,choice='boss'){
 
 const GOLD_ELITE_RECOVERY=26;
 const DEEP_ELITE_RECOVERY=12;
-function deepEliteSupply(r){return ['0.22.6','0.22.7','0.22.8','0.23.0','0.23.1','0.23.2','0.23.3'].includes(r?.version)&&r.difficulty==='deep'&&r.finalApproach===FINAL_APPROACH;}
+function deepEliteSupply(r){return ['0.22.6','0.22.7','0.22.8','0.23.0','0.23.1','0.23.2','0.23.3','0.23.4'].includes(r?.version)&&r.difficulty==='deep'&&r.finalApproach===FINAL_APPROACH;}
 const GOLD_ELITE_OPENING_BLOCK=12;
 
 function goldEliteSupplyRoute(r){
@@ -74,8 +74,12 @@ function terrainShopPreparations(r,floor=r.node+1,route=r.route){
  if(!r.terrainSupply)return [];
  if(!r.regionalLayout)return TERRAIN_SHOP_PREPARATIONS[floor]??[];
  const region=r.graph.rows[floor-1]?.find(n=>n.id===route)?.region;
- return (REGIONAL_PREPARATIONS[expeditionFloor(r,floor)]??[]).filter(p=>
+ if(r.graph.version!==7)return (REGIONAL_PREPARATIONS[expeditionFloor(r,floor)]??[]).filter(p=>
   (!p.briefingOnly||r.terrainBriefing===true)&&r.graph.rows.some(row=>row.some(n=>n.id===p.route&&n.region===region))
+ );
+ const candidates=Object.values(REGIONAL_PREPARATIONS).flat();
+ return [...new Map(candidates.map(p=>[p.route,p])).values()].filter(p=>
+  (!p.briefingOnly||r.terrainBriefing===true)&&r.graph.rows.slice(floor,floor+2).some(row=>row.some(n=>n.id.split(':')[0]===p.route&&n.region===region))
  );
 }
 
@@ -94,7 +98,107 @@ const REGIONAL_PREPARATIONS={
  16:TERRAIN_SHOP_PREPARATIONS[10].slice(1)
 };
 
-function regionalMap(seed,difficulty,encounterRules,bestiaryLayout,monsterTactics){
+function regionPairs(seed,history){
+ const remaining=REGIONS.flat(),pairs=[];
+ for(let block=0;block<3;block++){
+  const salt=(seed+7919*(block+1))>>>0;
+  const first=bestiaryPick(salt,remaining);
+  const second=bestiaryPick(salt^0x85ebca6b,remaining.filter(region=>region!==first));
+  const pair=[first,second];
+  pairs.push(pair);
+  const entry=history[2+6*block];
+  const chosen=entry?.route===`region-${1+6*block}-1`?second:first;
+  remaining.splice(remaining.indexOf(chosen),1);
+ }
+ return pairs;
+}
+const RARE_ROUTES=[
+ {title:'추를 삼킨 문지기',type:'elite',enemy:'pendulumWarden',hint:'특수 보스 · 추 낙하를 저지할 수 있습니다. 승리 시 정예 보상.'},
+ {title:'재의 성가대장',type:'elite',enemy:'ashCantor',hint:'특수 보스 · 후렴을 끊으면 화상을 막습니다. 승리 시 정예 보상.'},
+ {title:'밤길 필사상',type:'shop',discount:'common',hint:'특수 상점 · 공용 주문 가격 30% 할인.'},
+ {title:'무명의 사사실',type:'shop',discount:'signature',hint:'특수 상점 · 내 캐릭터 전용 주문 가격 50% 할인.'},
+ {title:'봉인된 맥동 샘',type:'event',event:6,hint:'특수 사건 · 체력을 회복하거나 경로 위험을 낮춥니다.'},
+ {title:'소실된 번개 도식',type:'event',event:7,hint:'특수 사건 · HP로 번개 주문을 복원하거나 그냥 떠납니다.'}
+];
+function addRareRoutes(rows,seed){
+ if(bestiaryPick(seed^0x4f1a,[0,1,2,3])!==0)return;
+ const floor=bestiaryPick(seed^0x793b,[8,9,10,11,14,15,16,17,21]);
+ const spec=bestiaryPick(seed^0x9851,RARE_ROUTES);
+ const row=rows[floor+1];
+ for(const region of new Set(row.map(n=>n.region))){
+  const base=row.find(n=>n.region===region);
+  row.push({...spec,id:'rare-'+floor+'-'+region,lane:row.length,floor:base.floor,region,regionName:base.regionName??base.title,biome:base.biome,next:[]});
+ }
+}
+// Separate map rolls from combat and reward RNG; reopening a save cannot reroll a visit.
+function visitHash(seed,floor,salt){
+ let h=(seed^Math.imul(floor,0x9e3779b1)^salt)>>>0;
+ h=Math.imul(h^(h>>>16),0x85ebca6b);
+ h=Math.imul(h^(h>>>13),0xc2b2ae35);
+ return (h^(h>>>16))>>>0;
+}
+function rareMapMode(version){
+ if(version==='0.23.9')return 'spaced-visits';
+ if(version==='0.23.8')return 'two-visits';
+ return version==='0.23.7'?'visits':version==='0.23.6';
+}
+function applyVisitEncounter(rows,seed,history,mode=false){
+ const spaced=mode==='spaced-visits';
+ const twoVisits=spaced||mode===true||mode==='two-visits';
+ let lastSpecialFloor=-Infinity;
+ let encounters=0,eligible=0,lastBoss=null;
+ const limit=twoVisits?2:1;
+ for(const [index,visit] of history.entries()){
+  const floor=index-1;
+  if(!visit||floor<7||floor>21)continue;
+  const room=rows[index]?.find(n=>n.id===visit.route);
+  if(room?.hint){
+   lastSpecialFloor=floor;
+   if(room.enemy)lastBoss=room.enemy;
+   eligible++;
+   if(++encounters>=limit)return;
+   continue;
+  }
+  if(!room)continue;
+  if(room.regionEntry||['midboss','boss'].includes(room.type)){lastBoss=null;continue;}
+  if(!['battle','elite'].includes(room.type))continue;
+  if(spaced&&floor-lastSpecialFloor<=3){lastBoss=null;continue;}
+  const chance=twoVisits?(eligible===0?.037:.006):.0033;
+  eligible++;
+  if(visitHash(seed,floor,0x41ca)/4294967296>=chance){lastBoss=null;continue;}
+  let special=RARE_ROUTES[visitHash(seed,floor,0x720b)%RARE_ROUTES.length];
+  if(special.enemy&&special.enemy===lastBoss)special=RARE_ROUTES.find(n=>n.enemy&&n.enemy!==lastBoss);
+  if(special.enemy)lastBoss=special.enemy;
+  delete room.enemy;
+  delete room.variant;
+  Object.assign(room,special);
+  lastSpecialFloor=floor;
+  if(++encounters>=limit)return;
+ }
+}
+const SHOP_RELIC_TIERS=[
+ {label:'일반',price:38,ids:['shard','lowRibbon','wovenBand','keptShell','coolBead']},
+ {label:'희귀',price:55,ids:['thornMirror','stoneFold','weaveClasp','bandBridge','twinHammer']},
+ {label:'유니크',price:72,ids:['deepScale','firstStar','gatePlate','redGlass']}
+];
+const POWER_SHOP_TIERS=SHOP_RELIC_TIERS.map((tier,index)=>({
+ ...tier,ids:SHOP_RELIC_TIERS.flatMap(group=>group.ids).filter(id=>(STANDALONE_TIERS[id]||1)===index+1)
+}));
+function shopTiers(r){return r.standaloneTiers===2?POWER_SHOP_TIERS:SHOP_RELIC_TIERS;}
+function shopRelic(r,room){
+ if(!['0.23.7','0.23.8','0.23.9'].includes(r.version)||!room?.discount)return null;
+ const floor=expeditionFloor(r,room.floor);
+ if(visitHash(r.seed,floor,0x54ab)/4294967296>=.60)return null;
+ const roll=visitHash(r.seed,floor,0x32ac)%100;
+ const [common,legend]=floor<=12?[75,5]:floor<=18?[55,10]:[35,20];
+ const rolledTier=roll<common?1:roll>=100-legend?3:2;
+ const tier=shopTiers(r)[(r.standaloneTiers?Math.min(rolledTier,unlockedRelicTier(floor)):rolledTier)-1];
+ const start=visitHash(r.seed,floor,0xdf65)%tier.ids.length;
+ const ids=tier.ids.slice(start).concat(tier.ids.slice(0,start));
+ const id=ids.find(id=>r.expandedGrowth?!ownsRelicLine(r,id):!r.relics.includes(id));
+ return id?{id,bought:false}:null;
+}
+function regionalMap(seed,difficulty,encounterRules,bestiaryLayout,monsterTactics,history=null,rareRoutes=false){
  const varied=monsterTactics===MONSTER_TACTICS;
  const expanded=bestiaryLayout===BESTIARY_LAYOUT;
  const end=campaignLength(difficulty);
@@ -104,11 +208,12 @@ function regionalMap(seed,difficulty,encounterRules,bestiaryLayout,monsterTactic
  }
  append(-1,[{title:'학술원 지하 입구',type:'battle',biome:'archive',enemy:'orb',variant:'regular'}]);
  append(0,[{title:'출입 점검소',type:'event',biome:'archive',event:1}]);
- for(const [block,regions] of REGIONS.entries()){
+ const pairs=history?regionPairs(seed,history):REGIONS;
+ for(const [block,regions] of pairs.entries()){
   for(let step=1;step<=6;step++){
    const floor=block*6+step,closing=step===6;
    append(floor,regions.flatMap(region=>{
-    const phase=step>3?1:0,biome=region.biomes[phase],title=region.places[phase],battles=region.terrain[floor];
+    const phase=step>3?1:0,biome=region.biomes[phase],title=region.places[phase],battles=region.terrain[history?REGIONS.findIndex(pair=>pair.includes(region))*6+step:floor];
     const base={region:region.id,regionName:region.name,biome,title};
     if(closing){
      const terminal=floor===end;
@@ -122,7 +227,7 @@ function regionalMap(seed,difficulty,encounterRules,bestiaryLayout,monsterTactic
     }
     if(battles){
      const terrain=TERRAIN_ROUTES[battles];
-     return [{...base,id:battles,biome:terrain.biome,title:terrain.name,type:'battle',enemy:terrain.enemy}];
+     return [{...base,id:history?`${battles}:${floor}`:battles,biome:terrain.biome,title:terrain.name,type:'battle',enemy:terrain.enemy}];
     }
     if([4,10,16].includes(floor))return [{...base,type:'shop',title:`${region.name} 교역소`}];
     if(step===1)return [{...base,title:region.name,regionEntry:true,preview:region.preview,...(block*6+6===end?{}:{regionalRewards:region.rewards}),type:'battle'}];
@@ -160,12 +265,16 @@ function regionalMap(seed,difficulty,encounterRules,bestiaryLayout,monsterTactic
   ]);
   append(24,[{title:'폭발 중심부',type:'boss',biome:'containment',enemy:expanded?bestiaryPick(seed,['boss','echoReactor','fracturedMeridian']):'boss'}]);
  }
+ if(end===24&&history){
+  if(rareRoutes===true)addRareRoutes(rows,seed);
+  if(['visits','two-visits','spaced-visits'].includes(rareRoutes))applyVisitEncounter(rows,seed,history,rareRoutes);
+ }
  for(const [i,row] of rows.entries()){
   const next=rows[i+1]??[];
-  const sameRegion=row[0].region&&next.some(room=>room.region===row[0].region);
+  const sameRegion=!next[0]?.regionEntry&&row[0].region&&next.some(room=>room.region===row[0].region);
   for(const room of row)room.next=next.filter(dest=>!sameRegion||dest.region===room.region).map(dest=>dest.id);
  }
- return {version:varied?6:5,rows};
+ return {version:history?7:varied?6:5,rows};
 }
 
 function campaignMap(seed,difficulty,approach,district,archiveDistrict,extendedTerrain,expandedTerrain){
@@ -224,17 +333,31 @@ function campaignMap(seed,difficulty,approach,district,archiveDistrict,extendedT
 }
 function enableEconomy(r){r.version='0.6.0';r.economy='cross-v1';r.graph=economyMap(r.seed,r.difficulty);r.gold=25;r.gates=0;r.purged=0;r.shop=null;r.lastCoins=0;return r;}
 function resourceBase(r){
- const base=r.resourceRules==='cross-v2'?2:3;
+ if(r.rerollSupply)return {baseDice:3+(r.identity==='identity-v2'&&r.heroId==='cartographer'?1:0),baseDraw:3,diceCap:5,handCap:6};
+ const base=r.resourceRules==='cross-v2'&&!r.fixedSupply?2:3;
  return {baseDice:base+(r.gates>=2?1:0)+(r.identity==='identity-v2'&&r.heroId==='cartographer'?1:0),baseDraw:3+(r.gates>=1?1:0),diceCap:6,handCap:r.gates>=3?10:8};
 }
 function resourcePlan(r){
  const b=resourceBase(r),c=r.combat,carried=c?.observed?1:0;
+ if(r.rerollSupply){
+  const prepared=c?.prepareHigh&&c.observed?.value>=5?1:0;
+  let limit=0;
+  if(r.relicRoster&&c?.turn>0&&c.turn%2===0){
+   if(r.relics.includes('deepScale'))limit=Infinity;
+   else if(r.relics.includes('smallScale'))limit=1;
+  }
+  const fromHand=Math.min(limit,c?.hand.filter(h=>!ALL_CARDS[h.id].curse).length||0);
+  const fromDice=Math.min(limit,c?.dice.length||0);
+  const dice=b.baseDice+Math.min(b.diceCap,(c?.dice.length||0)-fromDice+fromHand)+(c?.nextDice||0)+prepared;
+  const observationDraw=identified(r)&&r.heroId==='cartographer'?carried:0;
+  return {...b,dice,draw:b.baseDraw+(c?.nextDraw||0)+observationDraw+Math.min(6,fromDice),carried,totalDice:dice+carried,fromHand,fromDice,keptCard:0,tradeDice:0};
+ }
  const fromHand=c?.hand.filter(x=>!ALL_CARDS[x.id].curse&&x.uid!==c.retainedCard).length??0;
  const fromDice=c?.dice.filter(d=>!d.carried).length??0;
  const keptCard=c?.hand.some(x=>x.uid===c.retainedCard)?1:0;
- const tradeDice=Math.max(0,fromHand-(r.resourceRules==='cross-v2'?1:0));
+ const tradeDice=r.fixedSupply?0:Math.max(0,fromHand-(r.resourceRules==='cross-v2'?1:0));
  const dice=Math.min(b.diceCap-carried,b.baseDice+tradeDice+(c?.nextDice||0));
- const draw=Math.min(b.handCap-keptCard,b.baseDraw+fromDice+(c?.nextDraw||0)+(identified(r)&&r.heroId==='cartographer'&&carried?1:0));
+ const draw=Math.min(b.handCap-keptCard,b.baseDraw+(r.fixedSupply?0:fromDice)+(c?.nextDraw||0)+(identified(r)&&r.heroId==='cartographer'&&carried?1:0));
  return {...b,dice,draw,carried,totalDice:dice+carried,fromHand,fromDice,keptCard,tradeDice};
 }
 function rewardRandom(r){r.rewardRng=(Math.imul(r.rewardRng,1664525)+1013904223)>>>0;return r.rewardRng/4294967296;}
@@ -249,7 +372,13 @@ function shopCards(r){
  return [...stock,...terrainShopExtras(r,stock)];
 }
 
-function openShop(r){if(!economic(r)||r.screen!=='shop')return fail('상점에서만 거래할 수 있습니다.');if(r.shop?.node===r.node)return ok();r.shop={node:r.node,stock:shopCards(r).map(id=>({id,price:cardPrice(id),bought:false})),healBought:false,removals:0};return ok();}
+function stockPrice(id,room){
+ const price=cardPrice(id);
+ if(room?.discount==='common'&&!ALL_CARDS[id].hero)return Math.ceil(price*.7);
+ if(room?.discount==='signature'&&ALL_CARDS[id].hero)return Math.ceil(price*.5);
+ return price;
+}
+function openShop(r){if(!economic(r)||r.screen!=='shop')return fail('상점에서만 거래할 수 있습니다.');if(r.shop?.node===r.node)return ok();const room=r.graph?.rows[r.node]?.find(n=>n.id===r.route);r.shop={node:r.node,stock:shopCards(r).map(id=>({id,price:stockPrice(id,room),bought:false})),healBought:false,removals:0};const relic=shopRelic(r,room);if(relic)r.shop.relic=relic;return ok();}
 function inShop(r){return economic(r)&&r.screen==='shop'&&r.shop?.node===r.node;}
 function buyCard(r,index){if(!inShop(r))return fail('상점에서만 구매하세요.');let s=Number.isInteger(index)?r.shop.stock[index]:null;if(!s||s.bought)return fail('이미 구매했거나 없는 상품입니다.');if(r.gold<s.price)return fail(`은화 ${s.price}개가 필요합니다. 현재 ${r.gold}개입니다.`);r.gold-=s.price;s.bought=true;r.deck.push({id:s.id,uid:++r.seq,up:false});return ok();}
 function removalPrice(r){return 20+r.purged*8;}
@@ -259,5 +388,5 @@ function leaveShop(r){if(!inShop(r))return fail('상점 화면이 아닙니다.'
 function payVictory(r){let c=r.combat;if(!economic(r)||c.paid)return;c.paid=true;let floor=c.scaling.floor,base=c.type==='boss'?60:c.type==='midboss'?30:c.type==='elite'?18:8,spread=c.type==='boss'?21:c.type==='midboss'?11:7,n=base+Math.floor(rewardRandom(r)*spread)+Math.floor(floor/4);r.lastCoins=n;r.gold=Math.min(9999,r.gold+n);if(c.type==='midboss')r.gates=Math.min(3,r.gates+1);}
 function curseDamage(r){return economic(r)?r.combat.hand.reduce((sum,x)=>sum+(ALL_CARDS[x.id].curseDamage||0),0):0;}
 
-return {economic,economyMap,FINAL_APPROACH,FINAL_KIT_PRICE,FINAL_FIELD_HEAL,finalKit,buyFinalKit,GOLD_ELITE_RECOVERY,DEEP_ELITE_RECOVERY,deepEliteSupply,GOLD_ELITE_OPENING_BLOCK,goldEliteSupplyRoute,WORKSHOP_ROUTE,WORKSHOP_REWARDS,SEALED_STACKS_ROUTE,SEALED_STACKS_REWARDS,TERRAIN_ROUTES,terrainShopPreparations,terrainShopExtras,regionalMap,campaignMap,enableEconomy,resourceBase,resourcePlan,rewardRandom,openShop,buyCard,removalPrice,removeCard,buyHeal,leaveShop,payVictory,curseDamage};
+return {economic,economyMap,FINAL_APPROACH,FINAL_KIT_PRICE,FINAL_FIELD_HEAL,finalKit,buyFinalKit,GOLD_ELITE_RECOVERY,DEEP_ELITE_RECOVERY,deepEliteSupply,GOLD_ELITE_OPENING_BLOCK,goldEliteSupplyRoute,WORKSHOP_ROUTE,WORKSHOP_REWARDS,SEALED_STACKS_ROUTE,SEALED_STACKS_REWARDS,TERRAIN_ROUTES,terrainShopPreparations,terrainShopExtras,regionalMap,campaignMap,enableEconomy,resourceBase,resourcePlan,rewardRandom,stockPrice,SHOP_RELIC_TIERS,shopTiers,shopRelic,rareMapMode,applyVisitEncounter,openShop,buyCard,removalPrice,removeCard,buyHeal,leaveShop,payVictory,curseDamage};
 })();

@@ -21,7 +21,7 @@ const CARDS = {
  siphon:{name:'잔향 회수',type:'금제',icon:'◈',condition:'even',need:1,damage:7,reduce:2},
  precision:{name:'완전 관측',type:'충격',icon:'✧',condition:'six',need:1,damage:16}
 };
-const CONDITIONS={any:'임의 1개',even:'짝수 1개 (2·4·6)',highEven:'눈 4 또는 6 · 1개',odd:'홀수 1개 (1·3·5)',high:'4 이상 1개',low:'3 이하 1개',sum:'합계 8 이상 · 2개',different:'서로 다른 눈 · 2개',six:'눈 6 · 1개'};
+const CONDITIONS={upper:'고눈 1개 (5·6)',lower:'저눈 1개 (1~4)',lowPair:'저눈 2개 (각각 1~4)',highPair:'고눈 2개 (각각 5·6)',any:'임의 1개',even:'짝수 1개 (2·4·6)',highEven:'눈 4 또는 6 · 1개',odd:'홀수 1개 (1·3·5)',high:'4 이상 1개',low:'3 이하 1개',sum:'합계 8 이상 · 2개',different:'서로 다른 눈 · 2개',six:'눈 6 · 1개'};
 const STARTER=['bolt','bolt','bolt','shield','shield','shield','flame','frost','correct','forbidden'];
 const ORIGINAL_NEW_CARDS={
  theorem:{name:'분광 정리',hero:'scholar',type:'조율',icon:'△',condition:'even',need:1,damage:7,tune:1,element:'light'},
@@ -96,15 +96,72 @@ const DRAFT_CARDS={
   foldedRoute:{name:'접어 둔 항로',hero:'cartographer',type:'방호',icon:'▤',condition:'low',need:1,block:5,draw:1,nextDice:1,element:'wood'},
   fieldQuill:{name:'현장 필기구',type:'조율',icon:'✎',condition:'even',need:1,draw:1,block:5,element:'wood'},
   ironPrimer:{name:'철필의 첫 획',type:'충격',icon:'∴',condition:'odd',need:1,damage:8,element:'metal'},
-  lowTideWard:{name:'썰물 방진',type:'방호',icon:'▱',condition:'low',need:1,block:8,element:'earth'},
+  lowTideWard:{name:'돌비늘 방패',type:'방호',icon:'▱',condition:'low',need:1,block:8,element:'earth'},
   warmSigil:{name:'온기의 인장',type:'방호',icon:'◇',condition:'high',need:1,block:6,reduce:2,element:'fire'},
   kiteSpark:{name:'번지는 불티',type:'원소',icon:'♨',condition:'odd',need:1,damage:4,burn:2,element:'fire'},
   surveyLine:{name:'눈금 없는 측선',type:'충격',icon:'⌖',condition:'even',need:1,damage:6,carryBonus:3,element:'arcane'},
   foldedIndex:{name:'접이식 색인',type:'조율',icon:'▤',condition:'any',need:1,nextDraw:2,element:'light'},
+  prismRay:{name:'집광선',type:'충격',icon:'✧',condition:'any',need:1,damage:4,tunePower:2,element:'light'},
   stonePair:{name:'겹돌의 공식',type:'충격',icon:'✦',condition:'different',need:2,damage:13,block:7,element:'earth'},
 };
-const NEW_CARDS={...ORIGINAL_NEW_CARDS,...EXPANSION_CARDS,...DRAFT_CARDS};
+const DICE_OPTIONS={
+ zenithCrush:{name:'중력 붕괴',type:'충격',icon:'✷',condition:'highPair',need:2,damage:27,bandDamage:4},
+ twinFlares:{name:'쌍염 폭발',type:'원소',icon:'♨',condition:'highPair',need:2,damage:15,burn:5,element:'fire'},
+ basaltGate:{name:'현무암 장벽',type:'방호',icon:'⬢',condition:'highPair',need:2,block:19,damage:5,element:'earth'},
+ nibVolley:{name:'파편 연사',type:'충격',icon:'✎',condition:'lowPair',need:2,damage:10,draw:1,bandDamage:3,element:'metal'},
+ foldedRampart:{name:'중첩 방벽',type:'방호',icon:'▤',condition:'lowPair',need:2,block:10,nextDraw:1},
+ sluiceSeal:{name:'반향 결계',type:'조율',icon:'◇',condition:'lowPair',need:2,damage:6,block:5,nextDice:1},
+ oddJab:{name:'마력 견제탄',type:'충격',icon:'✦',condition:'odd',need:1,damage:5,block:1},
+ evenWard:{name:'마력 완충막',type:'방호',icon:'◇',condition:'even',need:1,block:4,damage:1}
+};
+const REROLL_SPELLS={
+ rippleThread:{name:'잔물결 화살',type:'원소',icon:'❄',condition:'lower',need:1,damage:3,draw:1,element:'ice'},
+ rootWeave:{name:'새순 엮기',type:'방호',icon:'❧',condition:'lower',need:1,block:3,nextDraw:1,element:'wood'},
+ orbitPrimer:{name:'궤도 공명',type:'조율',icon:'✦',condition:'lowPair',need:2,draw:2,nextDice:1,element:'arcane'},
+ ashLance:{name:'잿불 창',type:'원소',icon:'♨',condition:'upper',need:1,damage:8,burn:2,element:'fire'},
+ ironShell:{name:'철갑 결계',type:'방호',icon:'⬡',condition:'upper',need:1,block:11,element:'metal'},
+ glacialRupture:{name:'빙하 파열',type:'원소',icon:'❄',condition:'highPair',need:2,damage:19,weak:2,element:'ice'},
+ duskNeedle:{name:'황혼의 바늘',type:'충격',icon:'☾',condition:'odd',need:1,damage:3,reduce:1,element:'shadow'},
+ dawnVeil:{name:'새벽의 장막',type:'방호',icon:'✧',condition:'even',need:1,block:3,tune:1,element:'light'}
+};
+const SPECIALIST_SPELLS={
+ mistStep:{name:'안개 걸음',type:'조율',icon:'❄',condition:'lower',need:1,draw:1,weak:1,element:'ice'},
+ rootMend:{name:'뿌리의 숨결',type:'방호',icon:'❧',condition:'lowPair',need:2,heal:3,nextDraw:2,exhaust:true,element:'wood'},
+ skyHarpoon:{name:'별벼림 작살',type:'충격',icon:'✦',condition:'upper',need:1,damage:8,carryBonus:6,element:'metal'},
+ faultRing:{name:'단층의 고리',type:'방호',icon:'◆',condition:'highPair',need:2,block:15,weak:2,element:'earth'}
+};
+const NATURE_SPELLS={
+ briarSnare:{name:'가시덩굴 매듭',type:'조율',icon:'❦',condition:'lower',need:1,damage:2,weak:1,nextDraw:1,element:'nature'},
+ wildwoodWard:{name:'고목의 파수',type:'방호',icon:'❦',condition:'highPair',need:2,block:16,damage:7,element:'nature'}
+};
+const FOCUS_SPELLS={
+ emberCoil:{name:'불씨 엮기',type:'원소',icon:'♨',condition:'lowPair',need:2,burn:3,draw:2,element:'fire'},
+ thunderSpire:{name:'낙뢰의 창',type:'충격',icon:'ϟ',condition:'six',need:1,damage:15,element:'arcane'}
+};
+const HERO_LINK_SPELLS={
+ rainThread:{name:'빗결 직조',hero:'scholar',type:'조율',icon:'❄',condition:'lower',need:1,block:2,draw:1,element:'ice'},
+ spectrumFall:{name:'분광 낙성',hero:'scholar',type:'충격',icon:'✧',condition:'upper',need:1,damage:8,thirdElement:true,element:'light'},
+ coldCrucible:{name:'도가니 급랭',hero:'alchemist',type:'조율',icon:'❄',condition:'lower',need:1,reduce:2,nextDraw:1,block:2,element:'ice'},
+ flashIgnition:{name:'임계 점화',hero:'alchemist',type:'원소',icon:'♨',condition:'upper',need:1,damage:8,burn:1,instability:1,criticalHeat:true,element:'fire'}
+};
+const FRONTIER_SPELLS={
+ frostThorn:{name:'서리가시',hero:'envoy',type:'충격',icon:'❅',condition:'lower',need:1,element:'ice',damage:3,guardDamage:5},
+ paleBriar:{name:'흰가시 울타리',hero:'envoy',type:'방호',icon:'❦',condition:'lower',need:1,element:'nature',block:4,weak:1},
+ winterHammer:{name:'한겨울의 망치',hero:'envoy',type:'충격',icon:'❄',condition:'upper',need:1,element:'ice',damage:9,weakDamage:6},
+ sleetMantle:{name:'진눈깨비 망토',hero:'envoy',type:'방호',icon:'◇',condition:'even',need:1,element:'ice',block:7,guardDrawBonus:1},
+ starSuture:{name:'별길 꿰매기',hero:'cartographer',type:'조율',icon:'⌖',condition:'lower',need:1,element:'arcane',draw:1,tune:1},
+ cometTurn:{name:'혜성 선회',hero:'cartographer',type:'충격',icon:'☄',condition:'upper',need:1,element:'light',damage:9,afterLowDamage:6},
+ moonWake:{name:'달빛 항적',hero:'cartographer',type:'방호',icon:'☾',condition:'lower',need:1,element:'light',block:4,afterHighDraw:2},
+ starfallGate:{name:'낙성 관문',hero:'cartographer',type:'충격',icon:'✧',condition:'highPair',need:2,element:'arcane',damage:18,carryBonus:9}
+};
+const FINAL_SIGNATURES={
+ prismSeed:{name:'무지개 씨앗',hero:'scholar',type:'조율',icon:'❦',condition:'lower',need:1,element:'nature',block:3,draw:1,newElementTune:true},
+ prismAegis:{name:'교차광 방패',hero:'scholar',type:'방호',icon:'◇',condition:'upper',need:1,element:'light',block:9,elementGuard:5},
+ cinderSiphon:{name:'재 빨아들이기',hero:'alchemist',type:'조율',icon:'♨',condition:'lower',need:1,element:'shadow',damage:3,reduce:1,burningDraw:true},
+ sealedFurnace:{name:'봉화로의 결계',hero:'alchemist',type:'방호',icon:'⬡',condition:'upper',need:1,element:'metal',block:10,heatShield:5,reduce:2}
+};
+const NEW_CARDS={...FINAL_SIGNATURES,...FRONTIER_SPELLS,...HERO_LINK_SPELLS,...FOCUS_SPELLS,...NATURE_SPELLS,...SPECIALIST_SPELLS,...REROLL_SPELLS,...DICE_OPTIONS,...ORIGINAL_NEW_CARDS,...EXPANSION_CARDS,...DRAFT_CARDS};
 
 const ALL_CARDS={...CARDS,...NEW_CARDS};
-return {CARDS,CONDITIONS,STARTER,EXPANSION_CARDS,DRAFT_CARDS,NEW_CARDS,ALL_CARDS};
+return {FINAL_SIGNATURES,FRONTIER_SPELLS,HERO_LINK_SPELLS,FOCUS_SPELLS,NATURE_SPELLS,SPECIALIST_SPELLS,REROLL_SPELLS,DICE_OPTIONS,CARDS,CONDITIONS,STARTER,EXPANSION_CARDS,DRAFT_CARDS,NEW_CARDS,ALL_CARDS};
 })();
