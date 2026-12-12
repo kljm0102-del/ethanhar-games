@@ -89,3 +89,5 @@ def main():
 if __name__=='__main__':
     try:sys.exit(main())
     except Exception:print('ENVIRONMENT_OR_INPUT_BLOCKED');sys.exit(2)
+
+# Temporary mismatch fixture for the PR checksum gate. No game changes.
