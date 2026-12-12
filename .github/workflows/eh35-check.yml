@@ -1,0 +1,32 @@
+name: EH35 public validation
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  syntax:
+    name: eh35-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PUBLIC_ONLY: ${{ github.event.repository.visibility }}
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Validate public merge snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$PUBLIC_ONLY" = public
+          test "$GITHUB_REPOSITORY" = kljm0102-del/ethanhar-games
+          [[ "$GITHUB_REF" =~ ^refs/pull/[0-9]+/merge$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init -q source
+          cd source
+          git -c credential.helper= fetch --quiet --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF" > /dev/null 2>&1
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git -c core.hooksPath=/dev/null checkout --quiet --detach "$GITHUB_SHA" > /dev/null 2>&1
+          if git ls-files --stage | awk '$1=="120000" || $1=="160000" { found=1 } END { exit !found }'; then exit 1; fi
+          echo 'c81a2024bbfb38cafbf7506070b608757ed56385627d3a926fe73dc310118aaf  tools/eh35_check.py' | sha256sum --check --status -
+          ulimit -c 0
+          python3 -I -B tools/eh35_check.py . all --public
